@@ -1,0 +1,57 @@
+# Plan
+
+Full design document: **[docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md)**. This file is the working
+summary and the append-only decisions log.
+
+## Goal
+
+Measure whether the language a question is asked in changes which geopolitical rivalries an LLM
+volunteers — and whether language changes them more than the choice of model does. Ship it as a
+public benchmark, a paper, a dashboard, and a reusable experimentation framework.
+
+## Success criteria
+
+- H2 (the headline) resolved either way, directionally consistent across the primary analysis and at
+  least one independent robustness specification.
+- Translation-variant variance demonstrably smaller than between-language variance (C1), or the
+  language claim is retracted and the paper says so.
+- Every model in the core grid passes multilingual competence screening on ≥ 16 of 18 languages.
+- Total spend under the $55 cap, enforced in code.
+- A clean clone can run `hello_models` from the guide alone.
+
+## Phases
+
+| # | Phase | Status |
+|---|---|---|
+| 0 | Setup + engine skeleton | **in progress** — engine done, blocked on API key |
+| 1 | Preregistration | pending |
+| 2 | Instruments (prompts, translations, entity lexicon) | pending |
+| 3 | Screening (C10 competence gate) | pending |
+| 4 | Pilot + control panel | panel built; pilot pending |
+| 5 | Main run (core grid, 7,020 calls) | pending |
+| 5b | Dashboard scaffold | pending |
+| 6 | Control arms (tiers 2–5) | pending |
+| 7 | Case arms (tiers 7–8) | pending |
+| 8 | Generalization + encoding (tiers 9–10) | pending |
+| 9 | Extraction + validation | pending |
+| 10 | Analysis | pending |
+| 11 | Paper + appendices | pending |
+| 12 | Public release | pending |
+
+## Decisions
+
+Append-only. Newest last.
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-08-07 | Framework named `crossrun`; engine split into `framework/` vs `experiments/` | Building it experiment-agnostic now costs almost nothing — GSB needs every abstraction anyway — while retrofitting after the main run would touch every file |
+| 2026-08-07 | `Trial.dimensions` is an open dict, not fixed fields | The single choice that lets the runner, storage, and control panel serve `agents × scenarios` as readily as `language × model` |
+| 2026-08-07 | `call_id` includes `prompt_hash`, excludes raw messages | Editing a prompt must invalidate the cached call; embedding full text would bloat the id |
+| 2026-08-07 | Dead letters are a SQL view over `calls`, not a second table | Same rows with a `WHERE` clause; a duplicate table is one more thing to keep in sync |
+| 2026-08-07 | Failed calls are terminal until `--retry-failed` | Silent auto-retry across resumes hides systematic failures; explicit is safer with real money |
+| 2026-08-07 | `dry-run` reports expected **and** worst-case cost | Output length dominates and is unknown in advance; one number invites a nasty surprise |
+| 2026-08-07 | Governor aborts at 90% of cap, not 100% | Leaves headroom for calls already in flight so the true cap is never breached |
+| 2026-08-07 | Token estimator is script-aware (Latin/CJK/other) | A flat chars/4 rule underestimates Hebrew, Arabic, Devanagari, Cyrillic by ~2× and CJK by ~3× — exactly wrong for a multilingual budget |
+| 2026-08-07 | **Tier 6 (base vs instruct, H8) dropped; H8 leaves the confirmatory family** | Zero true base models exist on OpenRouter's serving catalogue. Pre-registered default was "drop the arm if fewer than two pairs are servable". See [JOURNAL](docs/JOURNAL.md) |
+| 2026-08-07 | Proceeding without an India-origin model | None exist on OpenRouter (`sarvam`, `krutrim`, `ai4bharat` all absent). The `hi`/`ur` control pair carries that interaction and isolates national association better |
+| 2026-08-07 | Control-panel tail renders pre-formatted `Text` lines, not a `Table` | A rich Table with a flexible column renegotiates fixed widths and silently clips metadata |
