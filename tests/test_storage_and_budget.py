@@ -70,6 +70,28 @@ def test_per_dimension_coverage_is_generic(tmp_path):
         assert store.per_dimension("tiny", "not_a_dimension") == {}
 
 
+def test_truncated_calls_are_counted_separately_from_failures(tmp_path):
+    """A truncated answer arrives as HTTP 200 with plausible-looking text. It is not a failure and
+    it is not valid data, so it needs its own counter or it disappears into the success column."""
+    with Store(tmp_path / "t.sqlite") as store:
+        good = _result(_trial(run=1))
+        good.provenance.finish_reason = "stop"
+        store.record(good)
+
+        cut = _result(_trial(run=2))
+        cut.provenance.finish_reason = "length"
+        store.record(cut)
+
+        totals = store.totals("tiny")
+        assert totals["calls"] == 2
+        assert totals["failed"] == 0      # neither is an error
+        assert totals["truncated"] == 1   # but one is unusable
+        assert cut.truncated and not good.truncated
+
+        per_subject = store.per_subject("tiny")[0]
+        assert per_subject["truncated"] == 1
+
+
 def test_provider_mismatch_is_detected(tmp_path):
     with Store(tmp_path / "t.sqlite") as store:
         pinned = Trial.create(
