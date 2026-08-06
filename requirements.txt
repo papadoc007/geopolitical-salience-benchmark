@@ -1,0 +1,13 @@
+httpx>=0.28
+pydantic>=2.10
+pyyaml>=6.0
+rich>=13.9
+pandas>=2.2
+numpy>=2.1
+scipy>=1.14
+statsmodels>=0.14
+lingua-language-detector>=2.0
+matplotlib>=3.9
+jinja2>=3.1
+pytest>=8.3
+pytest-asyncio>=0.24
