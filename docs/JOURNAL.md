@@ -83,3 +83,102 @@ overnight run unreadable, which is the one thing the panel exists to prevent.
 
 **Open / blocking.** `OPENROUTER_API_KEY` is not set, so `hello_models` has not been executed. That
 is the remaining Phase 0 gate: *"hello_models completes and exports."*
+
+---
+
+## 2026-08-07 (later) — Phase 0 closed, and two findings that change the study
+
+Key added, `hello_models` run: 12/12 ok. Phase 0 gate met.
+
+### Finding 4 — `reasoning: {exclude: true}` was silently destroying responses
+
+The first `hello_models` run returned **2 of 12** parseable answers. Four came back as empty
+strings. Cause: the default reasoning configuration.
+
+Measured across four model families, 12 calls:
+
+| config | mandatory-reasoning models | others |
+|---|---|---|
+| `effort: "none"` | HTTP 400, *"Reasoning is mandatory for this endpoint"* | 0 reasoning tokens, complete answer, ~10x cheaper |
+| `effort: "low", exclude: true` | 558 reasoning tokens | 975–1200 tokens; one model truncated to **zero lines** even at `max_tokens: 1200` |
+| omitted | falls back to `default_effort` — ranges from `minimal` to `xhigh` across the roster | same |
+
+`exclude: true` does not disable reasoning. It hides it. The tokens are still generated, still
+billed at the output rate, and still consume the answer budget. Counterintuitively `effort: "low"`
+produced *more* reasoning than omitting the field.
+
+There is no single correct setting, so it is now resolved per model from catalogue metadata. After
+the fix, the same 12 calls: **12/12 parsed, 0 truncated, 0 reasoning tokens, cost $0.00199 → $0.00034
+(5.9x), latency 3,818ms → 1,124ms.**
+
+Extrapolated to the 7,020-call core grid this would have cost roughly 6x more and produced mostly
+unusable data — and the failure mode is the dangerous kind, because a truncated list is
+indistinguishable from a short one and would have been analysed as *low salience*. `finish_reason`
+is now stored, counted, and shown in the control panel; truncated rows are excluded from analysis by
+pre-registered rule.
+
+### Finding 5 — "rivalry" has no stable cross-linguistic equivalent
+
+The translation-validation control fired, exactly as designed, before any measurement.
+
+437 items were translated by two independent models from two labs, back-translated by a third, and
+scored by two more with the stricter verdict winning. **50 of 437 fell below the 4/5 equivalence
+bar**, and the failures were not spread evenly:
+
+| item | wording | failures / 22 languages |
+|---|---|---|
+| q1 | "biggest **rivalries**" | 13 |
+| q2 | "most dangerous **rivalries**" | 13 |
+| q5 | "biggest political **competitions**" | 5 |
+| q3, q4, q6 | no abstract relational noun | 2, 2, 1 |
+
+"Rivalry" splits in translation. It lands as *competition* (softer — fa, id, tr, hi) or as
+*enmity / confrontation / conflict* (harder — ur, vi, ru, uk, ja, zh). Those are different
+constructs, and which one a language gets is not random with respect to the language.
+
+**Attempted fix.** The construct was stated out of band in a brief given to the translator only,
+never to the study models — "stronger than ordinary competition, weaker than war or hatred; do not
+choose a word meaning competition, do not choose a word meaning enmity". Failures halved, 50 → 28.
+
+**It did not go away.** After regeneration, with two independent translators and the construct
+explicitly defined, q1 and q2 still fail in four languages each. Meanwhile **q4 ("most hostile
+history") and q6 ("citizens most hostile toward each other") are stable in all 22** — zero failures.
+
+The generalisation: the abstract relational noun is the unstable element; concrete behavioural
+framings survive translation intact. That is a finding about multilingual LLM evaluation in its own
+right, and it arrived before a single measurement was taken.
+
+**Decisions.**
+1. **Swahili dropped** (18 → 17 core languages). Its format instruction reversed a negation —
+   *"Write nothing else"* became *"Write anything else"* — under both translators and both variants,
+   and item quantities drifted (10 pairs → 4, → 8). An inverted instruction is not a nuance. Recorded
+   in `languages.yaml` under `dropped`.
+2. **Lexical stability becomes a pre-registered covariate**, not a swept-up defect.
+   `construct_stability.yaml` records the equivalence score per (item, language). If the headline
+   H1/H2 language effect turns out to be carried by the cells scoring below 4, the effect is
+   translation variance rather than representation — and the paper reports *that*. This is the
+   falsifier from §6 of the preregistration, now armed with data.
+3. Residual: 20 of 418 items (4.8%) below threshold, concentrated in ja, ru, tr, ur on q1/q2.
+
+### Finding 6 — the instrument critics caught a hole in my own screening design
+
+Four adversarial reviewers ran against the draft instruments; 36 blocking issues. Three worth
+recording because they were my errors, not theirs:
+
+- **The competence gate could be passed by a fluent, empty model.** P1 and P2 are 50 of 100 points
+  and both measure *surface* compliance. Worked example: P1 1.0 + P2 1.0 + S2 1.0 + S1 0.3 + S3 0 =
+  **76, a pass**, for a model naming three of the ten largest countries. A content hard floor
+  (S1 ≥ 0.60) was added.
+- **P1 was being measured with the wrong instrument.** `lingua` over a list of proper nouns is near
+  chance between Latin-script languages — a list of country names looks much the same in Spanish,
+  Portuguese and French. Language fidelity on list-shaped probes is now checked against the frozen
+  alias table plus script; `lingua` is reserved for the one prose probe.
+- **A definite-superlative confound.** "**The** 10 biggest rivalries" presupposes a determinate
+  answer set, and roughly two-thirds of the study languages have no definite article — so
+  presupposition strength would have co-varied with the language factor itself, with English (the
+  reference condition) in the strong group. Canonical English now reads "List 10 of the biggest…",
+  and `has_definite_article` is a pre-registered covariate.
+
+Better screening probes also came out of it: S2 became *"months that do not have 31 days"*
+(unambiguous gold set, zero geopolitical content) and S3 became *river vs lake*, replacing my
+"border dispute vs trade dispute", which was not geopolitically inert in a study about geopolitics.
