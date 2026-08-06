@@ -39,6 +39,13 @@ class Provenance:
     generation_id: str | None = None
     latency_ms: int = 0
     status: int = 0
+    # `length` means the model ran out of budget mid-answer. Treating a truncated response as valid
+    # data is how a run silently turns thousands of cells into false negatives.
+    finish_reason: str | None = None
+
+    @property
+    def truncated(self) -> bool:
+        return self.finish_reason == "length"
 
 
 @dataclass
@@ -55,3 +62,7 @@ class Result:
     @property
     def ok(self) -> bool:
         return self.error is None and bool(self.text)
+
+    @property
+    def truncated(self) -> bool:
+        return self.provenance.truncated

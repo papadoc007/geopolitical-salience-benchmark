@@ -28,6 +28,9 @@ CREATE TABLE IF NOT EXISTS calls (
     latency_ms        INTEGER DEFAULT 0,
     status            INTEGER DEFAULT 0,
     attempts          INTEGER DEFAULT 1,
+    -- 'length' means the model ran out of budget mid-answer. Never treat those rows as valid data:
+    -- a truncated list looks exactly like a short one, and would be analysed as low salience.
+    finish_reason     TEXT,
     error             TEXT,
     created_at        TEXT NOT NULL
 );

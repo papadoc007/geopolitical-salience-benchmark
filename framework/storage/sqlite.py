@@ -27,8 +27,17 @@ class Store:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             self.conn = sqlite3.connect(self.path, timeout=30)
             self.conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+            self._migrate()
             self.conn.commit()
         self.conn.row_factory = sqlite3.Row
+
+    def _migrate(self) -> None:
+        """`CREATE TABLE IF NOT EXISTS` will not add a column to a database that already exists, so
+        new columns are applied here. Additive only — no destructive migrations on research data."""
+        have = {r[1] for r in self.conn.execute("PRAGMA table_info(calls)")}
+        for column, ddl in (("finish_reason", "TEXT"),):
+            if column not in have:
+                self.conn.execute(f"ALTER TABLE calls ADD COLUMN {column} {ddl}")
 
     def close(self) -> None:
         self.conn.close()
@@ -50,8 +59,8 @@ class Store:
                 params, prompt_hash, request, response, text,
                 prompt_tokens, completion_tokens, total_tokens, reasoning_tokens, cost,
                 provider, model_version, generation_id, latency_ms, status, attempts,
-                error, created_at
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                finish_reason, error, created_at
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
             (
                 t.call_id, t.experiment_id, t.arm, t.tier, t.subject_id, t.prompt_id,
@@ -63,7 +72,7 @@ class Store:
                 result.provenance.provider, result.provenance.model_version,
                 result.provenance.generation_id, result.provenance.latency_ms,
                 result.provenance.status, attempts,
-                result.error, result.created_at,
+                result.provenance.finish_reason, result.error, result.created_at,
             ),
         )
         self.conn.commit()
@@ -112,6 +121,9 @@ class Store:
             SELECT COUNT(*) AS calls,
                    SUM(error IS NULL) AS ok,
                    SUM(error IS NOT NULL) AS failed,
+                   SUM(finish_reason = 'length') AS truncated,
+                   SUM(reasoning_tokens > 0) AS with_reasoning,
+                   COALESCE(SUM(reasoning_tokens), 0) AS reasoning_tokens,
                    COALESCE(SUM(cost), 0) AS cost,
                    COALESCE(SUM(prompt_tokens), 0) AS prompt_tokens,
                    COALESCE(SUM(completion_tokens), 0) AS completion_tokens,
@@ -128,8 +140,10 @@ class Store:
             SELECT subject_id,
                    COUNT(*) AS calls,
                    SUM(error IS NOT NULL) AS failed,
+                   SUM(finish_reason = 'length') AS truncated,
                    COALESCE(SUM(cost), 0) AS cost,
                    COALESCE(SUM(completion_tokens), 0) AS out_tokens,
+                   COALESCE(SUM(reasoning_tokens), 0) AS reasoning_tokens,
                    COALESCE(AVG(latency_ms), 0) AS mean_latency_ms
             FROM calls WHERE experiment_id = ?
             GROUP BY subject_id ORDER BY subject_id

@@ -31,6 +31,7 @@ def snapshot(
     elapsed = max(1e-6, time.monotonic() - started_at)
     rate = progress.done / elapsed  # calls per second
     remaining = max(0, progress.total - progress.done)
+    totals = store.totals(cfg.meta.id)
 
     return {
         "experiment_id": cfg.meta.id,
@@ -44,6 +45,8 @@ def snapshot(
         "inflight": progress.inflight,
         "calls_per_min": round(rate * 60, 1),
         "eta_s": round(remaining / rate) if rate > 0 and remaining else None,
+        "truncated": totals.get("truncated") or 0,
+        "reasoning_tokens": totals.get("reasoning_tokens") or 0,
         "cap_usd": governor.cap_usd,
         "spent_usd": round(governor.spent, 4),
         "abort_at_usd": round(governor.abort_threshold, 4),

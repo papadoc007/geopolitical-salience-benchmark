@@ -56,6 +56,10 @@ def header(state: dict[str, Any]) -> Panel:
     line2.append(f"   abort at ${state.get('abort_at_usd', 0):,.2f}")
     if state.get("failed"):
         line2.append(f"   failed {state['failed']}", style="red")
+    if state.get("truncated"):
+        # A truncated answer is not a short answer. Surfaced next to spend because it is the one
+        # failure that looks like valid data all the way through to the analysis.
+        line2.append(f"   TRUNCATED {state['truncated']}", style="bold red")
     if state.get("provider_mismatches"):
         line2.append(f"   provider-mismatch {state['provider_mismatches']}", style="red")
 
@@ -82,16 +86,22 @@ def subjects_panel(state: dict[str, Any]) -> Panel:
     table.add_column("subject", overflow="fold")
     table.add_column("calls", justify="right")
     table.add_column("fail", justify="right")
+    table.add_column("trunc", justify="right")
     table.add_column("out tok", justify="right")
+    table.add_column("reason", justify="right")
     table.add_column("cost", justify="right")
     table.add_column("ms", justify="right")
     for row in state.get("subjects", []):
         failed = row.get("failed") or 0
+        trunc = row.get("truncated") or 0
+        reasoning = int(row.get("reasoning_tokens") or 0)
         table.add_row(
             row["subject_id"],
             f"{row['calls']:,}",
             Text(str(failed), style="red" if failed else "grey50"),
+            Text(str(trunc), style="bold red" if trunc else "grey50"),
             f"{int(row.get('out_tokens') or 0):,}",
+            Text(f"{reasoning:,}", style="yellow" if reasoning else "grey50"),
             f"${row.get('cost', 0):.3f}",
             f"{int(row.get('mean_latency_ms') or 0):,}",
         )
