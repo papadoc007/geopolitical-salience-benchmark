@@ -34,9 +34,20 @@ seed: 20260807
 generation:
   temperature: 1.0
   top_p: 1.0
-  max_tokens: 200
-  # Reasoning tokens are billed at the output rate with no ceiling. Off unless you need them.
-  reasoning: {effort: low, exclude: true}
+  # A ceiling, not a charge — you are billed for tokens actually produced. Set it generously.
+  # At 200 this experiment returned empty strings: several models reasoned past the limit before
+  # writing a single line.
+  max_tokens: 1200
+  # "auto" resolves per model from the catalogue: off where the model permits it, cheapest floor
+  # where reasoning is mandatory. Do NOT use {exclude: true} — it hides reasoning without stopping
+  # it, so you pay full price for tokens you never see and your answers get truncated anyway.
+  reasoning: auto
+
+# Inputs to the dry-run estimate. Declared so the assumption is visible, and tightened once a
+# pilot has measured the real numbers.
+projection:
+  answer_tokens: 80
+  forced_reasoning_tokens: 400
 
 budget:
   cap_usd: 0.50
