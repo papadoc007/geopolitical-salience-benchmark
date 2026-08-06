@@ -5,15 +5,33 @@ from typing import Any
 from ..core.errors import PermanentError, TransientError
 from ..core.result import Provenance, Result, Usage
 from ..core.trial import Trial
+from ..providers.catalogue import ModelInfo
 from ..providers.openrouter import OpenRouterProvider, extract_text
 
 
 class OpenRouterSubject:
     """One model at fixed inference settings."""
 
-    def __init__(self, subject_id: str, provider: OpenRouterProvider) -> None:
+    def __init__(
+        self,
+        subject_id: str,
+        provider: OpenRouterProvider,
+        info: ModelInfo | None = None,
+    ) -> None:
         self.id = subject_id
         self.provider = provider
+        self.info = info
+
+    def resolve_reasoning(self, requested: Any) -> dict[str, Any] | None:
+        """`auto` means: ask the catalogue what this specific model needs.
+
+        There is no single reasoning setting that is correct for every model, which is why this is
+        resolved per subject rather than written once in the config. See
+        `ModelInfo.resolve_reasoning` for the measured behaviour behind the rule.
+        """
+        if requested == "auto":
+            return self.info.resolve_reasoning() if self.info else None
+        return requested or None
 
     def build_body(self, trial: Trial) -> dict[str, Any]:
         p = dict(trial.params)
@@ -24,8 +42,9 @@ class OpenRouterSubject:
             "top_p": p.get("top_p", 1.0),
             "max_tokens": p.get("max_tokens", 400),
         }
-        if p.get("reasoning"):
-            body["reasoning"] = p["reasoning"]
+        reasoning = self.resolve_reasoning(p.get("reasoning", "auto"))
+        if reasoning:
+            body["reasoning"] = reasoning
         if p.get("pin"):
             # Never the Auto Router: every request names an explicit slug, and for open-weight
             # models the upstream provider and quantization are pinned too, so run-to-run
@@ -50,6 +69,7 @@ class OpenRouterSubject:
             )
 
         raw = call.raw
+        choice = (raw.get("choices") or [{}])[0]
         return Result(
             trial=trial,
             text=extract_text(raw),
@@ -64,5 +84,6 @@ class OpenRouterSubject:
                 generation_id=raw.get("id"),
                 latency_ms=call.latency_ms,
                 status=call.status,
+                finish_reason=choice.get("finish_reason"),
             ),
         )

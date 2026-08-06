@@ -69,11 +69,23 @@ class PromptSpec(BaseModel):
 class Generation(BaseModel):
     temperature: float = 1.0
     top_p: float = 1.0
-    max_tokens: int = 400
-    # Reasoning tokens are not part of what most experiments measure and are billed at the output
-    # rate with no cap. Off by default; an experiment must opt in explicitly.
-    reasoning: dict[str, Any] = Field(default_factory=lambda: {"effort": "low", "exclude": True})
+    # A ceiling, not a charge: billing follows tokens actually produced, so set this generously.
+    # Too tight and a model that reasons before answering returns a truncated list, or nothing.
+    max_tokens: int = 1200
+    # "auto" resolves per model from the catalogue: off where the model allows it, cheapest
+    # available floor where reasoning is mandatory. There is no single value that is correct for
+    # every model — see providers/catalogue.py for the measured behaviour. Pass an explicit dict to
+    # override, or `{}` to omit the field entirely and accept each model's own default effort.
+    reasoning: dict[str, Any] | str = "auto"
     extra: dict[str, Any] = Field(default_factory=dict)
+
+
+class Projection(BaseModel):
+    """Inputs to the dry-run estimate. Declared rather than hardcoded so the assumption is visible,
+    and so the pilot can tighten it with measured values."""
+
+    answer_tokens: int = 250
+    forced_reasoning_tokens: int = 500
 
 
 class Budget(BaseModel):
@@ -128,6 +140,7 @@ class ExperimentConfig(BaseModel):
     runs: int = 1
     seed: int = 0
     generation: Generation = Field(default_factory=Generation)
+    projection: Projection = Field(default_factory=Projection)
     budget: Budget
     concurrency: Concurrency = Field(default_factory=Concurrency)
     retry: Retry = Field(default_factory=Retry)

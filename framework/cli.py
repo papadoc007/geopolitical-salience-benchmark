@@ -22,6 +22,7 @@ from pathlib import Path
 
 from rich.console import Console
 from rich.table import Table
+from rich.text import Text
 
 from . import paths
 from .core import config as config_mod
@@ -79,9 +80,11 @@ def cmd_validate(args: argparse.Namespace) -> int:
             get_plugin(kind, name)
 
     unknown: list[str] = []
+    forced: list[str] = []
     if pricing.CACHE.exists():
-        prices = pricing.fetch()
-        unknown = [s.id for s in cfg.subjects if s.id not in prices]
+        models = pricing.fetch()
+        unknown = [s.id for s in cfg.subjects if s.id not in models]
+        forced = [s.id for s in cfg.subjects if (m := models.get(s.id)) and m.reasoning_forced]
 
     table = Table(box=None, pad_edge=False)
     table.add_column(style="bold")
@@ -101,7 +104,16 @@ def cmd_validate(args: argparse.Namespace) -> int:
         console.print("[yellow]run `crossrun sync` to refresh the catalogue, then re-check[/]")
         return 1
     if not pricing.CACHE.exists():
-        console.print("[yellow]no pricing cache — run `crossrun sync` to enable cost projection[/]")
+        console.print("[yellow]no catalogue cache — run `crossrun sync` to enable cost projection[/]")
+    if forced:
+        # Not a failure, but it breaks the "same inference budget for every model" control, so it
+        # has to be visible at validate time rather than discovered in the results.
+        console.print(
+            f"[yellow]reasoning cannot be disabled on:[/] {', '.join(forced)}\n"
+            "[dim]these receive the cheapest available effort and will emit hidden reasoning "
+            "tokens. Record it as a covariate — they are not on the same inference budget as the "
+            "rest.[/]"
+        )
 
     console.print("[green]valid[/]")
     return 0
@@ -121,8 +133,13 @@ def cmd_dry_run(args: argparse.Namespace) -> int:
             already = store.done_ids(cfg.meta.id)
     pending = [t for t in trials if t.call_id not in already]
 
-    prices = pricing.fetch()
-    proj = pricing.project(prices, pending)
+    models = pricing.fetch()
+    proj = pricing.project(
+        models,
+        pending,
+        answer_tokens=cfg.projection.answer_tokens,
+        forced_reasoning_tokens=cfg.projection.forced_reasoning_tokens,
+    )
 
     table = Table(box=None, pad_edge=False)
     table.add_column(style="bold")
@@ -135,7 +152,17 @@ def cmd_dry_run(args: argparse.Namespace) -> int:
     table.add_row("worst case (all hit max_tokens)", _usd(proj["worst_case_usd"]))
     table.add_row("budget cap", f"${cfg.budget.cap_usd:,.2f}")
     console.print(table)
-    console.print(f"[dim]prices fetched {pricing.fetched_at()}[/]")
+
+    forced = proj["forced_reasoning_calls"]
+    if forced:
+        a = proj["assumptions"]
+        console.print(
+            f"[yellow]{forced:,} of {proj['calls']:,} calls go to models whose reasoning cannot be "
+            f"disabled[/] — projection assumes {a['forced_reasoning_tokens']} hidden reasoning "
+            f"tokens each on top of {a['answer_tokens']} answer tokens. Tighten "
+            f"`projection:` in experiment.yaml once the pilot has measured it."
+        )
+    console.print(f"[dim]catalogue fetched {pricing.fetched_at()}[/]")
 
     if proj["worst_case_usd"] > cfg.budget.cap_usd:
         console.print("[yellow]worst case exceeds the cap — the governor would stop the run early[/]")
@@ -160,7 +187,9 @@ async def _run(cfg: config_mod.ExperimentConfig, tiers: list[int] | None, retry_
         base_delay=cfg.retry.base_delay,
         max_delay=cfg.retry.max_delay,
     )
-    subjects = {s.id: OpenRouterSubject(s.id, provider) for s in cfg.subjects}
+    # Each subject carries its catalogue entry so `reasoning: auto` can be resolved per model.
+    models = pricing.fetch()
+    subjects = {s.id: OpenRouterSubject(s.id, provider, models.get(s.id)) for s in cfg.subjects}
 
     runner = GridRunner(cfg, store, governor, subjects)
     started = time.monotonic()
@@ -227,8 +256,8 @@ def cmd_export(args: argparse.Namespace) -> int:
 
 
 def cmd_sync(args: argparse.Namespace) -> int:
-    prices = pricing.fetch(force=True)
-    console.print(f"[green]synced[/] {len(prices):,} models — cached at {pricing.CACHE}")
+    models = pricing.fetch(force=True)
+    console.print(f"[green]synced[/] {len(models):,} models — cached at {pricing.CACHE}")
     if args.experiment:
         cfg = _load(args.experiment)
         table = Table(box=None, pad_edge=False)
@@ -236,14 +265,22 @@ def cmd_sync(args: argparse.Namespace) -> int:
         table.add_column("$/M in", justify="right")
         table.add_column("$/M out", justify="right")
         table.add_column("context", justify="right")
+        table.add_column("reasoning sent")
         missing = []
         for s in cfg.subjects:
-            price = prices.get(s.id)
-            if price is None:
+            info = models.get(s.id)
+            if info is None:
                 missing.append(s.id)
                 continue
-            pin, pout = price.per_million()
-            table.add_row(s.id, f"{pin:,.3f}", f"{pout:,.3f}", f"{price.context_length:,}")
+            pin, pout = info.per_million()
+            resolved = info.resolve_reasoning()
+            label = "omitted" if resolved is None else resolved["effort"]
+            style = "yellow" if info.reasoning_forced else "green"
+            note = " (mandatory)" if info.reasoning_forced else ""
+            table.add_row(
+                s.id, f"{pin:,.3f}", f"{pout:,.3f}", f"{info.context_length:,}",
+                Text(label + note, style=style),
+            )
         console.print(table)
         if missing:
             console.print(f"[red]not in catalogue:[/] {', '.join(missing)}")

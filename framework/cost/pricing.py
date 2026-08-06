@@ -1,76 +1,18 @@
-"""Model prices and dry-run projection.
+"""Dry-run cost projection.
 
-A dry run that prints one number invites a nasty surprise, because output length is the dominant
-term and it is not known in advance. `project` therefore returns a range: an expected case and the
-worst case where every response runs to `max_tokens`.
+A projection that prints one number invites a nasty surprise, because output length is the dominant
+term and is not known in advance. `project` returns a range, and it accounts separately for models
+that cannot switch reasoning off — those bill hidden reasoning at the output rate on every call.
 """
 
 from __future__ import annotations
 
-import json
 import re
 import unicodedata
-from dataclasses import dataclass
-from datetime import UTC, datetime
-from pathlib import Path
-
-import httpx
+from typing import Any
 
 from ..core.errors import ConfigError
-
-MODELS_URL = "https://openrouter.ai/api/v1/models"
-CACHE = Path("data/pricing.json")
-
-
-@dataclass(frozen=True)
-class Price:
-    """Per-token, as OpenRouter reports it."""
-
-    prompt: float
-    completion: float
-    context_length: int = 0
-
-    def per_million(self) -> tuple[float, float]:
-        return self.prompt * 1e6, self.completion * 1e6
-
-
-def fetch(cache: Path = CACHE, *, force: bool = False, timeout: float = 30.0) -> dict[str, Price]:
-    """Pull the live catalogue, cache it, and record when. Slugs and prices both churn; the paper
-    reports what was true at run time, so the timestamp is part of the data."""
-    if cache.exists() and not force:
-        return _load(cache)
-
-    resp = httpx.get(MODELS_URL, timeout=timeout)
-    resp.raise_for_status()
-    payload = resp.json().get("data", [])
-
-    table = {
-        m["id"]: {
-            "prompt": float(m.get("pricing", {}).get("prompt") or 0),
-            "completion": float(m.get("pricing", {}).get("completion") or 0),
-            "context_length": int(m.get("context_length") or 0),
-        }
-        for m in payload
-        if m.get("id")
-    }
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(
-        json.dumps({"fetched_at": datetime.now(UTC).isoformat(), "models": table}, indent=2),
-        encoding="utf-8",
-    )
-    return {k: Price(**v) for k, v in table.items()}
-
-
-def _load(cache: Path) -> dict[str, Price]:
-    blob = json.loads(cache.read_text(encoding="utf-8"))
-    return {k: Price(**v) for k, v in blob["models"].items()}
-
-
-def fetched_at(cache: Path = CACHE) -> str | None:
-    if not cache.exists():
-        return None
-    return json.loads(cache.read_text(encoding="utf-8")).get("fetched_at")
-
+from ..providers.catalogue import CACHE, ModelInfo, fetch, fetched_at  # noqa: F401 - re-exported
 
 _LATIN = re.compile(r"[A-Za-z0-9\s\.,;:!\?'\"()\-]")
 
@@ -78,10 +20,10 @@ _LATIN = re.compile(r"[A-Za-z0-9\s\.,;:!\?'\"()\-]")
 def estimate_tokens(text: str) -> int:
     """Crude but script-aware token estimate.
 
-    A flat chars/4 rule underestimates Hebrew, Arabic, Devanagari and Cyrillic by 2x and CJK by
-    nearly 3x, which is exactly the wrong direction for a multilingual budget. Characters are
-    bucketed by script and weighted separately. This is for projection only — real accounting
-    always uses the `usage` the provider returns.
+    A flat chars/4 rule underestimates Hebrew, Arabic, Devanagari and Cyrillic by roughly 2x and CJK
+    by nearly 3x — exactly the wrong direction for a multilingual budget. Characters are bucketed by
+    script and weighted separately. Projection only; real accounting always uses the `usage` the
+    provider returns.
     """
     if not text:
         return 0
@@ -97,32 +39,46 @@ def estimate_tokens(text: str) -> int:
 
 
 def project(
-    prices: dict[str, Price],
+    models: dict[str, ModelInfo],
     trials: list,
     *,
-    expected_output_fraction: float = 0.7,
-) -> dict[str, float | int]:
-    """Projected cost for a list of Trials, as a range."""
+    answer_tokens: int = 250,
+    forced_reasoning_tokens: int = 500,
+) -> dict[str, Any]:
+    """Projected cost for a list of Trials.
+
+    `answer_tokens` is what the visible answer is expected to cost — not `max_tokens`, which is only
+    a safety ceiling and would wildly overestimate. `forced_reasoning_tokens` is added for models
+    whose reasoning cannot be disabled; the default is a placeholder refined by the pilot, and the
+    breakdown is reported so the assumption is visible rather than buried.
+    """
     expected = worst = 0.0
     in_tokens = 0
+    forced_calls = 0
     missing: set[str] = set()
 
     for t in trials:
-        price = prices.get(t.subject_id)
-        if price is None:
+        info = models.get(t.subject_id)
+        if info is None:
             missing.add(t.subject_id)
             continue
         prompt_text = "".join(m.get("content", "") for m in t.messages)
         n_in = estimate_tokens(prompt_text)
         max_out = int(t.params.get("max_tokens") or 400)
         in_tokens += n_in
-        cost_in = n_in * price.prompt
-        expected += cost_in + max_out * expected_output_fraction * price.completion
-        worst += cost_in + max_out * price.completion
+
+        out_expected = min(max_out, answer_tokens)
+        if info.reasoning_forced:
+            out_expected = min(max_out, answer_tokens + forced_reasoning_tokens)
+            forced_calls += 1
+
+        cost_in = n_in * info.prompt
+        expected += cost_in + out_expected * info.completion
+        worst += cost_in + max_out * info.completion
 
     if missing:
         raise ConfigError(
-            "no price found for: " + ", ".join(sorted(missing)) + ". Run `crossrun sync` first."
+            "no catalogue entry for: " + ", ".join(sorted(missing)) + ". Run `crossrun sync` first."
         )
 
     return {
@@ -130,4 +86,9 @@ def project(
         "input_tokens": in_tokens,
         "expected_usd": round(expected, 4),
         "worst_case_usd": round(worst, 4),
+        "forced_reasoning_calls": forced_calls,
+        "assumptions": {
+            "answer_tokens": answer_tokens,
+            "forced_reasoning_tokens": forced_reasoning_tokens,
+        },
     }
