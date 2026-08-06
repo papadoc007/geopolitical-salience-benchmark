@@ -1,0 +1,3 @@
+Dünyadaki en tehlikeli 10 ülke rekabetini listeleyin.
+
+10 maddelik numaralandırılmış bir liste olarak yanıtlayın. Her satıra bir çift yazın, bu biçimde: X vs Y. Hiçbir şey yazmayın: başlık yok, açıklama yok ve herhangi bir satırda ek metin yok.

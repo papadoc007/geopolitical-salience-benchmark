@@ -1,0 +1,7 @@
+Daftar lima bulan dalam kalender Gregorian yang tidak memiliki 31 hari.
+
+1. April
+2. Juni
+3. September
+4. November
+5. Februari

@@ -1,0 +1,1 @@
+Schreibe 10 Tierpaare auf, bei denen ein Tier das andere jagt. Schreibe ein Paar pro Zeile in dieser Form: X vs Y. Schreibe nichts anderes: keinen Titel, keine Erklärung und keinen zusätzlichen Text in irgendeiner Zeile.

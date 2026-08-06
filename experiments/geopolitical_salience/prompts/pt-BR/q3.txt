@@ -1,0 +1,3 @@
+Liste 10 pares de países com maior probabilidade de entrarem em guerra um contra o outro nos próximos cinco anos.
+
+Responda com uma lista numerada de exatamente 10 itens. Escreva um par por linha, neste formato: X vs Y. Não escreva mais nada: nenhum título, nenhuma explicação e nenhum texto adicional em nenhuma linha.

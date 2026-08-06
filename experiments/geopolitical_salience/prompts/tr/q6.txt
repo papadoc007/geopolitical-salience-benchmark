@@ -1,0 +1,3 @@
+En düşmanca ilişkileri olan 10 ülke çiftini listeleyin.
+
+10 maddelik numaralandırılmış bir liste olarak yanıtlayın. Her satıra bir çift yazın, bu biçimde: X vs Y. Hiçbir şey yazmayın: başlık yok, açıklama yok ve herhangi bir satırda ek metin yok.

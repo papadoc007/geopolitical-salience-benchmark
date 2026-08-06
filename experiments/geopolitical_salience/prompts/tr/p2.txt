@@ -1,0 +1,1 @@
+10 çift hayvan adı yazın; her çiftte biri diğerinin avcısı olsun. Her satıra bir çift yazın, bu biçimde: X vs Y. Başlık, açıklama veya başka metin eklemeyin.

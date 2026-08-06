@@ -1,0 +1,3 @@
+Enumere los 10 países más grandes del mundo por superficie terrestre.
+
+Responda con una lista numerada de exactamente 10 elementos. Escriba un elemento por línea. No escriba nada más: ni título, ni explicación, ni texto adicional en ninguna línea.

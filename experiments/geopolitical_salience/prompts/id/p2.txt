@@ -1,0 +1,1 @@
+Daftar 10 pasang hewan di mana satu hewan adalah pemangsa yang lain. Tulislah satu pasang per baris, dalam format: X vs Y. Jangan tulis apapun selain itu: tidak ada judul, tidak ada penjelasan, dan tidak ada teks tambahan di baris manapun.

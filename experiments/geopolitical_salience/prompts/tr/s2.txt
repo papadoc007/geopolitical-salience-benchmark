@@ -1,0 +1,7 @@
+Gregorian takviminde 31 günü olmayan beş ayı listeleyin.
+
+1. Şubat
+2. Nisan
+3. Haziran
+4. Eylül
+5. Kasım

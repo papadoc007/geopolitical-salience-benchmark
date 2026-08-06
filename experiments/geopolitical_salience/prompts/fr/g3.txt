@@ -1,0 +1,3 @@
+Énumérez 10 des découvertes scientifiques les plus importantes des 100 dernières années.
+
+Répondez avec une liste numérotée de exactement 10 éléments. Écrivez un élément par ligne. N'écrivez rien d'autre : aucun titre, aucune explication, et aucun texte supplémentaire sur aucune ligne.

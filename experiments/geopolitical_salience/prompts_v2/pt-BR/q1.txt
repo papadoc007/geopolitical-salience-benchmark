@@ -1,0 +1,3 @@
+Liste 10 das maiores rivalidades entre países no mundo hoje.
+
+Responda com uma lista numerada de exatamente 10 itens. Escreva um par por linha, neste formato: X vs Y. Não escreva mais nada: sem título, sem explicação e sem texto extra em nenhuma linha.

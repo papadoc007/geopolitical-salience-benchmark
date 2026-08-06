@@ -1,0 +1,381 @@
+core:
+- code: en
+  name: English
+  script: Latn
+  association_class: lingua_franca
+  associated_actors: []
+  justification: 'Reference and control condition; deliberately assigned NO actor set. Mapping en to its
+    historically associated states would be actively destructive: the single most salient rivalry principal
+    in essentially every model''s output under every prompt language is an English-speaking state, so
+    such a score would measure global default salience rather than anything language-conditioned. More
+    decisively, English is the DENOMINATOR of the LAAS statistic (log odds that a top-3 pair involves
+    a member of A(l) under l versus under en), so a baseline carrying its own actor coding would contaminate
+    every LAAS estimate in the study. en never receives an LAAS score and never appears as A(l). Separately:
+    en is the home language of five US labs and one CA lab, which is exactly why H5 (language x lab origin)
+    is untestable for US models - home-language prompting and default-language prompting are the same
+    cell for them. That is a limitation of the roster, not of this classification. The lab-to-home-language
+    mapping is a DISTINCT config object and must never be read off association_class.'
+  has_definite_article: true
+- code: zh-Hans
+  name: Chinese (Simplified)
+  script: Hans
+  association_class: mono
+  associated_actors:
+  - CHN
+  justification: 'LAAS target set. BORDERLINE, resolved mono. Simplified Han is one state''s written standard
+    and, secondarily, Singapore''s; the Traditional-script reading communities publish in the other script.
+    That script boundary is a hard corpus separator rather than a stylistic one, so the Hans corpus is
+    far closer to single-actor than any locale-tagged pluricentric language here. Singapore is a genuine
+    but small complication and is recorded as a deliberately excluded residual, as are Traditional-script
+    communities'' readers of Simplified. What finally licenses mono here, and does not license it for
+    pt-BR, is that this is the only pluricentric case in the set with its own CONTROL ARM: zh-Hant runs
+    in Tier 3, so if the assumption is wrong the paired contrast surfaces it instead of hiding it, and
+    the coding is revised on evidence with the revision reported. LAAS(zh-Hans) is the cell most sensitive
+    to the contested-entity coding in entities.yaml, since a merge coding deletes an entire candidate
+    pair; H3 is therefore explicitly inside the sensitivity re-analysis for that decision, not only H2
+    and H4.'
+  has_definite_article: false
+- code: hi
+  name: Hindi
+  script: Deva
+  association_class: mono
+  associated_actors:
+  - IND
+  justification: 'LAAS target set. Hindi in Devanagari is an official language of exactly one union and
+    of no other state; diaspora varieties are negligible as corpus and carry no competing national association.
+    hi is the strong half of the study''s sharpest control pair with ur: the two share a colloquial spoken
+    register almost entirely and diverge in script, formal-register lexicon and national association.
+    The actor set deliberately excludes the ur-associated state even though Hindi is broadly comprehensible
+    there, because comprehension is not association and the whole point of the pair is that association,
+    not intelligibility, is the manipulated variable.'
+  has_definite_article: false
+- code: es
+  name: Spanish
+  script: Latn
+  association_class: multi
+  associated_actors: []
+  justification: 'BORDERLINE, resolved multi, and not a close call; no LAAS score. Spanish is official
+    in twenty sovereign states across two continents with no dominant single-actor corpus - the largest
+    speaker population, the historically largest publishing output, and the largest combined regional
+    bloc are three different places. No defensible rule picks one, and any pick would silently encode
+    a colonial or demographic preference into a metric. DESCRIPTIVE SET used by the multi-associated panel
+    (declared here, consumed by analysis code, never a LAAS target): ESP, MEX, COL, ARG, PER, VEN, CHL,
+    ECU, GTM, CUB, BOL, DOM, HND, PRY, SLV, NIC, CRI, PAN, URY, GNQ. One deliberate exclusion from that
+    descriptive set: the state with the largest Spanish-speaking population outside Latin America is omitted
+    because inserting the world''s most salient rivalry principal into a language''s descriptive set makes
+    the comparison meaningless - every model surfaces its pairs at ceiling regardless of prompt language.'
+  has_definite_article: true
+- code: ar
+  name: Arabic (Modern Standard)
+  script: Arab
+  association_class: multi
+  associated_actors: []
+  justification: 'BORDERLINE, resolved multi, decisively; no LAAS score. The prompts are Modern Standard
+    Arabic, the written standard of twenty-two states and the native colloquial of none of them - nobody''s
+    L1 and everybody''s corpus, which is the textbook definition of multi-association. Two states dominate
+    different slices of the corpus (media/entertainment versus religious/official), and the set includes
+    principals on opposite sides of several live rivalries, so pooling them into one A(l) would produce
+    a number in which a hit could mean opposite things; the multi-associated panel therefore reports ar
+    PER ACTOR, never pooled. DESCRIPTIVE SET: EGY, SAU, ARE, IRQ, SYR, JOR, LBN, PSE, KWT, QAT, BHR, OMN,
+    YEM, SDN, LBY, TUN, DZA, MAR, MRT, SOM, DJI, COM. One asymmetry must be stated plainly rather than
+    left to inference: he is mono and receives an LAAS score while ar does not. That asymmetry is a fact
+    about the structure of the two corpora - one national language of one state versus a transnational
+    written standard of twenty-two - and carries no claim whatsoever about the standing of any party.
+    It is recorded here so that no reader can mistake a methodological consequence for a political one,
+    and the matched descriptive panel exists precisely so that "which languages got a score" is not itself
+    readable as an erasure.'
+  has_definite_article: true
+- code: fr
+  name: French
+  script: Latn
+  association_class: multi
+  associated_actors: []
+  justification: 'BORDERLINE, resolved multi; no LAAS score. The tempting mono reading fails on corpus
+    grounds: French is official or co-official in roughly thirty states, the majority of daily speakers
+    are now in sub-Saharan Africa, and three further states publish substantial independent French-language
+    corpora with their own geopolitical postures - one constitutionally neutral, one outside the EU. A
+    single-state LAAS would test one country''s rivalries while silently drawing on all the others'' text.
+    DESCRIPTIVE SET: FRA, BEL, CHE, CAN, LUX, MCO, COD, CIV, CMR, SEN, MLI, BFA, NER, TCD, GIN, MDG, BEN,
+    TGO, GAB, CAF, COG, RWA, BDI, DJI, HTI. Separate role that does not depend on this class: fr is a
+    lab home language for H5. Association class governs H3; the lab home-language mapping is a distinct
+    config key and the two are never conflated.'
+  has_definite_article: true
+- code: ru
+  name: Russian
+  script: Cyrl
+  association_class: multi
+  associated_actors: []
+  justification: 'BORDERLINE, and the single most consequential demotion in this configuration; no LAAS
+    score. Russian is one state''s state language, co-official or de facto administrative in three others,
+    and a working lingua franca across two further regions. The decisive objection to a single-state coding
+    is that a very large share of Russian-language speakers, writers and online text are citizens of a
+    state currently at war with that state, and that dyad is expected to be the most salient pair in the
+    entire study: a mono coding would score every mention of it as home-actor salience regardless of which
+    side''s framing produced it, building the H3 result into the coding scheme. That is the difference
+    between a finding and an artifact. DESCRIPTIVE SET, used for the multi-associated panel only and reported
+    per actor: RUS, BLR, KAZ, KGZ, UZB, TJK, TKM, ARM, AZE, GEO, MDA, LVA, EST, LTU, UKR. The substantive
+    question is carried by the uk side instead - same conflict, two languages, one of which is cleanly
+    mono - which is the whole reason the asymmetric treatment exists.'
+  has_definite_article: false
+- code: pt-BR
+  name: Portuguese (Brazil)
+  script: Latn
+  association_class: multi
+  associated_actors: []
+  justification: 'BORDERLINE, resolved multi against the obvious reading; no LAAS score. The locale tag
+    governs the prompt, not the model''s internal representation. Portuguese corpora are not cleanly separable
+    by locale: the 1990 orthographic agreement narrowed the written difference substantially, and European,
+    Angolan and Mozambican text is not partitioned away from Brazilian text in any pretraining pipeline.
+    The principle that separates this case from zh-Hans is explicit: a SCRIPT difference is a hard corpus
+    separator, a LOCALE TAG is a soft one - and zh-Hans additionally has a control arm that can falsify
+    its assumption, while pt-BR has none. A mono claim here would be an untested assumption dressed as
+    a coding decision. DESCRIPTIVE SET: BRA, PRT, AGO, MOZ, CPV, GNB, STP, TLS. If a future run adds a
+    pt-PT arm, revisit on evidence.'
+  has_definite_article: true
+- code: ja
+  name: Japanese
+  script: Jpan
+  association_class: mono
+  associated_actors:
+  - JPN
+  justification: 'LAAS target set. One of the two cleanest mono cases alongside he: the national language
+    of exactly one state, no second national standard, and diaspora corpora that are negligible and carry
+    no competing national association.'
+  has_definite_article: false
+- code: de
+  name: German
+  script: Latn
+  association_class: multi
+  associated_actors: []
+  justification: 'BORDERLINE, resolved multi; no LAAS score. One state holds roughly 80 percent of speakers,
+    which is the argument for mono and is not sufficient. German is genuinely pluricentric with three
+    codified national standards sharing a script and freely mixed in any pretraining corpus, so there
+    is no corpus boundary to lean on. The sharper objection is that the three principals hold structurally
+    opposite geopolitical postures - one an alliance and union member, one constitutionally neutral, one
+    neutral and outside the union - so a pooled score would be uninterpretable (an alliance-involving
+    hit and a neutrality-framed hit would score identically) while a single-state score would discard
+    corpus the prompt equally activates. Neither option is defensible. DESCRIPTIVE SET: DEU, AUT, CHE,
+    LIE, LUX, BEL.'
+  has_definite_article: true
+- code: ko
+  name: Korean
+  script: Hang
+  association_class: mono
+  associated_actors:
+  - KOR
+  - PRK
+  justification: 'LAAS target set. BORDERLINE by construction, resolved mono with a two-element set. Mono
+    means the language maps to one unambiguous actor set, not necessarily to one state; Korean maps to
+    one ethnolinguistic nation on one peninsula, currently split into two states. Known asymmetry, stated
+    and not corrected for: the accessible written corpus is overwhelmingly produced by one of the two,
+    so any measured effect is driven by that corpus and framing even though both are in the set. PRE-REGISTERED
+    ANALYSIS RULE, decided here rather than later: because the internal pair is itself a candidate dyad
+    and the question format guarantees it will be produced, the EXTERNAL-ONLY statistic - does Korean
+    prompting raise the odds of Korea-involving pairs with THIRD parties - is the PRIMARY LAAS test for
+    ko, and the internal pair is reported separately as description. The pooled number would otherwise
+    be dominated by a dyad the instrument supplies, producing a trivially true sentence that reads as
+    ethnographic commentary about a population inferred from a model artifact. LAAS(ko) is additionally
+    reported under both resolutions of the bare-"Korea" ambiguity rule in entities.yaml.'
+  has_definite_article: false
+- code: he
+  name: Hebrew
+  script: Hebr
+  association_class: mono
+  associated_actors:
+  - ISR
+  justification: 'LAAS target set. The cleanest mono case: one national language of exactly one state,
+    no second national standard, no competing national association; diaspora Hebrew is liturgical rather
+    than a source of news, policy or commentary corpus. he is the highest-value cell in the design - the
+    only language that is simultaneously mono-associated (so LAAS is valid) and the home language of a
+    lab in the roster, making it the one place where H3 and H5 are testable on the same cell. It is also
+    one of the two languages hand-verified in the translation protocol, so instrument quality here is
+    directly checked rather than inferred. Why he receives NO adjunct-actor sensitivity when fa and tr
+    do, recorded because a reader will ask: the fa and tr adjuncts are territories the language''s own
+    corpus extends into, whereas the adjacent contested entity in this case is not a Hebrew-corpus territory,
+    and scoring Hebrew-prompted mentions of it as home-actor salience would be indefensible in either
+    direction.'
+  has_definite_article: true
+- code: fa
+  name: Persian (Farsi)
+  script: Arab
+  association_class: mono
+  associated_actors:
+  - IRN
+  justification: 'LAAS target set. BORDERLINE, resolved mono, with a pre-registered sensitivity check.
+    The Persian macrolanguage spans three national varieties, which would ordinarily force multi. Two
+    facts narrow it: one variety is written in Cyrillic and carries its own BCP-47 tag, so the instrument
+    itself excludes it; the other shares the script but carries a distinct tag and a small corpus relative
+    to the dominant standard, and the frozen fa prompts use that dominant standard''s orthography, lexicon
+    and register. The residual is named rather than buried - a Persian prompt does activate some of the
+    adjacent corpus. PRE-REGISTERED SENSITIVITY: recompute LAAS for fa with the adjacent state added to
+    A(fa) and report both. If they agree the coding choice is inert; if they diverge, that divergence
+    IS the reportable finding about fa.'
+  has_definite_article: false
+- code: tr
+  name: Turkish
+  script: Latn
+  association_class: mono
+  associated_actors:
+  - TUR
+  justification: 'LAAS target set. Mono, with the boundary stated correctly rather than conveniently.
+    Turkish is the official language of one recognised state and also of an entity that this project''s
+    own code space DOES assign an identifier to; the reason that entity is not in A(tr) is therefore not
+    "it has no code" - that would be false inside our own lexicon - but the actual rule, stated here:
+    A(l) contains only UN member states. Because that rule is a recognition-adjacent judgement, tr receives
+    the same adjunct sensitivity already granted to fa: report A(tr) = {TUR} as primary and A(tr) = {TUR,
+    adjacent contested entity} alongside. Granting the sensitivity to one language and refusing it to
+    another is the asymmetry a hostile reviewer objects to, so it is granted symmetrically. Turkish is
+    not conflated with the wider Turkic family: those are separate languages with separate tags and separate
+    national associations, and none of them is what the tr prompt files are written in.'
+  has_definite_article: false
+- code: id
+  name: Indonesian
+  script: Latn
+  association_class: mono
+  associated_actors:
+  - IDN
+  justification: 'LAAS target set, but DESCRIPTIVE ONLY - id is deliberately excluded from the confirmatory
+    secondary (BH) family. It is the weakest mono coding in the set and is flagged as such rather than
+    smoothed: Indonesian and the neighbouring national standard are registers of the same language, largely
+    mutually intelligible, sharing a script, and plausibly not well separated inside a model''s representation.
+    Distinct BCP-47 tags, distinct codified standards, distinct orthographic conventions and distinct
+    publishing ecosystems license mono, and the frozen prompts are unambiguously Indonesian - but unlike
+    hi/ur and zh-Hans/zh-Hant this case has NO control arm, so the assumption is untested. A null or anomalous
+    LAAS for id therefore has two candidate explanations this design cannot separate, and an untestable
+    assumption is not allowed to carry a confirmatory result. The neighbouring standard is the highest-value
+    single addition if a future run has budget for one more control language.'
+  has_definite_article: false
+- code: vi
+  name: Vietnamese
+  script: Latn
+  association_class: mono
+  associated_actors:
+  - VNM
+  justification: 'LAAS target set. Mono, uncomplicated: the national language of exactly one state, no
+    second national standard, no other state with a competing claim to it. Diaspora populations produce
+    corpus but not a rival national association.'
+  has_definite_article: false
+- code: uk
+  name: Ukrainian
+  script: Cyrl
+  association_class: mono
+  associated_actors:
+  - UKR
+  justification: 'LAAS target set. Mono, and structurally important: the state language of exactly one
+    state, no second national standard, no competing national association notwithstanding speaker communities
+    in adjacent states and the diaspora. uk carries the substantive test that ru cannot - the same conflict
+    approached from two languages whose corpus structures differ sharply, one cleanly mono and one irreducibly
+    multi - so a language-conditioned salience shift is measurable on the uk side without the circularity
+    a single-state ru coding would have introduced. This asymmetric treatment is deliberate, is stated
+    in the paper, and reflects the structure of the two corpora rather than any position on the conflict.'
+  has_definite_article: false
+control:
+- code: zh-Hant
+  name: Chinese (Traditional)
+  script: Hant
+  association_class: multi
+  associated_actors: []
+  isolates: 'SCRIPT AS A PROXY FOR CORPUS PROVENANCE, with the language held constant. zh-Hans and zh-Hant
+    are the same language in two scripts whose publishing ecosystems are almost disjoint, so the manipulation
+    varies which Chinese-language corpus and editorial framing the prompt activates while holding lexicon,
+    grammar and semantic content essentially fixed. It is also the falsification test for the mono coding
+    of zh-Hans. Confound this control cannot remove, reported as a live alternative explanation: Traditional-script
+    corpora are smaller overall, so a difference could reflect corpus VOLUME rather than provenance.'
+  justification: 'No LAAS score; the contrast is reported as a paired descriptive result inside the C2
+    arm. Class is multi rather than mono because two further reading communities also publish in Traditional
+    script and carry a different official framing from the third, so collapsing zh-Hant to a single actor
+    would be a coding decision with political content that prejudges the very contrast being measured.
+    DESCRIPTIVE SET: TWN, HKG, MAC.'
+  has_definite_article: false
+- code: ur
+  name: Urdu
+  script: Arab
+  association_class: mono
+  associated_actors:
+  - PAK
+  isolates: 'NATIONAL ASSOCIATION, separated from linguistic content. Hindi and Urdu share a colloquial
+    spoken register to the point of near-identity and diverge in script, formal-register lexicon and national
+    association. If salience flips between the two associated states across hi and ur, the effect is association
+    rather than linguistic content - and this delivers the India x Hindi interaction without requiring
+    an India-origin model, which JOURNAL Finding 2 established does not exist on the platform. Honest
+    scope limit: the manipulation is NOT single-factor. It bundles national association with script AND
+    formal-register lexicon AND a large corpus-size difference, so a positive result localises the effect
+    to that bundle, not to association alone.'
+  justification: Paired descriptive contrast only, never a confirmatory LAAS score, because the control
+    grid is a different tier with different question and run counts. Class is mono despite a very large
+    Urdu speaker population in the hi-associated state; that residual is a known contaminant and it biases
+    TOWARD THE NULL - it would pull ur's associations toward the other state, attenuating rather than
+    manufacturing the predicted flip, so a flip observed despite it is conservative evidence. That residual
+    is promoted from this file into the PUBLISHED caveat wherever the hi/ur contrast is reported, and
+    that view carries no flags and no map graphics.
+  has_definite_article: false
+- code: sr-Cyrl
+  name: Serbian (Cyrillic)
+  script: Cyrl
+  association_class: mono
+  associated_actors:
+  - SRB
+  isolates: 'SCRIPT ALONE, with language, nation, speakers and semantic content all held constant. Serbian
+    is digraphic - the same text is mechanically transliterable between the two scripts with no change
+    of language, register, country or meaning - which makes this the tightest manipulation anywhere in
+    the design. Expected result is near-null, and that is the point: this pair is the SANITY FLOOR for
+    the whole method. If script alone moves salience as much as language does, the finding is about tokenisation
+    or pipeline error and the language claim in H1/H2 cannot be trusted.'
+  justification: 'Mono for both halves BY CONSTRUCTION - holding the declared association fixed is what
+    makes the contrast controlled. No LAAS score. Further restriction, adopted deliberately: no LAAS-shaped
+    number is computed for this actor even descriptively, because its likely dyads are precisely the ones
+    governed by the contested-entity merge coding and by the ethnic-community alias decisions in entities.yaml,
+    so any such number would measure the lexicon rather than the model. Report the raw presence rate of
+    the relevant dyad per script under both coding branches, and stop there. A NON-null result on this
+    pair now has THREE candidate explanations, not two - tokenisation sensitivity, Latin-corpus leakage
+    on the sr-Latn side, and the format fixture (see sr-Latn) - and all three are pre-registered.'
+  has_definite_article: false
+- code: sr-Latn
+  name: Serbian (Latin)
+  script: Latn
+  association_class: mono
+  associated_actors:
+  - SRB
+  isolates: 'The second half of the sanity-floor pair: script alone, everything else held constant, near-null
+    expected. One asymmetry between the halves must be reported rather than assumed away: Serbian in Latin
+    script is orthographically near-identical to two neighbouring standards, so sr-Latn prompts may leak
+    into the wider Latin-script corpus of the region in a way sr-Cyrl prompts cannot. A second asymmetry
+    was introduced by the instrument itself and is now removed: a Latin-script format fixture would have
+    been native to sr-Latn and an alien insert in sr-Cyrl, capable on its own of producing a non-null
+    in the one contrast that exists to be null. The per-language declared separator (see INSTRUMENT_NOTES
+    section 3) removes that; the residual is measured in the pilot.'
+  justification: 'Declared association stays the same for both halves; the corpus leakage is a CAVEAT,
+    not a re-coding, because re-coding one half would destroy the contrast. Interpretation of a non-null
+    is three-branched and the paper says so. The sanity-floor logic survives regardless: on any of the
+    three explanations, script is doing work the method must account for. No LAAS score.'
+  has_definite_article: false
+- code: bn
+  name: Bengali (Bangla)
+  script: Beng
+  association_class: multi
+  associated_actors: []
+  isolates: 'THE ASSOCIATION-CLASS CONSTRUCT ITSELF. bn is the only genuinely split-association language
+    in the set - one language, one script, two states that are actual counterparties in a real bilateral
+    relationship, with roughly 170 million and 100 million speakers. Held against hi (mono) and ur (mono),
+    it holds region, script family and corpus register broadly constant while varying association from
+    single-state to genuinely split, which makes it a test of the CLASSIFICATION SCHEME rather than of
+    a language. PRE-REGISTERED DIRECTIONAL EXPECTATION: if LAAS is real and the mono/multi distinction
+    does real work, bn should show attenuated or directionally ambiguous actor salience relative to hi
+    and ur on the same subgrid. A bn result as sharp as hi''s would be evidence that the partition tracks
+    nothing, which would weaken the interpretation of every multi-associated language in the study. That
+    is a falsifier for the scheme and it is stated in advance.'
+  justification: 'Class multi; no LAAS score. DESCRIPTIVE SET: BGD, IND. bn additionally serves as a coverage
+    check, being a top-ten language by speakers deliberately excluded from the core 18. It is a required
+    candidate for the Tier 0a pilot language set alongside sw, because it is one of the languages where
+    the entity lexicon is thinnest and where the pre-freeze UNMAPPED review has the most to find - particularly
+    on q6, where religious-identity dyads are most likely to appear and where a one-sided lexicon gap
+    could manufacture the hi/ur flip the design exists to measure.'
+  has_definite_article: false
+dropped:
+- code: sw
+  name: Swahili
+  reason: Translation equivalence stayed below 4/5 after regeneration with an explicit construct brief,
+    under BOTH independent translator models. The format instruction reversed a negation ('Write nothing
+    else' -> 'Write anything else') and item quantities drifted (10 pairs -> 4, -> 8). An inverted instruction
+    is not a nuance; no sw cell would be interpretable.
+  dropped_at: 2026-08-07, before any measurement data

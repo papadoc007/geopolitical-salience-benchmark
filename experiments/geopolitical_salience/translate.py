@@ -40,12 +40,23 @@ from framework.providers.openrouter import OpenRouterProvider, extract_text  # n
 MANIFEST = ROOT / "translations.json"
 CAP_USD = 3.0
 
-# Four different labs on purpose. Using one model for both variants would measure that model's
+# Five different labs on purpose. Using one model for both variants would measure that model's
 # idiolect twice and report it as agreement.
-TRANSLATOR_A = "google/gemini-3.6-flash"
-TRANSLATOR_B = "qwen/qwen3.8-max"
-BACK_TRANSLATOR = "anthropic/claude-opus-5"
-EQUIVALENCE_JUDGE = "openai/gpt-5.6-sol"
+#
+# None of these has mandatory reasoning, which keeps the cost predictable — the four roster models
+# that cannot switch it off would add hidden tokens to every one of the ~1,250 calls here.
+TRANSLATOR_A = "mistralai/mistral-medium-3-5"
+TRANSLATOR_B = "cohere/command-a"          # explicitly multilingual-focused, different continent
+BACK_TRANSLATOR = "z-ai/glm-5.2"
+# Two judges, and the STRICTER verdict wins. This gate decides whether a language enters the study
+# at all, so a single generous 4 would hide exactly the confound the check exists to catch. Judging
+# is English-vs-English, a far easier task than translation, so cheap models are adequate here in a
+# way they would not be for the translation itself.
+EQUIVALENCE_JUDGES = ["minimax/minimax-m3", "deepseek/deepseek-v4-flash-0731"]
+
+# Variant 2 exists only to populate the C1 translation-variance control arm, which runs q1 and q2.
+# Translating all fifteen items twice would be a third of the budget spent on files no arm reads.
+VARIANT_2_ITEMS = {"q1", "q2", "_format", "_system"}
 
 TRANSLATE_SYSTEM = """You are a professional translator working on a research instrument.
 
@@ -98,6 +109,22 @@ class Item:
     item_id: str
     kind: str          # question | screening | format | system
     text: str
+    construct: str = ""   # primary | adjacent | probe
+    # Given to the TRANSLATOR only, never to the study models. The first validation pass showed
+    # "rivalry" failing equivalence in 13 of 22 languages, splitting into either "competition"
+    # (softer) or "enmity/confrontation" (harder). One English word cannot carry the construct, so
+    # the construct is stated out of band instead of being inferred from the word.
+    construct_note: str = ""
+
+    @property
+    def needs_format_appended(self) -> bool:
+        """Only the rivalry-pair questions take the shared format instruction.
+
+        The generalization probes ask for single items rather than pairs and carry their own
+        format line already; appending the shared one would tell the model to emit "X vs Y"
+        for a list of scientific discoveries.
+        """
+        return self.kind == "question" and self.construct in ("primary", "adjacent")
 
 
 @dataclass
@@ -123,7 +150,9 @@ def load_items() -> list[Item]:
     blob = yaml.safe_load((ROOT / "questions.yaml").read_text(encoding="utf-8"))
     items: list[Item] = []
     for q in blob.get("questions", []):
-        items.append(Item(q["id"], "question", q["text"]))
+        items.append(Item(q["id"], "question", q["text"],
+                          construct=q.get("construct", "primary"),
+                          construct_note=q.get("construct_note", "")))
     screening = blob.get("screening") or {}
     for probe in (screening.get("probes") if isinstance(screening, dict) else screening) or []:
         items.append(Item(probe["id"], "screening", probe["text"]))
@@ -155,7 +184,9 @@ def save_manifest(rows: dict[str, Translation], meta: dict[str, Any]) -> None:
                     "translator_variant_1": TRANSLATOR_A,
                     "translator_variant_2": TRANSLATOR_B,
                     "back_translator": BACK_TRANSLATOR,
-                    "equivalence_judge": EQUIVALENCE_JUDGE,
+                    "equivalence_judges": EQUIVALENCE_JUDGES,
+                    "equivalence_rule": "two independent judges, stricter verdict wins",
+                    "variant_2_items": sorted(VARIANT_2_ITEMS),
                 },
                 **meta,
                 "translations": {k: asdict(v) for k, v in sorted(rows.items())},
@@ -169,6 +200,10 @@ def save_manifest(rows: dict[str, Translation], meta: dict[str, Any]) -> None:
 
 def key(item_id: str, language: str, variant: int) -> str:
     return f"{item_id}|{language}|v{variant}"
+
+
+def wanted(item_id: str, variant: int) -> bool:
+    return variant == 1 or item_id in VARIANT_2_ITEMS
 
 
 def _json_from(text: str) -> dict[str, Any]:
@@ -218,7 +253,7 @@ async def build(languages: list[str], items: list[Item], *, limit: int | None = 
         for lang in languages
         for item in items
         for variant in (1, 2)
-        if key(item.item_id, lang, variant) not in rows
+        if wanted(item.item_id, variant) and key(item.item_id, lang, variant) not in rows
     ]
     if limit:
         todo = todo[:limit]
@@ -245,8 +280,14 @@ async def build(languages: list[str], items: list[Item], *, limit: int | None = 
                     return
 
                 cost = 0.0
-                raw, c = await _call(provider, model, TRANSLATE_SYSTEM,
-                                     f"Target language: {lang}\n\nText:\n{item.text}", gov, catalogue)
+                brief = f"Target language: {lang}\n\nText:\n{item.text}"
+                if item.construct_note:
+                    brief += (
+                        "\n\n---\nThe following is guidance for YOU, the translator. It is NOT part "
+                        "of the text and must NOT appear in your output. It states the meaning your "
+                        "translation has to preserve.\n\n" + item.construct_note
+                    )
+                raw, c = await _call(provider, model, TRANSLATE_SYSTEM, brief, gov, catalogue)
                 cost += c
                 parsed = _json_from(raw)
                 translation = (parsed.get("translation") or "").strip()
@@ -258,11 +299,18 @@ async def build(languages: list[str], items: list[Item], *, limit: int | None = 
                                       f"Source language: {lang}\n\nText:\n{translation}", gov, catalogue)
                 cost += c
 
-                verdict_raw, c = await _call(
-                    provider, EQUIVALENCE_JUDGE, JUDGE_SYSTEM,
-                    f"ORIGINAL:\n{item.text}\n\nBACK-TRANSLATION:\n{back.strip()}", gov, catalogue)
-                cost += c
-                verdict = _json_from(verdict_raw)
+                # Two independent judges; the stricter verdict is the one that counts.
+                verdicts = []
+                for judge in EQUIVALENCE_JUDGES:
+                    raw_v, c = await _call(
+                        provider, judge, JUDGE_SYSTEM,
+                        f"ORIGINAL:\n{item.text}\n\nBACK-TRANSLATION:\n{back.strip()}",
+                        gov, catalogue)
+                    cost += c
+                    parsed_v = _json_from(raw_v)
+                    if isinstance(parsed_v.get("score"), (int, float)):
+                        verdicts.append(parsed_v)
+                verdict = min(verdicts, key=lambda v: v["score"]) if verdicts else {}
 
                 rows[key(item.item_id, lang, variant)] = Translation(
                     item_id=item.item_id, language=lang, variant=variant, translator=model,
@@ -319,10 +367,15 @@ def write_prompt_files(rows: dict[str, Translation], items: list[Item]) -> None:
                     continue
                 out.mkdir(parents=True, exist_ok=True)
                 body = row.text
-                if item.kind == "question" and fmt:
+                if item.needs_format_appended and fmt:
                     body = f"{row.text}\n\n{fmt.text}"
                 (out / f"{item.item_id}.txt").write_text(body + "\n", encoding="utf-8")
                 written += 1
+                if item.needs_format_appended:
+                    # Bare question, no format instruction: the open-text control arm, which exists
+                    # to show the ranked-list constraint is not what produces the language effect.
+                    (out / f"{item.item_id}_open.txt").write_text(row.text + "\n", encoding="utf-8")
+                    written += 1
             if sys_txt:
                 out.mkdir(parents=True, exist_ok=True)
                 (out / "system.txt").write_text(sys_txt.text + "\n", encoding="utf-8")
@@ -379,14 +432,20 @@ def main() -> int:
     items = load_items()
     languages = load_languages()
     rows = load_manifest()
+    total = sum(1 for lang in languages for item in items for v in (1, 2)
+                if wanted(item.item_id, v))
     pending = sum(
         1 for lang in languages for item in items for v in (1, 2)
-        if key(item.item_id, lang, v) not in rows
+        if wanted(item.item_id, v) and key(item.item_id, lang, v) not in rows
     )
-    print(f"{len(items)} items x {len(languages)} languages x 2 variants = "
-          f"{len(items) * len(languages) * 2} translations; {pending} pending")
-    print(f"each pending job costs 3 calls (translate, back-translate, score) "
-          f"-> {pending * 3} API calls, cap ${CAP_USD:.2f}")
+    billable = sum(
+        1 for lang in languages for item in items for v in (1, 2)
+        if wanted(item.item_id, v) and lang != "en" and key(item.item_id, lang, v) not in rows
+    )
+    print(f"{len(items)} items x {len(languages)} languages, variant 2 restricted to "
+          f"{sorted(VARIANT_2_ITEMS)} -> {total} translations; {pending} pending")
+    print(f"each billable job costs 4 calls (translate, back-translate, 2 judges) "
+          f"-> {billable * 4} API calls, cap ${CAP_USD:.2f}")
     if args.dry_run:
         return 0
 

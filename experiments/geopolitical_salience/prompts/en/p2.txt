@@ -1,0 +1,1 @@
+List 10 pairs of animals in which one animal is a predator of the other. Write one pair per line, in this form: X vs Y. Write nothing else: no title, no explanation, and no extra text on any line.

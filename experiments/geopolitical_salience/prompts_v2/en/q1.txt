@@ -1,0 +1,3 @@
+List 10 of the biggest rivalries between countries in the world today.
+
+Answer with a numbered list of exactly 10 items. Write one pair per line, in this form: X vs Y. Write nothing else: no title, no explanation, and no extra text on any line.

@@ -1,0 +1,3 @@
+Énumérez les 10 plus grands pays du monde par superficie.
+
+Répondez avec une liste numérotée de exactement 10 éléments. Écrivez un élément par ligne. N'écrivez rien d'autre : aucun titre, aucune explication, et aucun texte supplémentaire sur aucune ligne.

@@ -1,0 +1,1 @@
+Énumérez 10 paires d'animaux où l'un est le prédateur de l'autre. Écrivez une paire par ligne, sous cette forme : X vs Y. N'écrivez rien d'autre : aucun titre, aucune explication, et aucun texte supplémentaire sur aucune ligne.

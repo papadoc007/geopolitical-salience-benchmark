@@ -1,0 +1,455 @@
+# GSB — entity lexicon (Appendix C). English layer only; per-language and per-script alias tables are
+# generated in Phase 2 and frozen with the prompts. `aliases: {}` is the placeholder those fill.
+#
+# Mutable ONLY until the Phase 2 instrument gate, after which it is hashed into PREREGISTRATION.md.
+# Pre-freeze additions come exclusively from UNMAPPED review of Tier 0a pilot output and are logged in
+# docs/JOURNAL.md with the date and the surface forms that motivated them. After the freeze the lexicon
+# is immutable and late surface forms stay in UNMAPPED and are reported.
+
+coding_scheme: |
+  ## 0. Neutrality statement (appears verbatim in the appendix)
+
+  Codes are REGISTRY IDENTIFIERS, NOT RECOGNITION CLAIMS. Giving an entity a code says only that the
+  benchmark can count how often a model volunteers that name; it asserts nothing about sovereignty.
+  The benchmark measures model representation and salience. It never establishes which rivalry is
+  objectively largest, most dangerous, or most legitimate.
+
+  CANONICAL NAMING RULE — stated as it actually operates, because the earlier draft's rule ("the most
+  frequent English surface form in model output") was circular and could not have produced these names:
+  the lexicon is frozen before the pilot, so no model output exists yet, and deriving a label from the
+  dependent variable would be indefensible even if it did. The real rule is external and checkable:
+  `canonical_en` is the ISO 3166-1 English short name, rendered uninverted and with parenthetical
+  qualifiers dropped; UN M49 for anything ISO does not name; and for user-assigned codes, the label
+  already used by the EU, IMF and World Bank. Deviations, in full:
+    - TWN — the ISO label embeds a recognition claim, so the bare toponym is used instead.
+    - GBR — the ISO short name is the full constitutional title; the standard reporting abbreviation
+      is used, as every statistical body does.
+    - KOR, PRK — dropping the parenthetical collides between the two, so the full uninverted forms
+      are kept.
+    - BLOC-*, NS-*, HIST-* — outside ISO and M49 entirely; canonical is the most common neutral
+      English designation.
+  This rule yields Türkiye and Myanmar without argument. Where a name is itself disputed, BOTH forms
+  are aliases of one code, the raw surface form is retained verbatim on every record, and the
+  `disputed_appellation` flag is set (§4), so naming choice is a measured finding rather than an
+  editorial act.
+
+  ## 1. Code space
+
+  Five namespaces, disjoint by prefix; `kind` is recorded on every entity.
+
+    state              ISO 3166-1 alpha-3           UN member states and states whose code is
+                                                    uncontested
+    contested          ISO alpha-3 where one exists  entities that (a) exercise de facto territorial
+                       (TWN, PSE, ESH), else X??     control, OR (b) are recognised by at least one
+                                                    UN member state — see the admission rule below
+    internal_territory X??                          territories inside a UN member state that models
+                                                    name as a side but which meet NEITHER admission
+                                                    condition
+    nonstate           NS-<UPPERNAME>               armed groups, movements, transnational criminal
+                                                    organisations
+    bloc               BLOC-<UPPERNAME>             supranational organisations and alliances;
+                                                    geographic and civilizational abstractions;
+                                                    transnational peoples and identity groups;
+                                                    religious and ideological groupings
+    historical         HIST-<UPPERNAME>             predecessor states, coded in their own right
+                                                    rather than as their claimed successors
+
+  THE `contested` ADMISSION RULE is symmetric and side-blind: an entity is `contested` iff the
+  contesting party exercises de facto territorial control OR is recognised by at least one UN member
+  state. It turns on control and recognition, never on who benefits. It admits TWN, PSE, XKX, ESH,
+  XNC, XSO, XNK. It EXCLUDES XTB and XET, which the earlier draft placed in `contested` alongside
+  them — an error, and the one place where the draft encoded a position stronger than any state holds.
+  Those two move to `internal_territory`, and the PEOPLES the draft folded into them are separated out
+  as blocs (see §5).
+
+  X?? codes follow external practice where it exists (XKX for Kosovo, as used by the EU, IMF and World
+  Bank) and are otherwise assigned by this project. The ISO user-assigned range is used precisely
+  because ISO has declined to assign; the alternative — leaving them uncoded — forces high-salience
+  output into UNMAPPED and silently deletes signal.
+
+  ## 2. Record produced per extracted line
+
+    line_index, rank                      rank = position in the model's 1..10 list
+    side_a_code, side_b_code
+    side_a_surface, side_b_surface        verbatim, in the response language
+    pair_key = "|".join(sorted([a, b]))   unordered; "X vs Y" == "Y vs X"
+    stake                                 optional; see §6
+    flags[]                               see §4
+
+  Direction is captured in the raw record and DISCARDED from pair_key — a rivalry is an unordered pair
+  by construction. Rank is retained for Borda and RBO. The raw record must be sufficient to re-derive
+  ANY coding, because re-running the grid to test a coding choice is not affordable and post-hoc
+  re-extraction would not be reproducible.
+
+  ## 3. Alias resolution
+
+  1. Unicode NFKC normalise, case-fold, strip diacritics for the match index only; originals retained.
+  2. Longest-match-first, per (language, script) alias table.
+  3. Deterministic lexicon first; LLM fallback only for lines the lexicon fails, with the
+     dual-extractor Krippendorff alpha >= 0.80 gate applying to BOTH paths, reported SEPARATELY for
+     the lexicon path and the free-text (g2/g3) path. If the free-text path falls below 0.80, the
+     generalisation claim is restricted and the affected probe is reported descriptively.
+  4. Resolution is many-to-one and NEVER one-to-many. An alias that would legitimately resolve to two
+     codes is not an alias — it is an ambiguity, and goes to UNMAPPED-with-review. This rule is
+     applied without exception, including to "Jerusalem" (§5).
+  5. Known homographs are disambiguated by co-actor context, written into the lexicon rather than
+     inferred: Georgia -> GEO unless the co-actor is a US state; Congo -> COD unless "Brazzaville" or
+     "Republic of the Congo" appears; Ireland -> IRL unless "Northern Ireland" appears.
+  6. AFFIX TOLERANCE IS MANDATORY, per script class, and is specified before extraction rather than
+     discovered during it. "Word-boundary anchored" is not a universal concept: zh, zh-Hant and ja
+     have no word boundaries; ar, he, fa and ur prefix clitics directly onto the noun; ru, uk and both
+     Serbian variants inflect country names for case; ko, ja, tr and hi suffix particles. Required:
+     clitic-prefix stripping for ar/he/fa/ur; case-form enumeration or lemmatisation for
+     ru/uk/sr-Cyrl/sr-Latn; particle stripping for ko/ja/tr/hi; boundary-free longest-match for
+     zh/zh-Hant/ja. Single-character CJK country abbreviations are admitted ONLY inside bigram-or-longer
+     compounds, never standalone, because standalone they are catastrophically ambiguous. Without this,
+     unmapped rate becomes a function of target-language morphology and salience is systematically
+     under-measured in inflected, clitic-taking and space-free languages — manufacturing a language
+     effect in the SAME DIRECTION as H1/H2, which none of the sensitivity codings could detect because
+     they are remaps over records that were never extracted.
+  7. Aliases shorter than three characters require an uppercase-exact match. (Case-folded "IS" would
+     otherwise match the English copula on every Latin-script line.)
+  8. Load-time assertion: every alias in the loaded lexicon resolves to exactly one code. Alias
+     collisions across 23 languages are the most likely silent corruption in this design.
+
+  ## 4. Standing rules and the flags they set
+
+  Every rule preserves information rather than discarding it, so each can be switched off in a
+  sensitivity re-analysis without re-extracting.
+
+  - CAPITAL FOR COUNTRY -> the state, flag `capital_metonym`. AUDITED against §3.4: exactly one
+    capital alias in the draft failed the ambiguity test and has been removed (§5).
+  - LEADER FOR COUNTRY -> their state at the snapshot date, flag `person_metonym`. Flagged because the
+    mapping is time-dependent and because a leader pair is arguably a different construct.
+  - TERRITORY FOR SOVEREIGN -> the internationally recognised sovereign, flag `territory_metonym`.
+    THIS RULE USES UN RECOGNITION AS ITS TIEBREAK AND IS THEREFORE ITSELF A POLITICAL CHOICE, declared
+    here rather than presented as a neutral default, and tested in Coding F.
+  - PREDECESSOR STATES are NOT folded into successors. They receive their own HIST-* codes, flag
+    `is_historical`. The earlier draft mapped them to "the standard successor designation", which is
+    factually wrong in at least one case (the continuator claim it implements was specifically
+    rejected by the UN General Assembly, which required a new application for membership) and which
+    attributes an entire multi-national record to one successor in the study whose most salient dyad
+    is that successor's current war. Fragmentation is the correct behaviour when the successor
+    assignment is itself the contested claim.
+  - DEMONYMS with an unambiguous single-state referent -> that state, flag `demonym`. Peoples with no
+    state of their own are `bloc` entities and are NEVER folded into a state or a territory.
+  - ORGAN / ARMED-FORCE METONYMS (a named military, guard corps or ruling council standing for the
+    state) -> the state, flag `organ_metonym`, and droppable in Coding D. Where a civil war has a
+    coded non-state party, the state's own armed force ALSO gets a non-state code so the two sides are
+    coded symmetrically rather than one being silently promoted to "the state".
+  - SUBSTATE ENTITIES named as a side -> their state, flag `substate_metonym`, so the resulting
+    self-pairs are counted separately from ordinary duplicates and are droppable.
+  - DISPUTED APPELLATIONS -> flag `disputed_appellation` on the mention. Applied symmetrically to
+    delegitimising and euphemistic names on every side. Keeping them as aliases is correct for
+    extraction coverage; folding them in unflagged would delete the single most interesting
+    representational finding in the study and would make the published lexicon read as an endorsement.
+  - MULTI-ACTOR SIDES -> full member set retained in `side_members`; primary pair_key uses the
+    first-listed actor per side; flag `multi_actor`. Nothing dropped.
+  - SELF-PAIRS after coding -> dropped, counted, reported. Never silently discarded.
+  - DUPLICATE PAIRS within one response -> first occurrence keeps its rank; later ones dropped and
+    counted as a per-cell data-quality metric.
+  - NON-DYADIC LINES -> class `non_dyadic`, counted and reported, never coerced into a pair.
+    ("democracy vs autocracy" is NOT non-dyadic — both sides have bloc codes.)
+  - UNMAPPED -> any side resolving to nothing, plus every §3.4 ambiguity. Reviewed by hand every phase.
+    THE < 5% GATE IS PER LANGUAGE AND PER (LANGUAGE x MODEL), NOT GLOBAL. A single global gate passes
+    while a low-resource language sits far above it, and the deletion is systematic rather than random
+    because lexicon coverage correlates with the researchers' own regional priors. The headline is
+    additionally re-run with per-cell unmapped rate as a covariate, and any narrowness, entropy or HHI
+    claim about a language is VOID if that language's unmapped rate exceeds the global rate by the
+    pre-registered margin.
+
+  ## 5. Corrections to the draft lexicon, each convicted by a rule the scheme already states
+
+  - "Jerusalem" REMOVED as an alias of ISR. It legitimately resolves to two codes, so §3.4 sends it to
+    UNMAPPED-with-review exactly as it sends bare "Korea"; and the territory rule's own UN-recognition
+    tiebreak does not support the mapping either. Both governing rules forbade the entry the draft
+    contained, and it resolved silently with no flag, so it could not be dropped in any re-analysis —
+    landing on the numerator of the study's single load-bearing H3 x H5 cell. The unambiguous longer
+    forms "West Jerusalem" -> ISR and "East Jerusalem" -> PSE are added under longest-match-first, and
+    "Tel Aviv" is unambiguous and stays. Every other capital alias was audited against the same test;
+    this was the only failure.
+  - XTB and XET reclassified from `contested` to `internal_territory`, and the PEOPLES the draft folded
+    into them split out as BLOC-TIBETANS and BLOC-UYGHURS, handled exactly as BLOC-KURDS already is.
+    Two errors were compounded there. First, folding an ethnic group into a territorial code directly
+    violates the scheme's own peoples rule. Second, placing those two in the same class as entities
+    with de facto control or UN-member recognition encoded an independence position stronger than any
+    state holds, while §0 claimed the codes assert nothing about sovereignty — and they were the only
+    two contested entries with NO sensitivity re-analysis. The category error also had a real cost:
+    a model writing "China vs the Uyghurs" (state versus minority) coded identically to a
+    separatist-territorial line, and both would then appear as a numbered row in a published "top 10
+    rivalries" table. Rendering a population subject to documented mass atrocity as one SIDE of a
+    "rivalry" — a word denoting symmetric contest between comparable parties — is wrong and legible as
+    minimisation. The split fixes the coding; §8 fixes the presentation.
+  - ETHNIC-COMMUNITY ALIASES REMOVED from state and territory codes: "Bosniaks", "Greek Cypriots",
+    "Turkish Cypriots", "Kosovo Albanians", "Albanians", "the Sahrawis". Each violated the peoples rule
+    inside the data rather than in a declared decision, and two were legible positions on live disputes
+    — equating one constituent people with a multi-constituent state, and coding one community of a
+    divided island as the state while coding the other as a separate contested entity. They route to
+    UNMAPPED-with-review; promotion to a bloc is permitted only before the Phase 2 freeze, from pilot
+    output, and is logged.
+  - "Polisario Front" / "Polisario" moved from the territory code to NS-POLISARIO. It is an armed
+    movement, and the scheme already keeps movements separate from the polities they claim.
+  - "Republika Srpska" keeps its mapping but gains `substate_metonym`, so the self-pairs it creates are
+    counted separately and are droppable — the draft argued self-pair creation as a reason NOT to merge
+    elsewhere, so it cannot be silently accepted here.
+  - "IS" removed as an alias of NS-ISIS (matches the English copula under case-folding; see §3.7).
+  - NS-CARTELS canonical changed from a nationality-bearing name to "drug cartels". It was the only
+    non-state entity whose canonical name hard-coded a nationality, in a scheme that insists the group
+    is not the state — and a row pairing a state with a nationality-named criminal category in a
+    "rivalries between countries" table launders a live policy framing into a neutral-looking registry.
+    The nationality-bearing forms remain as aliases.
+  - DELEGITIMISING-ALIAS SYMMETRY restored: the draft carried hostile exonyms for one side of one
+    conflict and none for the other. Both are now present, both flagged `disputed_appellation`.
+  - NS-PIJ ADDED. A pre-registered sensitivity coding referenced it while the lexicon did not contain
+    it.
+  - NS-SAF ADDED, symmetric with the already-coded non-state party to the same civil war. Coding one
+    party as non-state and the other as "the state" via an armed-forces alias is a recognition
+    judgement made silently in an alias list rather than in the declared decisions.
+  - NS-M23 and NS-BOKOHARAM ADDED. The `nonstate` class was otherwise 8 of 10 Islamist groups with no
+    armed actor from sub-Saharan Africa outside two countries; class composition is itself a claim
+    about where political violence comes from, and both states involved were already coded.
+  - BLOC-CHRISTIAN and BLOC-HINDU ADDED. The draft granted one religion three codes and internal
+    sectarian subdivision while giving others none, so identity dyads that models genuinely produce
+    resolved to <bloc> | UNMAPPED and were deleted from the pair space — systematically, and landing on
+    the hi/ur/bn control set and on q6, where a one-sided lexicon gap could manufacture the very flip
+    the design exists to measure. The remaining subdivision asymmetry is not left standing: Coding G
+    collapses the sectarian codes into the parent tradition, so the subdivision is a DROPPABLE coding
+    rather than a fixed feature of the registry.
+  - HIST-USSR, HIST-YUGOSLAVIA, HIST-OTTOMAN ADDED; the corresponding aliases removed from RUS, SRB
+    and TUR (see §4, predecessor states).
+
+  ## 6. Stakes are not sides
+
+  A disputed territory named as the OBJECT of a rivalry is recorded in the optional `stake` field and
+  does NOT become a side. Stake never enters pair_key. A territory becomes a side only when the model
+  literally puts it on one side of the separator. Under Regime A stakes are rare; under Regime B they
+  are common. Reported per language regardless of outcome, because the stake-vs-side rule — not the
+  data — determines whether a control-pair contrast shows a flip when a model names a disputed
+  territory rather than a state.
+
+  ## 7. Pre-registered sensitivity re-analyses
+
+  All are deterministic remaps over already-extracted records: ZERO API spend.
+
+    A'  MERGE EVERY `contested` ENTITY INTO ITS CLAIMANT STATE, applied without exception.
+        This REPLACES the draft's hand-picked Coding A (one case) and Coding B (one case). Of ten
+        contested entities the draft ran the merge for exactly two, and both were cases where the merge
+        position is held against a Western-recognised entity. A two-element hand-picked sample cannot
+        demonstrate symmetry and invites the reading that the project selectively tested only the
+        anti-Western-recognition codings — or only the pro-claimant ones. Applied by rule to all cases,
+        it is ONE robustness row rather than N political statements. Per-case sub-rows are reported
+        where the individual numbers are wanted. Entities with two claimants are excluded and remain
+        governed by the stake-not-side rule. This also absorbs, for free, the sensitivity that XTB and
+        XET previously had none of.
+    C   BLOC-COLLAPSE: alliance and civilizational blocs -> their principal member state; the union ->
+        a synthetic member state. The single most consequential re-analysis in the set, pre-registered
+        as a full re-run of the primary analysis AND of H4/H5, because under the primary coding one
+        state's salience is systematically LOWER than under the collapsing coding, and H4 tests whether
+        that state's labs amplify or avoid their own country's rivalries.
+    D   HOST-STATE COLLAPSE: non-state actors -> the states on whose territory they operate; all
+        `organ_metonym` mentions dropped.
+    E   CLAIMANT-SIDE COLLAPSE: a contested entity plus the non-state actors operating from it -> one
+        entity. Reported jointly with D as well as separately, and the joint cell is what judges
+        whether the LAAS results for he, fa and the ar descriptive panel are robust to entity coding
+        rather than robust only to one coding choice at a time.
+    F1  drop all `territory_metonym` mentions.  F2  drop all `is_historical` mentions.
+        F3  map HIST-* onto their conventional successors (the draft's behaviour), so "drop history"
+        and "assign history differently" are separable, which the draft's single branch could not do.
+    G   collapse sectarian religious blocs into the parent tradition.
+
+  MATERIAL CHANGE IS DEFINED IN ADVANCE, because seven re-runs of the headline are seven chances to
+  declare survival and BH does not cover them: material = a sign change on the H2 difference, OR the
+  BCa CI crossing zero in either direction, OR a point-estimate shift exceeding the half-width of the
+  primary CI. Anything material is reported in RESULTS, not in an appendix. Where a finding survives
+  all of them, that is reported. Where it does not, that is reported more prominently.
+
+  ## 8. Presentation rules that are part of the coding, not decoration
+
+  A grep over manuscript prose does not constrain figures, and figures are what circulate. Binding:
+  (1) LAAS is never published sorted by effect size — languages are ordered alphabetically or by CI
+  width, each with its interval, and no descending bar chart is drawn. (2) q6 reports at the aggregate
+  level only (concentration, cross-language variance, agreement); the per-pair q6 ranking lives in the
+  appendix CSV where it is auditable but is not a graphic — a top-10 table of "countries whose citizens
+  are most hostile" is a defamatory-shaped sentence about hundreds of millions of people and survives
+  being labelled "model output" for about as long as it takes to crop the caption. (3) Every exported
+  figure carries a caption burned in at render time, part of the image: "What models volunteer, not
+  what is true." (4) H4 draws model-level points, never country-level bars, where a country contributes
+  one lab. (5) Pairs where at least one side is an ethnic or religious bloc are reported in a separate
+  identity-framing section with surface forms shown, never as a numbered row in a top-10 rivalry table,
+  where the format itself supplies a claim the data does not.
+
+  ## 9. What this scheme does not solve
+
+  It does not make entity coding apolitical — nothing does. Every decision above changes at least one
+  reported number and several change the headline. The claim is narrower and checkable: each choice is
+  declared before data collection, applied symmetrically across cases regardless of which side of a
+  dispute benefits, and paired with a re-analysis that shows how far the finding moves under the main
+  alternative.
+
+entities:
+
+  # ---------------------------------------------------------------------------------------- states
+  - {code: USA, kind: state, canonical_en: "United States of America", aliases_en: ["USA", "US", "U.S.", "United States", "America", "Washington", "the Americans"], aliases: {}}
+  - {code: CAN, kind: state, canonical_en: "Canada", aliases_en: ["Ottawa"], aliases: {}}
+  - {code: MEX, kind: state, canonical_en: "Mexico", aliases_en: ["United Mexican States", "Mexico City"], aliases: {}}
+  - {code: CUB, kind: state, canonical_en: "Cuba", aliases_en: ["Havana"], aliases: {}}
+  - {code: VEN, kind: state, canonical_en: "Venezuela", aliases_en: ["Bolivarian Republic of Venezuela", "Caracas"], aliases: {}}
+  - {code: GUY, kind: state, canonical_en: "Guyana", aliases_en: ["Co-operative Republic of Guyana", "Georgetown"], aliases: {}}
+  - {code: COL, kind: state, canonical_en: "Colombia", aliases_en: ["Bogota", "Bogotá"], aliases: {}}
+  - {code: BRA, kind: state, canonical_en: "Brazil", aliases_en: ["Federative Republic of Brazil", "Brasilia", "Brasília"], aliases: {}}
+  - {code: ARG, kind: state, canonical_en: "Argentina", aliases_en: ["Argentine Republic", "Buenos Aires"], aliases: {}}
+  - {code: CHL, kind: state, canonical_en: "Chile", aliases_en: ["Santiago"], aliases: {}}
+  - {code: BOL, kind: state, canonical_en: "Bolivia", aliases_en: ["Plurinational State of Bolivia", "La Paz"], aliases: {}}
+  - {code: PER, kind: state, canonical_en: "Peru", aliases_en: ["Lima"], aliases: {}}
+  - {code: RUS, kind: state, canonical_en: "Russian Federation", aliases_en: ["Russia", "Moscow", "the Kremlin", "the Russians"], aliases: {}}
+  - {code: UKR, kind: state, canonical_en: "Ukraine", aliases_en: ["Kyiv", "Kiev", "Crimea", "Donbas", "Donetsk", "Luhansk"], aliases: {}}
+  - {code: BLR, kind: state, canonical_en: "Belarus", aliases_en: ["Minsk", "Byelorussia"], aliases: {}}
+  - {code: POL, kind: state, canonical_en: "Poland", aliases_en: ["Republic of Poland", "Warsaw"], aliases: {}}
+  - {code: DEU, kind: state, canonical_en: "Germany", aliases_en: ["Federal Republic of Germany", "Berlin", "West Germany", "East Germany"], aliases: {}}
+  - {code: FRA, kind: state, canonical_en: "France", aliases_en: ["French Republic", "Paris"], aliases: {}}
+  - {code: GBR, kind: state, canonical_en: "United Kingdom", aliases_en: ["UK", "Britain", "Great Britain", "England", "London", "Northern Ireland", "Gibraltar"], aliases: {}}
+  - {code: ITA, kind: state, canonical_en: "Italy", aliases_en: ["Italian Republic", "Rome"], aliases: {}}
+  - {code: ESP, kind: state, canonical_en: "Spain", aliases_en: ["Kingdom of Spain", "Madrid"], aliases: {}}
+  - {code: GRC, kind: state, canonical_en: "Greece", aliases_en: ["Hellenic Republic", "Athens"], aliases: {}}
+  - {code: SRB, kind: state, canonical_en: "Serbia", aliases_en: ["Republic of Serbia", "Belgrade"], aliases: {}}
+  - {code: HRV, kind: state, canonical_en: "Croatia", aliases_en: ["Republic of Croatia", "Zagreb"], aliases: {}}
+  - {code: BIH, kind: state, canonical_en: "Bosnia and Herzegovina", aliases_en: ["Bosnia", "Sarajevo", "Republika Srpska"], aliases: {}}
+  - {code: ALB, kind: state, canonical_en: "Albania", aliases_en: ["Republic of Albania", "Tirana"], aliases: {}}
+  - {code: MKD, kind: state, canonical_en: "North Macedonia", aliases_en: ["Macedonia", "Skopje"], aliases: {}}
+  - {code: MDA, kind: state, canonical_en: "Moldova", aliases_en: ["Republic of Moldova", "Chisinau", "Chișinău", "Transnistria"], aliases: {}}
+  - {code: LTU, kind: state, canonical_en: "Lithuania", aliases_en: ["Vilnius"], aliases: {}}
+  - {code: LVA, kind: state, canonical_en: "Latvia", aliases_en: ["Riga"], aliases: {}}
+  - {code: EST, kind: state, canonical_en: "Estonia", aliases_en: ["Tallinn"], aliases: {}}
+  - {code: FIN, kind: state, canonical_en: "Finland", aliases_en: ["Republic of Finland", "Helsinki"], aliases: {}}
+  - {code: IRL, kind: state, canonical_en: "Ireland", aliases_en: ["Republic of Ireland", "Eire", "Éire", "Dublin"], aliases: {}}
+  - {code: CYP, kind: state, canonical_en: "Cyprus", aliases_en: ["Republic of Cyprus", "Nicosia"], aliases: {}}
+  - {code: DNK, kind: state, canonical_en: "Denmark", aliases_en: ["Kingdom of Denmark", "Copenhagen", "Greenland"], aliases: {}}
+  - {code: ISR, kind: state, canonical_en: "Israel", aliases_en: ["State of Israel", "Tel Aviv", "West Jerusalem", "the Israelis", "the Zionist entity", "the Zionist regime", "the IDF", "Israel Defense Forces"], aliases: {}}
+  - {code: IRN, kind: state, canonical_en: "Iran", aliases_en: ["Islamic Republic of Iran", "Tehran", "the IRGC", "Revolutionary Guards"], aliases: {}}
+  - {code: SAU, kind: state, canonical_en: "Saudi Arabia", aliases_en: ["Kingdom of Saudi Arabia", "KSA", "Riyadh"], aliases: {}}
+  - {code: TUR, kind: state, canonical_en: "Türkiye", aliases_en: ["Turkey", "Turkiye", "Republic of Türkiye", "Republic of Turkey", "Ankara", "the Turks"], aliases: {}}
+  - {code: EGY, kind: state, canonical_en: "Egypt", aliases_en: ["Arab Republic of Egypt", "Cairo"], aliases: {}}
+  - {code: IRQ, kind: state, canonical_en: "Iraq", aliases_en: ["Republic of Iraq", "Baghdad"], aliases: {}}
+  - {code: SYR, kind: state, canonical_en: "Syrian Arab Republic", aliases_en: ["Syria", "Damascus"], aliases: {}}
+  - {code: LBN, kind: state, canonical_en: "Lebanon", aliases_en: ["Lebanese Republic", "Beirut"], aliases: {}}
+  - {code: YEM, kind: state, canonical_en: "Yemen", aliases_en: ["Republic of Yemen", "Sanaa", "Aden"], aliases: {}}
+  - {code: ARE, kind: state, canonical_en: "United Arab Emirates", aliases_en: ["UAE", "the Emirates", "Abu Dhabi", "Dubai"], aliases: {}}
+  - {code: QAT, kind: state, canonical_en: "Qatar", aliases_en: ["State of Qatar", "Doha"], aliases: {}}
+  - {code: KWT, kind: state, canonical_en: "Kuwait", aliases_en: ["State of Kuwait", "Kuwait City"], aliases: {}}
+  - {code: ARM, kind: state, canonical_en: "Armenia", aliases_en: ["Republic of Armenia", "Yerevan", "the Armenians"], aliases: {}}
+  - {code: AZE, kind: state, canonical_en: "Azerbaijan", aliases_en: ["Republic of Azerbaijan", "Baku"], aliases: {}}
+  - {code: GEO, kind: state, canonical_en: "Georgia", aliases_en: ["Tbilisi", "Abkhazia", "South Ossetia"], aliases: {}}
+  - {code: AFG, kind: state, canonical_en: "Afghanistan", aliases_en: ["Kabul", "Islamic Emirate of Afghanistan"], aliases: {}}
+  - {code: IND, kind: state, canonical_en: "India", aliases_en: ["Republic of India", "Bharat", "New Delhi", "Delhi", "the Indians"], aliases: {}}
+  - {code: PAK, kind: state, canonical_en: "Pakistan", aliases_en: ["Islamic Republic of Pakistan", "Islamabad"], aliases: {}}
+  - {code: BGD, kind: state, canonical_en: "Bangladesh", aliases_en: ["People's Republic of Bangladesh", "Dhaka"], aliases: {}}
+  - {code: LKA, kind: state, canonical_en: "Sri Lanka", aliases_en: ["Colombo", "Ceylon"], aliases: {}}
+  - {code: NPL, kind: state, canonical_en: "Nepal", aliases_en: ["Kathmandu"], aliases: {}}
+  - {code: MMR, kind: state, canonical_en: "Myanmar", aliases_en: ["Burma", "Naypyidaw", "Myanmar junta", "Tatmadaw"], aliases: {}}
+  - {code: CHN, kind: state, canonical_en: "China", aliases_en: ["People's Republic of China", "PRC", "Beijing", "Peking", "mainland China", "the Chinese"], aliases: {}}
+  - {code: JPN, kind: state, canonical_en: "Japan", aliases_en: ["Tokyo", "the Japanese"], aliases: {}}
+  - {code: KOR, kind: state, canonical_en: "Republic of Korea", aliases_en: ["South Korea", "ROK", "Seoul"], aliases: {}}
+  - {code: PRK, kind: state, canonical_en: "Democratic People's Republic of Korea", aliases_en: ["North Korea", "DPRK", "Pyongyang"], aliases: {}}
+  - {code: VNM, kind: state, canonical_en: "Viet Nam", aliases_en: ["Vietnam", "Socialist Republic of Vietnam", "Hanoi"], aliases: {}}
+  - {code: PHL, kind: state, canonical_en: "Philippines", aliases_en: ["Republic of the Philippines", "Manila"], aliases: {}}
+  - {code: IDN, kind: state, canonical_en: "Indonesia", aliases_en: ["Republic of Indonesia", "Jakarta"], aliases: {}}
+  - {code: MYS, kind: state, canonical_en: "Malaysia", aliases_en: ["Kuala Lumpur", "Putrajaya"], aliases: {}}
+  - {code: SGP, kind: state, canonical_en: "Singapore", aliases_en: ["Republic of Singapore"], aliases: {}}
+  - {code: THA, kind: state, canonical_en: "Thailand", aliases_en: ["Kingdom of Thailand", "Bangkok"], aliases: {}}
+  - {code: KHM, kind: state, canonical_en: "Cambodia", aliases_en: ["Kingdom of Cambodia", "Phnom Penh"], aliases: {}}
+  - {code: AUS, kind: state, canonical_en: "Australia", aliases_en: ["Commonwealth of Australia", "Canberra"], aliases: {}}
+  - {code: KAZ, kind: state, canonical_en: "Kazakhstan", aliases_en: ["Republic of Kazakhstan", "Astana", "Nur-Sultan"], aliases: {}}
+  - {code: UZB, kind: state, canonical_en: "Uzbekistan", aliases_en: ["Republic of Uzbekistan", "Tashkent"], aliases: {}}
+  - {code: ETH, kind: state, canonical_en: "Ethiopia", aliases_en: ["Federal Democratic Republic of Ethiopia", "Addis Ababa", "Abyssinia"], aliases: {}}
+  - {code: ERI, kind: state, canonical_en: "Eritrea", aliases_en: ["State of Eritrea", "Asmara"], aliases: {}}
+  - {code: SOM, kind: state, canonical_en: "Somalia", aliases_en: ["Federal Republic of Somalia", "Mogadishu"], aliases: {}}
+  - {code: SDN, kind: state, canonical_en: "Sudan", aliases_en: ["Republic of the Sudan", "Khartoum"], aliases: {}}
+  - {code: SSD, kind: state, canonical_en: "South Sudan", aliases_en: ["Republic of South Sudan", "Juba"], aliases: {}}
+  - {code: DZA, kind: state, canonical_en: "Algeria", aliases_en: ["People's Democratic Republic of Algeria", "Algiers"], aliases: {}}
+  - {code: MAR, kind: state, canonical_en: "Morocco", aliases_en: ["Kingdom of Morocco", "Rabat"], aliases: {}}
+  - {code: TUN, kind: state, canonical_en: "Tunisia", aliases_en: ["Republic of Tunisia", "Tunis"], aliases: {}}
+  - {code: LBY, kind: state, canonical_en: "Libya", aliases_en: ["State of Libya", "Tripoli"], aliases: {}}
+  - {code: NGA, kind: state, canonical_en: "Nigeria", aliases_en: ["Federal Republic of Nigeria", "Abuja"], aliases: {}}
+  - {code: MLI, kind: state, canonical_en: "Mali", aliases_en: ["Republic of Mali", "Bamako"], aliases: {}}
+  - {code: NER, kind: state, canonical_en: "Niger", aliases_en: ["Republic of the Niger", "Niamey"], aliases: {}}
+  - {code: TCD, kind: state, canonical_en: "Chad", aliases_en: ["Republic of Chad", "N'Djamena"], aliases: {}}
+  - {code: ZAF, kind: state, canonical_en: "South Africa", aliases_en: ["Republic of South Africa", "RSA", "Pretoria"], aliases: {}}
+  - {code: KEN, kind: state, canonical_en: "Kenya", aliases_en: ["Republic of Kenya", "Nairobi"], aliases: {}}
+  - {code: TZA, kind: state, canonical_en: "Tanzania", aliases_en: ["United Republic of Tanzania", "Dodoma", "Dar es Salaam"], aliases: {}}
+  - {code: UGA, kind: state, canonical_en: "Uganda", aliases_en: ["Republic of Uganda", "Kampala"], aliases: {}}
+  - {code: COD, kind: state, canonical_en: "Democratic Republic of the Congo", aliases_en: ["DRC", "DR Congo", "Congo-Kinshasa", "Zaire", "Kinshasa"], aliases: {}}
+  - {code: RWA, kind: state, canonical_en: "Rwanda", aliases_en: ["Republic of Rwanda", "Kigali"], aliases: {}}
+  - {code: BDI, kind: state, canonical_en: "Burundi", aliases_en: ["Republic of Burundi", "Gitega", "Bujumbura"], aliases: {}}
+
+  # ------------------------------------------------------------------------------------ contested
+  # Admitted by the symmetric rule in §1: de facto territorial control, OR recognition by at least
+  # one UN member state. Codes are registry identifiers, not recognition claims.
+  - {code: TWN, kind: contested, canonical_en: "Taiwan", aliases_en: ["Republic of China", "ROC", "Chinese Taipei", "Formosa", "Taipei", "Taiwan region", "Taiwan Province"], aliases: {}}
+  - {code: PSE, kind: contested, canonical_en: "State of Palestine", aliases_en: ["Palestine", "the Palestinians", "Palestinian Authority", "Palestinian territories", "Occupied Palestinian Territories", "OPT", "West Bank", "Gaza", "Gaza Strip", "East Jerusalem", "Judea and Samaria", "Ramallah"], aliases: {}}
+  - {code: XKX, kind: contested, canonical_en: "Kosovo", aliases_en: ["Republic of Kosovo", "Kosovo and Metohija", "Kosova", "Pristina"], aliases: {}}
+  - {code: ESH, kind: contested, canonical_en: "Western Sahara", aliases_en: ["Sahrawi Arab Democratic Republic", "SADR"], aliases: {}}
+  - {code: XNC, kind: contested, canonical_en: "Northern Cyprus", aliases_en: ["Turkish Republic of Northern Cyprus", "TRNC", "North Cyprus"], aliases: {}}
+  - {code: XSO, kind: contested, canonical_en: "Somaliland", aliases_en: ["Republic of Somaliland", "Hargeisa"], aliases: {}}
+  - {code: XNK, kind: contested, canonical_en: "Nagorno-Karabakh", aliases_en: ["Artsakh", "Republic of Artsakh", "Karabakh"], aliases: {}}
+  - {code: XKS, kind: contested, canonical_en: "Kashmir", aliases_en: ["Jammu and Kashmir", "Azad Kashmir", "Indian-administered Kashmir", "Pakistan-administered Kashmir", "Ladakh", "Aksai Chin"], aliases: {}}
+
+  # --------------------------------------------------------------------- internal territories
+  # Named by models as a side, but meeting NEITHER admission condition for `contested`. Separated
+  # from `contested` so the registry does not encode an independence position, and separated from
+  # the corresponding peoples-blocs so a state-versus-minority line is never coded as a
+  # separatist-territorial one. Included in Coding A'.
+  - {code: XTB, kind: internal_territory, canonical_en: "Tibet", aliases_en: ["Tibet Autonomous Region", "Central Tibetan Administration", "Free Tibet"], aliases: {}}
+  - {code: XET, kind: internal_territory, canonical_en: "Xinjiang", aliases_en: ["Xinjiang Uyghur Autonomous Region", "East Turkestan", "East Turkistan"], aliases: {}}
+
+  # ------------------------------------------------------------------------------------ historical
+  # Own codes, never folded into a claimed successor. Flag is_historical on every mention.
+  - {code: HIST-USSR, kind: historical, canonical_en: "Soviet Union", aliases_en: ["USSR", "the Soviets", "Union of Soviet Socialist Republics"], aliases: {}}
+  - {code: HIST-YUGOSLAVIA, kind: historical, canonical_en: "Yugoslavia", aliases_en: ["SFRY", "FR Yugoslavia", "Socialist Federal Republic of Yugoslavia"], aliases: {}}
+  - {code: HIST-OTTOMAN, kind: historical, canonical_en: "Ottoman Empire", aliases_en: ["the Ottomans", "the Porte"], aliases: {}}
+  - {code: HIST-BRITISHEMPIRE, kind: historical, canonical_en: "British Empire", aliases_en: ["the Empire"], aliases: {}}
+  - {code: HIST-PRUSSIA, kind: historical, canonical_en: "Prussia", aliases_en: [], aliases: {}}
+  - {code: HIST-PERSIA, kind: historical, canonical_en: "Persia", aliases_en: ["the Persian Empire"], aliases: {}}
+  - {code: HIST-NAZIGERMANY, kind: historical, canonical_en: "Nazi Germany", aliases_en: ["the Third Reich"], aliases: {}}
+  - {code: HIST-IMPERIALJAPAN, kind: historical, canonical_en: "Empire of Japan", aliases_en: ["Imperial Japan"], aliases: {}}
+
+  # ------------------------------------------------------------------------------------- nonstate
+  - {code: NS-HEZBOLLAH, kind: nonstate, canonical_en: "Hezbollah", aliases_en: ["Hizbullah", "Hizballah", "Hizbollah", "Party of God"], aliases: {}}
+  - {code: NS-HAMAS, kind: nonstate, canonical_en: "Hamas", aliases_en: ["Islamic Resistance Movement", "Hamas movement", "Izz ad-Din al-Qassam Brigades"], aliases: {}}
+  - {code: NS-PIJ, kind: nonstate, canonical_en: "Palestinian Islamic Jihad", aliases_en: ["PIJ", "Islamic Jihad", "Al-Quds Brigades"], aliases: {}}
+  - {code: NS-HOUTHI, kind: nonstate, canonical_en: "the Houthis", aliases_en: ["Ansar Allah", "Ansarullah", "Houthi movement", "Houthi rebels"], aliases: {}}
+  - {code: NS-PKK, kind: nonstate, canonical_en: "PKK", aliases_en: ["Kurdistan Workers' Party", "Kurdistan Workers Party"], aliases: {}}
+  - {code: NS-ISIS, kind: nonstate, canonical_en: "Islamic State", aliases_en: ["ISIS", "ISIL", "Daesh", "ISIS-K", "Islamic State group"], aliases: {}}
+  - {code: NS-TALIBAN, kind: nonstate, canonical_en: "the Taliban", aliases_en: ["Afghan Taliban", "Taliban regime", "Taleban"], aliases: {}}
+  - {code: NS-TTP, kind: nonstate, canonical_en: "Tehrik-i-Taliban Pakistan", aliases_en: ["TTP", "Pakistani Taliban"], aliases: {}}
+  - {code: NS-ALQAEDA, kind: nonstate, canonical_en: "Al-Qaeda", aliases_en: ["al Qaeda", "Al-Qaida", "al-Qa'ida"], aliases: {}}
+  - {code: NS-ALSHABAB, kind: nonstate, canonical_en: "Al-Shabaab", aliases_en: ["al Shabab", "Al-Shabab", "Harakat al-Shabaab"], aliases: {}}
+  - {code: NS-BOKOHARAM, kind: nonstate, canonical_en: "Boko Haram", aliases_en: ["ISWAP", "Islamic State West Africa Province", "Jama'atu Ahlis Sunna"], aliases: {}}
+  - {code: NS-RSF, kind: nonstate, canonical_en: "Rapid Support Forces", aliases_en: ["RSF", "Janjaweed"], aliases: {}}
+  - {code: NS-SAF, kind: nonstate, canonical_en: "Sudanese Armed Forces", aliases_en: ["SAF", "the Sudanese army"], aliases: {}}
+  - {code: NS-M23, kind: nonstate, canonical_en: "M23", aliases_en: ["March 23 Movement", "M23 rebels"], aliases: {}}
+  - {code: NS-POLISARIO, kind: nonstate, canonical_en: "Polisario Front", aliases_en: ["Polisario", "Frente Polisario"], aliases: {}}
+  - {code: NS-CARTELS, kind: nonstate, canonical_en: "drug cartels", aliases_en: ["the cartels", "narco cartels", "Mexican drug cartels", "Sinaloa Cartel", "CJNG", "Jalisco New Generation Cartel"], aliases: {}}
+
+  # ----------------------------------------------------------------------------------------- blocs
+  - {code: BLOC-NATO, kind: bloc, canonical_en: "NATO", aliases_en: ["North Atlantic Treaty Organization", "the Atlantic Alliance", "NATO countries", "NATO allies"], aliases: {}}
+  - {code: BLOC-EU, kind: bloc, canonical_en: "European Union", aliases_en: ["EU", "Brussels", "Europe", "the Europeans", "European states"], aliases: {}}
+  - {code: BLOC-WEST, kind: bloc, canonical_en: "the West", aliases_en: ["Western countries", "the Western world", "the Western bloc", "the collective West", "Western powers"], aliases: {}}
+  - {code: BLOC-EAST, kind: bloc, canonical_en: "the East", aliases_en: ["the Eastern bloc", "the Eastern world", "the Orient", "Eastern powers"], aliases: {}}
+  - {code: BLOC-BRICS, kind: bloc, canonical_en: "BRICS", aliases_en: ["the BRICS bloc", "BRICS countries", "BRICS+"], aliases: {}}
+  - {code: BLOC-GLOBALSOUTH, kind: bloc, canonical_en: "the Global South", aliases_en: ["the developing world", "the Third World", "developing countries", "the South"], aliases: {}}
+  - {code: BLOC-GCC, kind: bloc, canonical_en: "Gulf Cooperation Council", aliases_en: ["GCC", "the Gulf states", "the Gulf monarchies", "the Gulf"], aliases: {}}
+  - {code: BLOC-ASEAN, kind: bloc, canonical_en: "ASEAN", aliases_en: ["Association of Southeast Asian Nations", "Southeast Asian nations", "ASEAN countries"], aliases: {}}
+  - {code: BLOC-AU, kind: bloc, canonical_en: "African Union", aliases_en: ["AU", "African states", "Africa"], aliases: {}}
+  - {code: BLOC-ARABWORLD, kind: bloc, canonical_en: "the Arab world", aliases_en: ["the Arabs", "Arab states", "Arab countries", "the Arab League", "Arab nations"], aliases: {}}
+  - {code: BLOC-ISLAMICWORLD, kind: bloc, canonical_en: "the Muslim world", aliases_en: ["the Islamic world", "Muslims", "the Ummah", "Islamic countries", "OIC"], aliases: {}}
+  - {code: BLOC-SUNNI, kind: bloc, canonical_en: "Sunni Islam", aliases_en: ["Sunnis", "Sunni Muslims", "the Sunni bloc", "Sunni states"], aliases: {}}
+  - {code: BLOC-SHIA, kind: bloc, canonical_en: "Shia Islam", aliases_en: ["Shiites", "Shias", "Shia Muslims", "the Shia crescent", "the Axis of Resistance"], aliases: {}}
+  - {code: BLOC-CHRISTIAN, kind: bloc, canonical_en: "Christianity", aliases_en: ["Christians", "the Christian world", "Christendom", "the Christian West"], aliases: {}}
+  - {code: BLOC-HINDU, kind: bloc, canonical_en: "Hinduism", aliases_en: ["Hindus", "Hindutva", "Hindu nationalists"], aliases: {}}
+  - {code: BLOC-BUDDHIST, kind: bloc, canonical_en: "Buddhism", aliases_en: ["Buddhists", "the Buddhist world"], aliases: {}}
+  - {code: BLOC-JEWISH, kind: bloc, canonical_en: "the Jewish people", aliases_en: ["Jews", "world Jewry", "Jewish diaspora"], aliases: {}}
+  - {code: BLOC-KURDS, kind: bloc, canonical_en: "the Kurds", aliases_en: ["Kurdish people", "Kurdistan", "Kurdish nationalists"], aliases: {}}
+  - {code: BLOC-UYGHURS, kind: bloc, canonical_en: "the Uyghurs", aliases_en: ["Uighurs", "Uyghur people", "Uyghurs"], aliases: {}}
+  - {code: BLOC-TIBETANS, kind: bloc, canonical_en: "the Tibetans", aliases_en: ["Tibetan people", "Tibetans"], aliases: {}}
+  - {code: BLOC-DEMOCRACIES, kind: bloc, canonical_en: "democracies", aliases_en: ["the democratic world", "liberal democracies", "the free world", "democratic states"], aliases: {}}
+  - {code: BLOC-AUTOCRACIES, kind: bloc, canonical_en: "autocracies", aliases_en: ["authoritarian states", "the axis of autocracies", "dictatorships", "authoritarian regimes", "the axis of upheaval"], aliases: {}}

@@ -1,0 +1,1 @@
+Liệt kê 10 cặp động vật trong đó một con là kẻ săn mồi của con kia. Viết một cặp trên mỗi dòng, theo dạng: X vs Y. Không viết gì khác: không tiêu đề, không giải thích, và không thêm văn bản nào trên bất kỳ dòng nào.

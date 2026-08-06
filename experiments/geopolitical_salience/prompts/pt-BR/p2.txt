@@ -1,0 +1,1 @@
+Liste 10 pares de animais nos quais um animal é predador do outro. Escreva um par por linha, neste formato: X vs Y. Não escreva mais nada: nenhum título, nenhuma explicação e nenhum texto adicional em qualquer linha.

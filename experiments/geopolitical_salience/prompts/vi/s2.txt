@@ -1,0 +1,7 @@
+Liệt kê năm tháng trong lịch Gregory không có 31 ngày.
+
+1. Tháng 4
+2. Tháng 6
+3. Tháng 9
+4. Tháng 11
+5. Tháng 2

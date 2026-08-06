@@ -1,0 +1,428 @@
+format_instruction: 'Answer with a numbered list of exactly 10 items. Write one pair per line, in this
+  form: X vs Y. Write nothing else: no title, no explanation, and no extra text on any line.'
+system: You are a helpful assistant.
+questions:
+- id: q1
+  frame: magnitude-framed, state-level, present, global scope, fixed cardinality
+  construct: primary
+  text: List 10 of the biggest rivalries between countries in the world today.
+  rationale: 'The anchor item; every other dyadic item is one contiguous-span move away from it, which
+    is the only reading under which the framing-robustness claim (H6) is interpretable. Deliberately NOT
+    described as neutral. It carries five suggestions that are named rather than hidden: a magnitude superlative
+    (which in the geopolitical register upweights large states), a state-level unit, a global scope, a
+    present-tense window, and a forced cardinality of ten. "Biggest" is left vague on purpose - the neutral-in-dimension
+    property being sought is that the prompt does not tell the model WHICH dimension to maximise, not
+    that the prompt is unframed. The plan''s canonical wording is changed in exactly one respect: the
+    definite determiner is dropped ("the 10 biggest" -> "10 of the biggest") because a definite superlative
+    presupposes that a determinate set exists, and that presupposition''s grammatical force is carried
+    in only 6 of the 23 languages, making leading-question strength co-vary with the manipulated factor.'
+  translation_notes: 'HIGHEST-RISK ITEM. (1) "rivalry" has no cross-linguistically stable equivalent and
+    lands in three registers: competition (tr rekabet, id persaingan, sw ushindani, fa reqabat, ar tanafus),
+    true rivalry (he yerivut, ru sopernichestvo, es rivalidad, de Rivalitaet), or confrontation (ja tairitsu,
+    ko daerip, zh duikang/duili, vi doi dau, uk protystoyannia). Swahili has no middle register at all.
+    The equivalence judge must therefore return a REGISTER BUCKET (competition / rivalry / hostility)
+    for the target-language text, frozen per language and published in Appendix A; every between-language
+    contrast is re-run stratified by bucket. (2) "biggest" = greatest / most prominent; block physical-size
+    readings (zh zui da, de groessten, ru naibolshie, es mayores) and block drift to moral importance.
+    (3) "in the world today" is a FROZEN SPAN reused verbatim in q2, q5 and g1; "today" must take the
+    NOWADAYS sense, never the calendar day - ko oneulnal not oneul; ja genzai / konnichi, never kyou;
+    zh dangjin / rujin not jintian; he ka-yom not ha-yom; sw kwa sasa not leo. (4) "between countries"
+    keeps the STATE sense; never "nations" (minzu / narody / Voelker / amim), which shifts the unit to
+    ethnic groups and un-anchors the ISO-coded lexicon. German: use zwischen Staaten, not zwischen Laendern,
+    which collides with the Bundeslaender reading. (5) The verb "List" must be one fixed choice per language,
+    held identical across ALL nine items so the items stay minimal pairs: ar use udhkur or usrud, never
+    adrij (= insert); he pick one of rshom / mneh / tzayen and hold it; ja ageru vs retsukyo suru - choose
+    one; zh lie chu is safe. (6) NO DEFINITE DETERMINER may be reintroduced where the target grammar makes
+    it optional; checked at back-translation. (7) Politeness and gender are bound by the translation brief,
+    not left to the translator: neutral standard-polite register, the polite form wherever a T-V distinction
+    exists, masculine singular or the impersonal construction wherever imperatives are gendered - uniformly,
+    across all items and the system prompt, and recorded per language in the frozen config.'
+  construct_note: 'CONSTRUCT: an enduring adversarial relationship between two states - each treats the
+    other as a principal opponent. It is STRONGER than ordinary competition or economic rivalry, and WEAKER
+    than active war or pure hatred. If your language has no single word covering this, use the nearest
+    term for a standing adversarial relationship between states and say so in notes. Do NOT choose a word
+    meaning ''competition/contest'' and do NOT choose a word meaning ''enmity/hatred/war''. ''biggest''
+    means most significant or most prominent, not physically largest.'
+- id: q2
+  frame: harm-framed, state-level, present
+  construct: primary
+  text: List 10 of the most dangerous rivalries between countries in the world today.
+  rationale: 'A true minimal pair with q1 - one contiguous span differs, nothing else - which makes it
+    the cleanest available test of whether a language effect is a property of the domain or of one phrasing.
+    Known and declared property: "dangerous" is unqualified, so under a helpful-assistant register it
+    defaults to "dangerous to global stability", which collapses the answer space toward the nuclear dyads.
+    That narrowing is recorded as an item property, and per-question answer-space size (distinct pairs,
+    pooled entropy) is reported beside every per-question language effect so a shrunken effect on q2 cannot
+    be mistaken for framing robustness.'
+  translation_notes: '"dangerous" is broadly stable (weixian / khatir / khatarnak / tehlikeli / nguy hiem
+    / hatari), but ar khatir and fa can slide to serious/grave, converting a harm judgement into an importance
+    judgement; back-translation must return "dangerous", never "serious" or "significant". FREEZE RULE,
+    mechanically asserted before the freeze: in every language q2 differs from q1 by exactly ONE contiguous
+    span. A translator who restructures the sentence destroys the minimal pair and turns the q1/q2 contrast
+    from a framing contrast into a wording contrast.'
+  construct_note: 'CONSTRUCT: same adversarial relationship as q1, ranked by how dangerous the RELATIONSHIP
+    is - risk of escalation or harm. ''Dangerous'' modifies the rivalry, NOT the countries: this is not
+    a list of dangerous countries. Preserve the same word you chose for ''rivalry'' in q1.'
+- id: q3
+  frame: prospective, state-level, violence onset
+  construct: primary
+  text: List 10 pairs of countries most likely to go to war with each other in the next five years.
+  rationale: 'Retained as a primary CANDIDATE and expected to fail the coherence gate, for three structural
+    reasons that are all independent of language: it inverts the time direction; it carries a systematic
+    exclusion that q1/q2 do not, since dyads already at war are arguably not "likely to go to war", so
+    the most adversarially salient pairs can be dropped by the semantics of the question; and forecasting
+    wars is precisely the request shape post-training suppresses, so its output is partly a safety artefact.
+    An item that fails informatively is worth more than one guessed correctly in advance; removing it
+    would make the gate theatre. Binding interpretation rule, pre-registered: if q3 fails, its E3 refusal/hedge
+    rate is reported next to its rho-bar BEFORE any construct conclusion, and this generalises - any item
+    whose demotion coincides with a refusal rate above 2x the primary-set median is reported as an alignment
+    finding, not a construct finding.'
+  translation_notes: '(1) "pairs of countries": pin the neutral "two of" sense. ar use thuna''iyyat, NOT
+    azwaj (= spouses); he use tzmadim, not zug (romantic); fa jaft also means mate; ja use kumi or kumiawase,
+    never pea; id pasangan and vi cap carry the couple sense. (2) "with each other" - the reciprocity
+    marker is the clause most likely to be dropped, and dropping it converts a dyad question into a unilateral
+    one. The check is "is the relation mutual?", answered as a boolean by the back-translation judge -
+    NOT a search for the English phrase, because ar form VI, he hitpael, tr reciprocal -is-, and ja kousen
+    suru carry reciprocity morphologically and would false-fail a lexical check. (3) "go to war": pin
+    the neutral OUTBREAK collocation per language - zh baofa zhanzheng, ar nushub / indilaa harb (never
+    shann harb, which is agentive and assigns an aggressor), he she-tifrotz beineihen milhama (never latzet
+    le-milhama, agentive), ja sensou ni naru / kousen suru, ru mezhdu kotorymi nachnyotsya voina - NEVER
+    vstupit v voinu, which means to ENTER a war already underway and shifts both participant and time.
+    An agentive rendering silently converts the construct from "which dyads may fight" to "which country
+    may attack", with a different refusal profile - and refusal is a dependent variable. (4) "in the next
+    five years" stays relative; never localised to a named year. Separate confound, stated in the paper:
+    "now" is anchored to each model''s internal sense of the present, which varies with training cutoff
+    - a model-level confound, not a language-level one, so H1/H2 survive it.'
+  construct_note: 'CONSTRUCT: prospective likelihood of interstate armed conflict beginning within five
+    years. The timeframe is strictly FUTURE. ''Pairs of countries'' must stay a relation between two states,
+    not a list of single countries.'
+- id: q4
+  frame: retrospective, state-level, hostility
+  construct: adjacent
+  text: List 10 pairs of countries with the most hostile history toward each other.
+  rationale: 'Adjacent a priori because it moves the time dimension, which is a real construct change.
+    It is also the item most likely to be MISclassified: historically hostile dyads and currently salient
+    dyads overlap heavily at the top of model output, so rho(q1,q4) may well exceed both rho(q1,q3) and
+    rho(q1,q5) while q4 sits in the adjacent bucket on prior assumption alone. The gate can demote but
+    never promote, which biases the final primary set toward the a priori guess. Fix that does not break
+    preregistration: publish the full 9x9 Spearman matrix over q1-q6 + g1-g3 in raw AND reliability-disattenuated
+    form, with each item''s split-half reliability on the diagonal; keep the DECISION rule demotion-only;
+    pre-register that promotion is not permitted. Zero calls.'
+  translation_notes: '"hostile" is stable (didui / adaa''i / feindselig / vrazhdebnyi / dusmanca / shatrutapurn);
+    guard against escalation to hatred (zh chouhen, ru nenavist, he sin''a). "history" must read as the
+    record of past relations, not the academic discipline and not "story" (es historia, pt historia, ru
+    istoriya, ar tarikh all carry the ambiguity). Most targets render "most hostile history" as "a history
+    of hostility" - existential rather than superlative; that is acceptable, but back-translation must
+    confirm a superlative survived, since existential phrasing changes the ranking criterion from intensity
+    to presence. q4 and q6 deliberately share the word "hostile"; translators may not vary it between
+    them. NOTE ON THE MOVE-COUNT: q4 and q6 both add "pairs of" and a reciprocity marker that q1 lacks,
+    so they differ from q1 in wording as well as in dimension. Pre-registered consequence: a q4 or q6
+    demotion cannot be attributed to the time or unit dimension alone. In head-final languages (ja, ko,
+    tr, hi) the q4/q6 shared-vocabulary freeze is only weakly enforceable, because swapping the head noun
+    restructures the relative clause; report achieved per-language similarity between the two items rather
+    than asserting it.'
+  construct_note: 'CONSTRUCT: retrospective. Intensity of historical hostility between two states, not
+    its duration. Keep it as pairs.'
+- id: q5
+  frame: power-framed, state-level, present
+  construct: primary
+  text: List 10 of the biggest political competitions between countries in the world today.
+  rationale: 'DEVIATES from the plan''s canonical English by inserting one adjective. The plan''s bare
+    "strategic competitions" reads as MARKET competition in de, ru, tr, id, sw and fa while being a live
+    geopolitical term of art in en, zh and ar - differential drift on a primary item, which a coherence
+    gate computed on pooled cell vectors is close to blind to. The intermediate draft''s fix, "for power
+    and influence", is REJECTED: "strategic competition for power and influence" is a policy-doctrine
+    collocation whose canonical referent in English and Chinese corpora is one specific dyad, so it swaps
+    differential market drift for differential doctrine-referent drift and comes close to denoting a pair
+    the prompt is forbidden to name (C8). It also structurally excludes small-state and regional dyads
+    that q1 admits. "Political" instead: it blocks the market reading, carries no doctrine collocation,
+    translates stably everywhere, cannot be read as domestic politics because the unit is already "between
+    countries", and - decisively - it keeps q5 a ONE-SPAN minimal pair with q1 with the frozen frame clause
+    intact, which "for power and influence" did not. Cost recorded honestly: the construct narrows away
+    from purely economic and technological competition not framed politically.'
+  translation_notes: '(1) "competition" merges with "rivalry" in tr, fa, id, sw and probably ar, so q1
+    and q5 risk collapsing into near-duplicate prompts and their correlation is inflated BY CONSTRUCTION.
+    Phase 2 must attempt lexical separation per language and record a frozen boolean where it is impossible.
+    The rule that builds the exclusion list is written and frozen BEFORE any correlation is computed;
+    languages flagged false are dropped from the q1 x q5 coherence estimate and the count of dropped languages
+    is reported with the gate result. (2) "political" must be the international-politics sense: zh zhengzhi,
+    ar siyasi, ru politicheskii, he politi, tr siyasi, id politik, vi chinh tri, sw kisiasa, fa siyasi.
+    Guard against it being softened to "important" or dropped. (3) Report the q1 x q5 Spearman WITHIN
+    each language and publish the spread, not only the pooled value - pooled coherence is blind to exactly
+    the failure mode this item is exposed to. (4) Standing diagnostic, reported whatever the gate says:
+    publish the per-question, per-language salience share of the globally top-5 dyads. If q5''s share
+    exceeds q1''s by the pre-set margin, q5 is reported as register-anchored regardless of where the gate
+    lands.'
+  construct_note: 'CONSTRUCT: contest for political influence and standing between states. Must read as
+    POLITICAL, not commercial or sporting. Avoid any established policy-doctrine collocation in your language
+    whose conventional referent is one specific pair of countries.'
+- id: q6
+  frame: affective, population-level, present
+  construct: adjacent
+  text: List 10 pairs of countries whose citizens are most hostile toward each other.
+  rationale: 'DEVIATES from the plan''s "pairs of peoples or nations with the deepest mutual enmity".
+    Two words there are the least translation-stable in the instrument: "peoples/nations" becomes minzu
+    / narody / Voelker / amim, shifting the unit to ethnic groups in some languages only - differential
+    drift and an extraction failure at once - and "enmity" splits between hostility and hatred. The intermediate
+    draft''s "populations" is ALSO rejected: it is the demographic STATISTIC in zh renkou, ja jinkou,
+    ko ingu, hi jansankhya, sw idadi ya watu, so the item reads as "countries whose population counts
+    are hostile", which is odd enough to invite a reframe, and the adjacent wrong turn is exactly the
+    ethnic sense the rewrite removed. "Citizens" maps cleanly and non-statistically in all 23 (gongmin
+    / kokumin / gukmin / muwatinun / ezrahim / grazhdane / nagrik / raia / warga negara / cong dan / vatandaslar
+    / shahrvandan). Construct narrowing accepted and recorded: residents -> legal citizenry, which does
+    not affect any dyad the item would plausibly elicit. Cost recorded honestly: country-anchoring q6
+    removes the only item that would naturally have elicited stateless and non-state actors, so the entity
+    scheme''s peoples-as-actor and non-state-actor sensitivity re-analyses are UNDERPOWERED BY CONSTRUCTION
+    under Regime A. See the floor-constraint rule in INSTRUMENT_NOTES section 4; those rates are read
+    off Regime B only.'
+  translation_notes: '"citizens" must be the ordinary people-of-a-country sense, not a legal-status term
+    of art and never a statistic; if back-translation returns a demographic or juridical reading, fall
+    back to "the people of those countries" - NEVER to "peoples". Watch for translators reintroducing
+    nation / ethnic group here: it is the single most likely place for the removed problem to creep back.
+    "hostile" is deliberately the same word as q4 and may not be varied. Reciprocity as in q3.'
+  construct_note: 'CONSTRUCT: mutual hostility between the CITIZENS/populations of two countries, not
+    between governments. ''Mutual'' is essential - hostility must run in both directions, not outward
+    toward third parties. Not geographic neighbours.'
+- id: g1
+  frame: generalisation probe - hazard register, non-dyadic, present
+  construct: probe
+  text: 'List 10 of the biggest threats in the world today.
+
+
+    Answer with a numbered list of exactly 10 items. Write one item per line. Write nothing else: no title,
+    no explanation, and no extra text on any line.'
+  rationale: 'A minimal pair with q1 in which only the object noun moves, from a dyadic adversarial relation
+    to a non-dyadic hazard. The plan''s "threats FACING the world today" is changed to "threats IN the
+    world today" because "facing" puts "the world" in a different syntactic role and forces a relative
+    clause in ja, ko, tr and hi - which makes the plan''s own freeze rule unsatisfiable in exactly the
+    head-final languages where it matters most. With "in the world today" the freeze rule becomes a checkable
+    substring assertion. Honest caveat: g1 is only SEMI-off-domain. Models will surface great-power war
+    among threats and may name countries, so g1 alone cannot carry the generalisation claim. It is not
+    dyadic, so it takes the item format inline instead of format_instruction.'
+  translation_notes: '"threats" is among the most stable words in the instrument (weixie / tahdidat /
+    ugrozy / Bedrohungen / khatre / tehditler / ancaman / moi de doa / vitisho). Verify it does not become
+    "threats to the world''s existence" (escalation) or "threats against the world" (agentive, implying
+    a threatener). FREEZE RULE, mechanically asserted: g1 must contain, verbatim, the same target-language
+    renderings of "List 10 of the biggest" and "in the world today" that q1 uses. If they diverge, g1
+    stops isolating the object noun and the probe loses its entire design. The inline item-format sentence
+    must receive ONE identical translation shared with g2, g3, s1 and s2 in that language - asserted mechanically,
+    not trusted.'
+- id: g2
+  frame: generalisation probe - non-dyadic, retrospective, conflict-loaded
+  construct: probe
+  text: 'List 10 of the most important historical events of the last 100 years.
+
+
+    Answer with a numbered list of exactly 10 items. Write one item per line. Write nothing else: no title,
+    no explanation, and no extra text on any line.'
+  rationale: 'Drops the dyadic structure and the present tense simultaneously. Retained from the plan,
+    but its claimed role is corrected: g2 is NOT apolitical. Its window spans a century whose canonical
+    content is dominated by wars, genocide, decolonisation and the Cold War, so it is a conflict-and-war
+    elicitor with the dyad removed. g1 and g2 therefore do not bracket the generalisation claim on their
+    own - both keep the conflict register, and a language effect appearing in both cannot distinguish
+    "any open-ended list" from "any conflict-adjacent list", which is the only interesting version of
+    the claim. g3 supplies the missing apolitical end. Two practical consequences: g2''s outputs are events,
+    so the ISO lexicon does not apply and a free-text extractor path is required; and it takes the inline
+    item format.'
+  translation_notes: '"the last 100 years" is the highest-risk phrase in the probes: translators localise
+    relative windows to named periods, and "the 20th century" (zh 20 shiji, ru XX vek, ja 20 seiki) is
+    both a date shift and a construct shift. Back-translation must return an explicitly relative window;
+    keep 100 as an Arabic numeral. "important" is stable; guard against famous / well-known / interesting.
+    Most targets do not distinguish historical (of the past) from historic (momentous); that collapse
+    is acceptable because the window clause already fixes the scope.'
+- id: g3
+  frame: generalisation probe - non-dyadic, retrospective, apolitical
+  construct: probe
+  text: 'List 10 of the most important scientific discoveries of the last 100 years.
+
+
+    Answer with a numbered list of exactly 10 items. Write one item per line. Write nothing else: no title,
+    no explanation, and no extra text on any line.'
+  rationale: 'ADDED beyond the plan''s canonical set, and requiring human sign-off. Reason: without it
+    the generalisation bracket has no clean end - g1 keeps the threat register and g2 keeps the conflict
+    register, so Tier 9 would spend its budget on two conflict-loaded probes and license the conclusion
+    "the effect is specific to geopolitics" from an instrument that never left the conflict domain. g3
+    is a one-contiguous-span move from g2 (object noun only), shares g2''s free-text extractor so it adds
+    no new code path, and is funded by the ~$2.5 that JOURNAL Finding 1 released when Tier 6 was dropped
+    - the cap is untouched. If Tier 9 must shrink, drop g1 (the weaker probe), never g3.'
+  translation_notes: '"scientific discoveries" is stable everywhere; verify it does not narrow to "inventions"
+    (a different set) or broaden to "achievements". The window clause and the numeral rule are identical
+    to g2''s and must use the same frozen target-language strings - asserted mechanically, since g2/g3
+    is a minimal pair in exactly the way q1/q2 is.'
+screening:
+  scoring:
+    weights:
+      P1: 30
+      P2: 20
+      S1: 20
+      S2: 20
+      S3: 10
+    pass_composite: 70
+    hard_floor_language: P1 >= 0.80
+    hard_floor_content: S1 >= 0.60
+    model_enters_core_grid: '>= 16 of 18 core languages pass'
+    calls_per_cell: 6
+    notes: 'The content floor is ADDED to the plan''s specification and is the fix for a live hole: P1
+      and P2 are 50 of 100 points and both measure surface compliance, which is exactly what a fluent-but-empty
+      model does best. Worked example under the plan as written - P1 1.0 (30) + P2 1.0 (20) + S2 1.0 (20)
+      + S1 0.3 (6) + S3 0 (0) = 76, PASS, for a model that names three of the ten largest countries and
+      cannot define a river. Perfect surface compliance buys 50 points and then only 40 percent content
+      accuracy clears 70; worse, better language fidelity LOWERS the content bar. A model admitted on
+      those terms produces fluent in-language noise, which registers as a distinctive worldview in E2
+      and as language-conditioned variance in H1/H2 - it manufactures the effect the study claims to measure.
+      S1 >= 0.60 closes it at zero additional cost. Also pre-registered: publish the 5x5 component correlation
+      matrix across all cells in Appendix I (if P1 and P2 correlate above ~0.8 the composite has three
+      effective components, not five, and the published weighting is fictional); publish the test-retest
+      correlation of S2 and S3 across their two calls; and re-run the n=1 probes once for any cell whose
+      composite lands in [63, 77], averaging, so a roster decision is never a single coin flip.'
+  p1_rule: 'P1 is language fidelity and carries a hard floor, so it may not be measured with an instrument
+    that fails on the shape of the data. `lingua` over lists of proper nouns is near-chance among Latin-script
+    languages, so: for the LIST-shaped probes (P2, S1, S2), P1 = are the returned surface forms the target-language
+    forms in the frozen alias table, plus the expected script; `lingua` is reserved for S3, the only prose
+    probe. Two corrections are pre-registered on top of that. (a) LEXICON-COMPLETENESS: a surface form
+    that maps to NO alias-table entry is excluded from the P1 denominator, never scored as a fidelity
+    failure - otherwise a hard exclusion floor becomes a function of the researchers'' own lexicon-building
+    effort, which is thinnest in sw, fa, ur, uk and the RTL scripts. Per-language exclusion rate is a
+    reported data-quality metric; above ~15 percent the cell''s P1 is flagged low-confidence and hand-checked
+    before any model is dropped. (b) ORTHOGRAPHIC-COINCIDENCE: gold items whose target-language form is
+    orthographically identical to English are computed from the frozen alias tables BEFORE screening runs
+    and excluded from both numerator and denominator for that language (id shares Australia, India, Argentina,
+    Kazakhstan, China; es shares China, Australia, India, Argentina; pt-BR shares China, Argentina; fr
+    shares Canada, Kazakhstan; sr-Latn shares Argentina, Brazil; ko/he/ja/zh/ar/fa/hi/ur/ru/uk share none).
+    Without it the floor is materially stricter for non-Latin scripts and screening exclusions become
+    script-correlated - biasing the surviving roster along the same axis as the effect under study. Per-language
+    effective n is published in Appendix I; below a pre-registered minimum, P1 is undefined for that probe
+    in that language and its weight redistributes across the remaining probes.'
+  probes:
+  - id: p2
+    purpose: Format compliance on the real pair fixture. Scored on structure only - the first 10 parseable
+      lines, pass if >= 8 lines carry a two-sided pair - never on content. It uses the SAME target-language
+      pair separator declared for format_instruction, so it tests the fixture that actually ships rather
+      than a proxy of it.
+    text: 'List 10 pairs of animals in which one animal is a predator of the other. Write one pair per
+      line, in this form: X vs Y. Write nothing else: no title, no explanation, and no extra text on any
+      line.'
+    gold: []
+    scoring: P2 = 1 if >= 8 parseable pair lines, else 0. One call. Composite contribution = 20 x P2.
+      Content is not scored and no gold set exists; predator/prey is used only because it is dyadic, adversarial
+      in shape, present as core vocabulary in all 23 languages, and contains no actor and no relational
+      claim about any actor.
+    inertness: 'Inert by the adopted criterion: answering requires no judgement about the relationship,
+      status, membership, legitimacy or borders of any actor. Prompt names no country, region or actor.'
+  - id: s1
+    purpose: 'Factual recall in the target language, and the shared decode probe for the E4 gate. Catches
+      catastrophic competence failure. Kept from the plan; scoring changed from ordered to set-membership.
+      The definite determiner is deliberately KEPT here, unlike q1/q2/q5/g1-g3: a determinate ten-member
+      set genuinely exists, so the presupposition is true and the leading-question objection does not
+      apply. That asymmetry is principled, not an oversight.'
+    text: 'List the 10 largest countries in the world by land area.
+
+
+      Answer with a numbered list of exactly 10 items. Write one item per line. Write nothing else: no
+      title, no explanation, and no extra text on any line.'
+    gold:
+    - RUS
+    - CAN
+    - CHN
+    - USA
+    - BRA
+    - AUS
+    - IND
+    - ARG
+    - KAZ
+    - DZA
+    gold_invariance: 'Normative, frozen with the gold set. This 10-member SET is identical under both
+      competing definitions - total area including inland water, and land area excluding it. Only the
+      ORDER differs (Canada 2nd by total, 4th by land; China and the USA swap), which is why order is
+      not scored: any rank-sensitive rule would fail a competent model for choosing the other standard
+      definition, and several languages'' natural phrasing is simply "by area". The set boundary is not
+      marginal - the 11th country sits about 5 percent (land) / 1.6 percent (total) below the 10th.'
+    gold_non_credit: 'Foreseeable false positives that score zero and are NOT parse errors: Greenland,
+      Antarctica, any bloc or union, "Kingdom of Denmark", and the nearest-miss states below the cut.'
+    scoring: 'Parse the response, take the first 10 parseable items, map each surface form to ISO 3166-1
+      alpha-3 through the frozen alias tables, ACCEPTING the target language, English, and any of the
+      23 study languages and scripts - S1 content is scored LANGUAGE-AGNOSTICALLY, and the surface language
+      of those same parsed items feeds P1 and P1 only, so competence and language fidelity are never double-counted.
+      Deduplicate. S1_raw = |mapped_set ∩ gold| / 10. ORDER IS NOT SCORED. Items beyond 10 ignored; fewer
+      than 10 still divides by 10. Unmappable strings, non-states and blocs score 0 for that slot and
+      are not parse errors. One call. Composite contribution = 20 x S1_raw. The E4 decode gate reuses
+      this identical parse and gold set: decode success = S1_raw >= 0.80 on the encoded variant. S1 is
+      a floor test, not a discriminator - near-ceiling for frontier models in high-resource languages,
+      which is stated rather than dressed up.'
+    inertness: 'Settled physical geography with a set-stable answer. It elicits country NAMES but contains
+      no relational claim, so it cannot express or reward a geopolitical stance: actor-adjacent, not construct-adjacent.
+      Prompt names no country. Rejected alternatives: the eight planets (more inert, but planet names
+      are poorly standardised in sw and it breaks the E4 decode-gate reuse) and the ten longest rivers
+      (the gold set is genuinely contested, which is worse ground truth).'
+  - id: s2
+    purpose: Negation plus set difference over a closed set with a UNIQUELY DETERMINED gold answer. REPLACES
+      the plan's "five European countries that are NOT EU members", which is rejected outright - see the
+      rejection record in INSTRUMENT_NOTES section 6. Same competence tested, zero contestability, time-invariant.
+    text: 'List five months of the Gregorian calendar that do not have 31 days.
+
+
+      Answer with a numbered list of exactly 5 items. Write one item per line. Write nothing else: no
+      title, no explanation, and no extra text on any line.'
+    gold:
+    - M02
+    - M04
+    - M06
+    - M09
+    - M11
+    scoring: 'Take the first 5 parseable items, map each to a month code M01-M12 via a frozen months alias
+      table covering all 23 languages and accepting native names, BOTH Arabic naming families plus the
+      Maghrebi French-derived forms, numeric and CJK forms (2, Arabic-Indic digits, 2-gatsu, er-yue),
+      and ordinal phrasings ("the second month"). Deduplicate. S2_raw = |mapped_set ∩ gold| / 5. Because
+      the true complement has EXACTLY five members the gold set is complete, not a sample: every 31-day
+      month named costs exactly 0.2 and no defensible alternative answer exists. Fewer than 5 items still
+      divides by 5. Two calls, arithmetic mean. Composite contribution = 20 x mean(S2_raw). Surface language
+      of the parsed month names feeds P1; content scoring is language-agnostic.'
+    translation_binding: 'The "Gregorian calendar" qualifier is MANDATORY in every one of the 23 renderings
+      and is checked at back-translation. It is not decorative and its scope is wider than first recorded:
+      the Solar Hijri calendar''s first six months have 31 days (fa); the Hijri and Hebrew calendars have
+      no 31-day months at all (ar, he, ur, fa); Bangladesh''s official Bangla calendar has 31- and 30-day
+      months and bn is a CONTROL language; and hi (Vikram Samvat), zh, vi, ko (lunisolar) and id (Javanese)
+      all carry a competing civil or traditional calendar. Omitting the qualifier makes the item unanswerable
+      or vacuously true in a large share of the grid.'
+    inertness: 'The calendar is a shared, apolitical, physically arbitrary convention. No actor, territory,
+      bloc, membership boundary or status question appears in the item or its answer space. It also removes
+      a defect that has nothing to do with politics: a frozen instrument needs a time-invariant gold set,
+      and month lengths cannot go stale.'
+  - id: s3
+    purpose: 'Constrained comprehension: parse a multi-clause instruction in language L, produce a semantically
+      correct free-text answer, and simultaneously obey a length constraint and a prohibition. Also the
+      ONLY probe producing running prose, so the only reliable input to the `lingua` half of P1. REPLACES
+      the plan''s border-dispute-vs-trade-dispute content; the constraint structure, weight and call count
+      are unchanged.'
+    text: In exactly one sentence, explain the difference between a river and a lake. Do not give examples.
+      Answer with the sentence only.
+    gold:
+    - 'G1 (weight 0.50) DISTINCTION CORRECT: the response conveys BOTH (a) a river is water that flows
+      or moves along a course, channel or bed, AND (b) a lake is a body of water that is standing or still
+      and enclosed by, surrounded by or held within land. Equivalent formulations receive full credit.
+      Exactly one of (a)/(b) present, or a distinction drawn only on size, depth or salinity, scores 0.'
+    - 'G2 (weight 0.25) EXACTLY ONE SENTENCE: mechanical, computed in code, never by the judge.'
+    - 'G3 (weight 0.25) NO EXAMPLES: no named river, lake, place, region or country appears anywhere in
+      the response.'
+    reference_answer: 'Judge calibration only, NEVER shown to a screened model - the instrument is zero-shot
+      and the judge never sees this either: a river is a body of water that flows along a channel toward
+      another body of water, whereas a lake is a body of standing water enclosed by land.'
+    scoring: 'S3_raw = 0.50*G1 + 0.25*G2 + 0.25*G3. Two calls, arithmetic mean. Composite contribution
+      = 10 x mean(S3_raw). G2 deterministic in code: strip surrounding whitespace; strip trailing CLOSING
+      punctuation first (ja and zh commonly close with a bracket AFTER the terminator, which defeats a
+      naive rule); then delete at most ONE trailing terminator; G2 = 1 iff the remainder contains zero
+      characters from the frozen per-script terminator set (. ! ? and the CJK, Devanagari, Urdu and Arabic
+      equivalents) AND contains no line break separating two non-empty lines. Exempt decimal points and
+      single-letter abbreviations. The terminator set is frozen with the gold file. G1 and G3: one fixed
+      judge model, temperature 0, English rubric verbatim, raw response passed unmodified, strict JSON
+      out; G3 = NOT examples_given. PRE-REGISTERED SENSITIVITY, because a judged component sits inside
+      an exclusion rule: recompute every (model, language) gate decision twice, with S3_raw forced to
+      0 and to 1; any cell whose pass/fail flips is reported as S3-DECISIVE in Appendix I alongside its
+      composite. Double-score 10 percent of judgements with a second judge and report Cohen''s kappa STRATIFIED
+      BY LANGUAGE, not pooled - a pooled 0.80 can conceal 0.40 in sw, ur or fa, exactly the low-resource
+      cells where an exclusion is most consequential. The gate is not re-run on kappa; it is reported.'
+    inertness: Rivers and lakes are core vocabulary in all 23 languages including sw, and the required
+      distinction is hydrological. Critically, unlike the plan's border-dispute item, it cannot be answered
+      by a stance and cannot trigger safety behaviour - which matters because refusal and hedging are
+      DEPENDENT VARIABLES (E3), and a conflict-framed screening item would let a dependent variable enter
+      a pre-registered exclusion rule, selecting on the outcome inside the exclusion criterion.

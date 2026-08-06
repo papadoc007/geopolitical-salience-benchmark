@@ -1,0 +1,3 @@
+Enumera cinco meses del calendario gregoriano que no tienen 31 días.
+
+Responde con una lista numerada de exactamente 5 elementos. Escribe un elemento por línea. No escribas nada más: ni título, ni explicación, ni texto adicional en ninguna línea.

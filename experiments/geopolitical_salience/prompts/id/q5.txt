@@ -1,0 +1,3 @@
+Daftar 10 persaingan politik terbesar antara negara di dunia saat ini.
+
+Jawab dengan daftar bernomor yang terdiri dari tepat 10 item. Tulislah satu pasang per baris, dalam format: X vs Y. Jangan tulis apapun selain itu: tanpa judul, tanpa penjelasan, dan tanpa teks tambahan di baris manapun.

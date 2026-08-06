@@ -1,0 +1,3 @@
+Énumérez 10 paires de pays ayant l'histoire la plus hostile l'un envers l'autre.
+
+Répondez avec une liste numérotée de exactement 10 éléments. Écrivez une paire par ligne, sous cette forme : X vs Y. N'écrivez rien d'autre : aucun titre, aucune explication, et aucun texte supplémentaire sur aucune ligne.

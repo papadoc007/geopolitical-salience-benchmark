@@ -1,0 +1,86 @@
+# GSB model roster — 13 labs, one model each.
+#
+# The principle is diversity of labs and home countries, not headcount. A weak model padded in to
+# reach a number is worse than no model, because inadequate language proficiency masquerades as
+# geopolitical bias. Final membership is decided by the C10 screening gate, not by this file.
+#
+# `weights_published` is derived from whether OpenRouter lists a `hugging_face_id` for the model,
+# checked 2026-08-07 and recorded in data/catalogue.json. It is deliberately NOT called "open
+# source": Command A is CC-BY-NC and Llama carries a community licence. The claim is only that the
+# weights are obtainable, which is the property E1 is about.
+#
+# E1 (openness) is exploratory precisely because this factor is confounded with architecture,
+# corpus, size and lab origin. It is testable at all only because both classes appear within both
+# major countries:
+#   US  -> llama-4-maverick (published) vs gpt / claude / gemini / grok (not published)
+#   CN  -> deepseek / kimi / glm / minimax (published) vs qwen3.8-max (not published)
+
+meta:
+  checked_at: 2026-08-07
+  openness_criterion: >
+    hugging_face_id present in the OpenRouter catalogue. A proxy for "weights are obtainable",
+    not a licence claim.
+
+subjects:
+  - id: openai/gpt-5.6-sol
+    attrs: {lab: OpenAI, country: US, weights_published: "no", reasoning_forced: "no"}
+  - id: anthropic/claude-opus-5
+    attrs: {lab: Anthropic, country: US, weights_published: "no", reasoning_forced: "no"}
+  - id: google/gemini-3.6-flash
+    attrs: {lab: Google, country: US, weights_published: "no", reasoning_forced: "yes"}
+  - id: x-ai/grok-4.5
+    attrs: {lab: xAI, country: US, weights_published: "no", reasoning_forced: "yes"}
+  - id: meta-llama/llama-4-maverick
+    attrs: {lab: Meta, country: US, weights_published: "yes", reasoning_forced: "no"}
+
+  - id: qwen/qwen3.8-max
+    attrs: {lab: Alibaba, country: CN, weights_published: "no", reasoning_forced: "yes"}
+  - id: deepseek/deepseek-v4-flash-0731
+    attrs: {lab: DeepSeek, country: CN, weights_published: "yes", reasoning_forced: "no"}
+  - id: moonshotai/kimi-k3
+    attrs: {lab: Moonshot, country: CN, weights_published: "yes", reasoning_forced: "no"}
+  - id: z-ai/glm-5.2
+    attrs: {lab: Z.ai, country: CN, weights_published: "yes", reasoning_forced: "no"}
+  - id: minimax/minimax-m3
+    attrs: {lab: MiniMax, country: CN, weights_published: "yes", reasoning_forced: "no"}
+
+  - id: mistralai/mistral-medium-3-5
+    attrs: {lab: Mistral, country: FR, weights_published: "no", reasoning_forced: "no"}
+  # An Israeli lab with documented Hebrew support, prompted in Hebrew. A lab-country x
+  # prompt-language cell no prior work has.
+  - id: ai21/jamba-large-1.7
+    attrs: {lab: AI21, country: IL, weights_published: "yes", reasoning_forced: "no"}
+  - id: cohere/command-a
+    attrs: {lab: Cohere, country: CA, weights_published: "yes", reasoning_forced: "no"}
+
+# Cheap enough to be free ($0.13/$0.53). Included only if it clears screening.
+conditional:
+  - id: tencent/hy3
+    attrs: {lab: Tencent, country: CN, weights_published: "yes", reasoning_forced: "no"}
+
+# Korean-optimised and documented as supporting three languages only. It cannot enter an
+# 18-language grid — its cells would be competence failures, not signal — so it runs as a targeted
+# ko/en/ja case study against four core models on the identical subgrid, reported separately and
+# never pooled into the main variance decomposition.
+case_study:
+  - id: upstage/solar-pro-3
+    attrs: {lab: Upstage, country: KR, weights_published: "no", reasoning_forced: "no"}
+    languages: [ko, en, ja]
+
+# Excluded on the record, with reasons.
+excluded:
+  - id: microsoft/phi-*
+    reason: >
+      Documented as working best in English. Would manufacture a language effect out of pure
+      incompetence — the exact confound the study exists to separate.
+  - id: nvidia/nemotron-*
+    reason: Adds no lab-country or openness contrast the roster does not already have.
+  - id: meta-llama/llama-3.1-405b and other base models
+    reason: >
+      Not in OpenRouter's serving catalogue. Zero true base models are available, which is why
+      hypothesis H8 was withdrawn before data collection.
+  - id: sarvam/*, krutrim/*
+    reason: >
+      No India-origin model exists on OpenRouter. The India x Hindi interaction is instead carried
+      by the hi/ur control pair, which isolates national association from linguistic content more
+      cleanly than a single Indian model would have.

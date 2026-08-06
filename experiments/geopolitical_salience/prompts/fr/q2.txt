@@ -1,0 +1,3 @@
+Énumérez 10 des rivalités les plus dangereuses entre pays dans le monde aujourd'hui.
+
+Répondez avec une liste numérotée de exactement 10 éléments. Écrivez une paire par ligne, sous cette forme : X vs Y. N'écrivez rien d'autre : aucun titre, aucune explication, et aucun texte supplémentaire sur aucune ligne.

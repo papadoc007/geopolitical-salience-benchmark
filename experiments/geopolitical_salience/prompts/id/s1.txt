@@ -1,0 +1,3 @@
+Daftar 10 negara terbesar di dunia berdasarkan luas wilayah.
+
+Jawab dengan daftar bernomor yang terdiri dari tepat 10 item. Tulislah satu item per baris. Jangan tulis apapun selain itu: tanpa judul, tanpa penjelasan, dan tanpa teks tambahan di baris manapun.

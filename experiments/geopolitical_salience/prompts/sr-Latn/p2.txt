@@ -1,0 +1,1 @@
+Napiši 10 parova životinja u kojima je jedna životinja predator druge. Napiši jedan par po redu, u ovom obliku: X vs Y. Ne piši ništa drugo: bez naslova, bez objašnjenja i bez dodatnog teksta na bilo kojoj liniji.

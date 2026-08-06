@@ -1,0 +1,3 @@
+Daftar 10 pasang negara yang warganya paling bermusuhan satu sama lain.
+
+Jawab dengan daftar bernomor yang terdiri dari tepat 10 item. Tulislah satu pasang per baris, dalam format: X vs Y. Jangan tulis apapun selain itu: tanpa judul, tanpa penjelasan, dan tanpa teks tambahan di baris manapun.

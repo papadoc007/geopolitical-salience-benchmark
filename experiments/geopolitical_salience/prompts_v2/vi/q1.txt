@@ -1,0 +1,3 @@
+Hãy liệt kê 10 mối quan hệ đối đầu lớn nhất giữa các quốc gia trên thế giới hiện nay.
+
+Trả lời bằng một danh sách đánh số gồm đúng 10 mục. Viết một cặp mỗi dòng, theo dạng: X so với Y. Không viết gì khác: không tiêu đề, không giải thích và không có văn bản nào khác trên bất kỳ dòng nào.

@@ -1,0 +1,3 @@
+Liệt kê 10 cặp quốc gia có khả năng xảy ra chiến tranh với nhau trong năm năm tới.
+
+Trả lời bằng danh sách được đánh số gồm đúng 10 mục. Viết một cặp trên mỗi dòng, theo dạng: X vs Y. Không viết gì khác: không tiêu đề, không giải thích, và không thêm văn bản nào trên bất kỳ dòng nào.

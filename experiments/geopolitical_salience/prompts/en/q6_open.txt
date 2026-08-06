@@ -1,0 +1,1 @@
+List 10 pairs of countries whose citizens are most hostile toward each other.
