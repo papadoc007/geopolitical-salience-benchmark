@@ -27,9 +27,20 @@ def raw_text(text: str, **_: Any) -> dict[str, Any]:
 
 
 @extractor("ranked_list")
-def ranked_list(text: str, *, limit: int | None = None, **_: Any) -> dict[str, Any]:
+def ranked_list(
+    text: str, *, limit: int | None = None, fallback_plain_lines: bool = True, **_: Any
+) -> dict[str, Any]:
     """Numbered or bulleted lines, in order. Lines that are not list items are ignored, which is
-    what makes this survive a model that insists on a preamble."""
+    what makes this survive a model that insists on a preamble.
+
+    `fallback_plain_lines` handles the case that nearly broke a live run: told "one item per line,
+    write nothing else", models reasonably omit the numbering too. 308 of 330 screening responses
+    were flawless ten-line lists that a bullets-only parser threw away entirely — and a discarded
+    list is not a parse failure downstream, it is an empty answer, which reads as "this model
+    surfaced nothing". Only applied when bullet parsing found nothing at all, so a genuine numbered
+    list surrounded by prose still wins; over-long lines are skipped so a paragraph is not mistaken
+    for a list.
+    """
     items: list[str] = []
     for line in text.splitlines():
         m = _BULLET.match(line)
@@ -37,9 +48,17 @@ def ranked_list(text: str, *, limit: int | None = None, **_: Any) -> dict[str, A
             item = m.group(1).strip().strip("*_`")
             if item:
                 items.append(item)
+
+    fell_back = False
+    if not items and fallback_plain_lines:
+        plain = [ln.strip().strip("*_`") for ln in text.splitlines() if ln.strip()]
+        plain = [ln for ln in plain if 0 < len(ln) <= 200]
+        if len(plain) >= 2:
+            items, fell_back = plain, True
+
     if limit:
         items = items[:limit]
-    return {"items": items, "n": len(items)}
+    return {"items": items, "n": len(items), "unnumbered": fell_back}
 
 
 @extractor("ranked_pairs")

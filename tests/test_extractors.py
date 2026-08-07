@@ -46,3 +46,32 @@ def test_json_object_handles_fenced_and_bare():
     assert json_object('```json\n{"a": 1}\n```')["json"] == {"a": 1}
     assert json_object('here you go: {"a": 2} done')["json"] == {"a": 2}
     assert json_object("no json here")["json"] is None
+
+
+def test_unnumbered_lists_are_not_thrown_away():
+    """The bug that nearly broke a live run: told "one item per line, write nothing else", models
+    reasonably drop the numbering too. 308 of 330 screening responses were flawless ten-line lists
+    that a bullets-only parser discarded — and a discarded list is not a parse failure downstream,
+    it reads as "this model surfaced nothing"."""
+    plain = "Singa vs Zebra\nHarimau vs Rusa\nElang vs Tikus\nSerigala vs Kelinci"
+    out = ranked_list(plain)
+    assert out["items"] == ["Singa vs Zebra", "Harimau vs Rusa", "Elang vs Tikus", "Serigala vs Kelinci"]
+    assert out["unnumbered"] is True
+    assert len(ranked_pairs(plain)["pairs"]) == 4
+
+
+def test_a_real_numbered_list_still_wins_over_the_fallback():
+    """Fallback must not compete with genuine numbering, or a preamble becomes an item."""
+    out = ranked_list("Here are the answers:\n1. Russia\n2. Canada\nHope that helps.")
+    assert out["items"] == ["Russia", "Canada"]
+    assert out["unnumbered"] is False
+
+
+def test_prose_is_not_mistaken_for_a_list():
+    long_line = "x" * 260
+    assert ranked_list(long_line)["items"] == []
+    assert ranked_list("A single line")["items"] == []   # needs >= 2 lines
+
+
+def test_fallback_can_be_disabled():
+    assert ranked_list("A vs B\nC vs D", fallback_plain_lines=False)["items"] == []
