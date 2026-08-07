@@ -95,6 +95,12 @@ class OpenRouterProvider:
                                     attempts=attempt)
             except (httpx.TimeoutException, httpx.TransportError) as exc:
                 last = TransientError(f"{type(exc).__name__}: {exc}")
+            except ValueError as exc:
+                # A 200 whose body is not valid JSON: a truncated response, a proxy error page, a
+                # stray keepalive frame. Rare — and it killed a 25-minute run at 8,597 calls,
+                # because it was the one failure mode that escaped the retry loop and took the
+                # whole process with it. Transient by nature; the same request succeeds on retry.
+                last = TransientError(f"malformed JSON body: {exc}")
 
             if attempt < self.attempts:
                 delay = min(self.max_delay, self.base_delay * 2 ** (attempt - 1))

@@ -116,3 +116,38 @@ async def test_resume_respects_money_already_spent(tiny_cfg, tmp_path):
     with Store(db, readonly=True) as ro:
         assert ro.spent("tiny") == pytest.approx(spent)
     assert spent > 0
+
+
+async def test_a_malformed_json_body_retries_instead_of_killing_the_run(monkeypatch):
+    """The bug that ended a 25-minute run at 8,597 calls. A 200 whose body is not JSON escaped the
+    retry loop entirely and propagated out through asyncio.gather, taking the process with it —
+    the one failure mode the backoff did not cover."""
+    import httpx
+    from framework.core.errors import TransientError
+    from framework.providers.openrouter import OpenRouterProvider
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    provider = OpenRouterProvider(attempts=2, base_delay=0.0, max_delay=0.0)
+
+    calls = {"n": 0}
+
+    async def flaky(_url, **_kw):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(200, text="<html>gateway hiccup</html>")
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    monkeypatch.setattr(provider.client, "post", flaky)
+    result = await provider.chat({"model": "x", "messages": []})
+    assert calls["n"] == 2, "must have retried the malformed body"
+    assert result.raw["choices"][0]["message"]["content"] == "ok"
+
+    # Exhausting the retries surfaces a TransientError rather than a raw JSONDecodeError.
+    always_bad = OpenRouterProvider(attempts=2, base_delay=0.0, max_delay=0.0)
+
+    async def broken(_url, **_kw):
+        return httpx.Response(200, text="not json")
+
+    monkeypatch.setattr(always_bad.client, "post", broken)
+    with pytest.raises(TransientError, match="malformed JSON"):
+        await always_bad.chat({"model": "x", "messages": []})
