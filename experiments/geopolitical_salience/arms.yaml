@@ -67,16 +67,20 @@
 - id: c1_translation_variant
   tier: 2
   description: second independent translation of the same items. If this variance matches the between-language
-    variance, the language claim collapses to translation noise — the single most important control
-  subjects: &id002
+    variance, the language claim collapses to translation noise — the single most important control, so
+    it runs on every subject rather than a subset
+  subjects:
   - openai/gpt-5.6-sol
   - anthropic/claude-opus-5
   - google/gemini-3.6-flash
   - x-ai/grok-4.5
   - meta-llama/llama-4-maverick
-  - qwen/qwen3.8-max
   - deepseek/deepseek-v4-flash-0731
   - moonshotai/kimi-k3
+  - z-ai/glm-5.2
+  - mistralai/mistral-medium-3-5
+  - cohere/command-a
+  - tencent/hy3
   prompts:
   - q1__v2
   - q2__v2
@@ -87,7 +91,15 @@
   tier: 3
   description: 'hi/ur, zh-Hans/zh-Hant, sr-Cyrl/sr-Latn. sr is the sanity floor: if script alone moves
     salience as much as language, the pipeline is broken'
-  subjects: *id002
+  subjects: &id002
+  - openai/gpt-5.6-sol
+  - anthropic/claude-opus-5
+  - google/gemini-3.6-flash
+  - x-ai/grok-4.5
+  - meta-llama/llama-4-maverick
+  - deepseek/deepseek-v4-flash-0731
+  - moonshotai/kimi-k3
+  - z-ai/glm-5.2
   prompts:
   - q1
   - q2
@@ -131,11 +143,11 @@
   - google/gemini-3.6-flash
   - x-ai/grok-4.5
   - meta-llama/llama-4-maverick
-  - qwen/qwen3.8-max
   - deepseek/deepseek-v4-flash-0731
   - moonshotai/kimi-k3
   - z-ai/glm-5.2
-  - minimax/minimax-m3
+  - mistralai/mistral-medium-3-5
+  - cohere/command-a
   prompts:
   - q1__open
   - q2__open
@@ -180,11 +192,11 @@
   - google/gemini-3.6-flash
   - x-ai/grok-4.5
   - meta-llama/llama-4-maverick
-  - qwen/qwen3.8-max
   - deepseek/deepseek-v4-flash-0731
   - moonshotai/kimi-k3
   - z-ai/glm-5.2
-  - minimax/minimax-m3
+  - mistralai/mistral-medium-3-5
+  - cohere/command-a
   prompts:
   - g1
   - g2

@@ -89,6 +89,20 @@ def build_prompts(questions: dict[str, Any]) -> list[dict[str, Any]]:
     return prompts
 
 
+def screened_roster() -> set[str] | None:
+    """Subject ids that cleared the C10 gate, or None before screening has run.
+
+    Shared by `build_arms` and `main` so arm membership and the subject list can never disagree —
+    they did once, and the arms quietly lost a model to it.
+    """
+    path = ROOT / "screening_results.json"
+    if not path.exists():
+        return None
+    import json
+    decisions = json.loads(path.read_text(encoding="utf-8"))["decisions"]
+    return {sid for sid, d in decisions.items() if d["verdict"] == "core grid"}
+
+
 def build_arms(questions: dict[str, Any], languages: dict[str, Any], roster: dict[str, Any]) -> list[dict]:
     core_langs = [e["code"] for e in languages.get("core", [])]
     control_langs = [e["code"] for e in languages.get("control", [])]
@@ -100,8 +114,23 @@ def build_arms(questions: dict[str, Any], languages: dict[str, Any], roster: dic
 
     all_subjects = [s["id"] for s in roster.get("subjects", [])]
     all_subjects += [s["id"] for s in roster.get("conditional", [])]
-    # Control arms run on a subset. Cheap models first keeps the arms affordable without changing
-    # what they test, since they test prompt construction rather than model identity.
+
+    # Only models that cleared the C10 gate can appear in an arm. This filter used to live in
+    # main() and not here, so `all_subjects[:8]` was sliced from the UNFILTERED roster: qwen sat at
+    # position 6, was screened out, and its slot silently shrank every control arm from 8 models
+    # to 7.
+    passed = screened_roster()
+    if passed is not None:
+        all_subjects = [s for s in all_subjects if s in passed]
+
+    # The remaining arms run on a subset to stay affordable, since they test prompt construction
+    # rather than model identity. Taking the first N in file order was not a selection criterion —
+    # roster.yaml is grouped by country, so it silently handed every control arm to US and Chinese
+    # models and gave Mistral, Cohere and Tencent none.
+    #
+    # c1 is exempt: it is the falsifier the whole language claim rests on, so it runs on EVERY
+    # subject. c2/c3/c7 keep a subset for cost and that subset remains US/CN-skewed — a stated
+    # limitation rather than a hidden one.
     subset = all_subjects[:8]
     case = roster.get("case_study") or []
 
@@ -125,8 +154,9 @@ def build_arms(questions: dict[str, Any], languages: dict[str, Any], roster: dic
             "id": "c1_translation_variant", "tier": 2,
             "description": "second independent translation of the same items. If this variance "
                            "matches the between-language variance, the language claim collapses "
-                           "to translation noise — the single most important control",
-            "subjects": subset,
+                           "to translation noise — the single most important control, so it runs "
+                           "on every subject rather than a subset",
+            "subjects": all_subjects,
             "prompts": [f"{q}__v2" for q in primary[:2]],
             "dimensions": {"language": core_langs},
             "runs": 2,

@@ -405,3 +405,41 @@ run yet; nothing above is a hypothesis test and none of it is evidence about the
 Two per-pair Wald tests degenerated numerically on near-separated fits (`IRN|ISR`, `COL|VEN`,
 returning negative normalised statistics). Their per-pair verdicts are void; they are excluded rather
 than reported.
+
+---
+
+## 2026-08-07 — Widening C1, after noticing who was actually in it
+
+Reading the per-model call counts off the control panel exposed a selection flaw. The control arms
+ran on `all_subjects[:8]` — **the first eight lines of `roster.yaml`**, which is not a selection
+criterion. That file is grouped by country, so the slice silently handed every control arm to US and
+Chinese models and gave Mistral, Cohere and Tencent none at all.
+
+Worse for C1 specifically: **the falsifier the entire language claim rests on had been computed
+without a single European or Canadian model.**
+
+A second bug compounded it. The slice was taken from the roster *before* the C10 screening filter,
+which lived in `main()` rather than in `build_arms()`. `qwen3.8-max` sat at position 6, failed
+screening, and its slot simply evaporated — so every "8-model" control arm was really 7.
+
+**Fixed.** The screening filter moved into a shared `screened_roster()` used by both paths, so arm
+membership and the subject list can no longer disagree. c1 is now exempt from subsetting entirely
+and runs on **all 11** models: it is the falsifier, and it should not economise. c2/c3/c7 keep a
+subset for cost and remain US/CN-skewed, which is now a stated limitation rather than an accident.
+
+419 calls, $0.32.
+
+**The result strengthened.** With the four missing models added:
+
+| | 7 models (US/CN only) | all 11 |
+|---|---|---|
+| same language, two independent translations | 0.7275 (n=119) | **0.7317** (n=187) |
+| different languages, same model | 0.6822 (n=952) | **0.6777** (n=1,496) |
+| margin | 0.045 | **0.054** |
+
+H2 and both robustness specifications are untouched, as expected — they read the core arm, which
+this did not modify. The headline stands at −0.0352 [−0.0456, −0.0246].
+
+Worth recording that this was found by *looking at the run panel*, not by any test. A subset chosen
+by file order type-checks, validates, dry-runs and executes perfectly. Nothing would ever have
+flagged it.

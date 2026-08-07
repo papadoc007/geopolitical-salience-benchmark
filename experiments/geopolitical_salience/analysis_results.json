@@ -105,12 +105,12 @@
   "c1": {
     "available": true,
     "within_language_across_translations": {
-      "mean": 0.7274672187428571,
-      "n": 119
+      "mean": 0.7316903387883881,
+      "n": 187
     },
     "between_languages_same_model": {
-      "mean": 0.682151838118855,
-      "n": 952
+      "mean": 0.6776822885426184,
+      "n": 1496
     },
     "language_effect_survives": true
   }
