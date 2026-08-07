@@ -1,0 +1,1115 @@
+note: Month names in every study language. Gold set for screening probe S2 (months without 31 days), so a model may answer
+  in its own language.
+months:
+  M01:
+    ar:
+    - يناير
+    - كانون الثاني
+    - كانون ثاني
+    - جانفي
+    bn:
+    - জানুয়ারি
+    - জানুয়ারী
+    - জানু.
+    de:
+    - Januar
+    - Jan.
+    - Jan
+    - Jänner
+    en:
+    - January
+    - Jan
+    - Jan.
+    es:
+    - enero
+    - Enero
+    - ene.
+    - ene
+    fa:
+    - ژانویه
+    - ژانویه
+    - جنوری
+    fr:
+    - janvier
+    - Janvier
+    - janv.
+    - janv
+    he:
+    - ינואר
+    - בינואר
+    - ינו'
+    hi:
+    - जनवरी
+    - जन.
+    - जन
+    id:
+    - Januari
+    - Jan
+    ja:
+    - 1月
+    - 一月
+    - １月
+    - 睦月
+    ko:
+    - 1월
+    - 일월
+    - 정월
+    pt-BR:
+    - janeiro
+    - Janeiro
+    - jan.
+    - jan
+    ru:
+    - январь
+    - января
+    - январе
+    - январём
+    sr-Cyrl:
+    - јануар
+    - јануара
+    - јануару
+    sr-Latn:
+    - januar
+    - januara
+    - jan
+    sw:
+    - Januari
+    - Mwezi wa Kwanza
+    tr:
+    - Ocak
+    - ocak
+    - Oca
+    - Ocak ayı
+    uk:
+    - січень
+    - січня
+    - січні
+    - у січні
+    ur:
+    - جنوری
+    - جنوری
+    vi:
+    - tháng 1
+    - tháng Một
+    - tháng Giêng
+    - T1
+    zh-Hans:
+    - 一月
+    - 1月
+    - 1月份
+    - 元月
+    zh-Hant:
+    - 一月
+    - 1月
+    - 1月份
+    - 元月
+  M02:
+    ar:
+    - فبراير
+    - شباط
+    - فيفري
+    bn:
+    - ফেব্রুয়ারি
+    - ফেব্রুয়ারী
+    - ফেব্রু.
+    de:
+    - Februar
+    - Feb.
+    - Feb
+    - Feber
+    en:
+    - February
+    - Feb
+    - Feb.
+    es:
+    - febrero
+    - Febrero
+    - feb.
+    - feb
+    fa:
+    - فوریه
+    - فبروری
+    - فوريه
+    fr:
+    - février
+    - Février
+    - févr.
+    - fevrier
+    he:
+    - פברואר
+    - בפברואר
+    - פבר'
+    hi:
+    - फरवरी
+    - फ़रवरी
+    - फर.
+    - फ़र.
+    id:
+    - Februari
+    - Feb
+    - Pebruari
+    ja:
+    - 2月
+    - 二月
+    - ２月
+    - 如月
+    ko:
+    - 2월
+    - 이월
+    pt-BR:
+    - fevereiro
+    - Fevereiro
+    - fev.
+    - fev
+    ru:
+    - февраль
+    - февраля
+    - феврале
+    sr-Cyrl:
+    - фебруар
+    - фебруара
+    - фебруару
+    sr-Latn:
+    - februar
+    - februara
+    - feb
+    sw:
+    - Februari
+    - Mwezi wa Pili
+    tr:
+    - Şubat
+    - şubat
+    - Şub
+    uk:
+    - лютий
+    - лютого
+    - лютому
+    ur:
+    - فروری
+    - فبروری
+    vi:
+    - tháng 2
+    - tháng Hai
+    - T2
+    zh-Hans:
+    - 二月
+    - 2月
+    - 2月份
+    zh-Hant:
+    - 二月
+    - 2月
+    - 2月份
+  M03:
+    ar:
+    - مارس
+    - آذار
+    - اذار
+    bn:
+    - মার্চ
+    de:
+    - März
+    - Mär.
+    - Mrz.
+    - Maerz
+    en:
+    - March
+    - Mar
+    - Mar.
+    es:
+    - marzo
+    - Marzo
+    - mar.
+    - mar
+    fa:
+    - مارس
+    - مارچ
+    fr:
+    - mars
+    - Mars
+    he:
+    - מרץ
+    - מרס
+    - במרץ
+    - במרס
+    hi:
+    - मार्च
+    id:
+    - Maret
+    - Mar
+    ja:
+    - 3月
+    - 三月
+    - ３月
+    - 弥生
+    ko:
+    - 3월
+    - 삼월
+    pt-BR:
+    - março
+    - Março
+    - mar.
+    - marco
+    ru:
+    - март
+    - марта
+    - марте
+    sr-Cyrl:
+    - март
+    - марта
+    - марту
+    sr-Latn:
+    - mart
+    - marta
+    - mar
+    sw:
+    - Machi
+    - Mwezi wa Tatu
+    tr:
+    - Mart
+    - mart
+    - Mar
+    uk:
+    - березень
+    - березня
+    - березні
+    ur:
+    - مارچ
+    - مارچ
+    vi:
+    - tháng 3
+    - tháng Ba
+    - T3
+    zh-Hans:
+    - 三月
+    - 3月
+    - 3月份
+    zh-Hant:
+    - 三月
+    - 3月
+    - 3月份
+  M04:
+    ar:
+    - أبريل
+    - إبريل
+    - نيسان
+    - أفريل
+    bn:
+    - এপ্রিল
+    de:
+    - April
+    - Apr.
+    - Apr
+    en:
+    - April
+    - Apr
+    - Apr.
+    es:
+    - abril
+    - Abril
+    - abr.
+    - abr
+    fa:
+    - آوریل
+    - اپریل
+    - آپریل
+    fr:
+    - avril
+    - Avril
+    - avr.
+    - avr
+    he:
+    - אפריל
+    - באפריל
+    - אפר'
+    hi:
+    - अप्रैल
+    - अप्रेल
+    - अप्रै.
+    id:
+    - April
+    - Apr
+    ja:
+    - 4月
+    - 四月
+    - ４月
+    - 卯月
+    ko:
+    - 4월
+    - 사월
+    pt-BR:
+    - abril
+    - Abril
+    - abr.
+    - abr
+    ru:
+    - апрель
+    - апреля
+    - апреле
+    sr-Cyrl:
+    - април
+    - априла
+    - априлу
+    sr-Latn:
+    - april
+    - aprila
+    - apr
+    sw:
+    - Aprili
+    - Mwezi wa Nne
+    tr:
+    - Nisan
+    - nisan
+    - Nis
+    uk:
+    - квітень
+    - квітня
+    - квітні
+    ur:
+    - اپریل
+    - اپریل
+    vi:
+    - tháng 4
+    - tháng Tư
+    - T4
+    zh-Hans:
+    - 四月
+    - 4月
+    - 4月份
+    zh-Hant:
+    - 四月
+    - 4月
+    - 4月份
+  M05:
+    ar:
+    - مايو
+    - أيار
+    - ايار
+    - ماي
+    bn:
+    - মে
+    de:
+    - Mai
+    en:
+    - May
+    es:
+    - mayo
+    - Mayo
+    - may.
+    fa:
+    - مه
+    - می
+    - ماه مه
+    fr:
+    - mai
+    - Mai
+    he:
+    - מאי
+    - במאי
+    hi:
+    - मई
+    id:
+    - Mei
+    ja:
+    - 5月
+    - 五月
+    - ５月
+    - 皐月
+    ko:
+    - 5월
+    - 오월
+    pt-BR:
+    - maio
+    - Maio
+    - mai.
+    - mai
+    ru:
+    - май
+    - мая
+    - мае
+    sr-Cyrl:
+    - мај
+    - маја
+    - мају
+    sr-Latn:
+    - maj
+    - maja
+    sw:
+    - Mei
+    - Mwezi wa Tano
+    tr:
+    - Mayıs
+    - mayıs
+    - May
+    uk:
+    - травень
+    - травня
+    - травні
+    ur:
+    - مئی
+    - مے
+    vi:
+    - tháng 5
+    - tháng Năm
+    - T5
+    zh-Hans:
+    - 五月
+    - 5月
+    - 5月份
+    zh-Hant:
+    - 五月
+    - 5月
+    - 5月份
+  M06:
+    ar:
+    - يونيو
+    - يونيه
+    - حزيران
+    - جوان
+    bn:
+    - জুন
+    de:
+    - Juni
+    - Jun.
+    - Jun
+    en:
+    - June
+    - Jun
+    - Jun.
+    es:
+    - junio
+    - Junio
+    - jun.
+    - jun
+    fa:
+    - ژوئن
+    - جون
+    - ژوئن
+    fr:
+    - juin
+    - Juin
+    he:
+    - יוני
+    - ביוני
+    hi:
+    - जून
+    id:
+    - Juni
+    - Jun
+    ja:
+    - 6月
+    - 六月
+    - ６月
+    - 水無月
+    ko:
+    - 6월
+    - 유월
+    pt-BR:
+    - junho
+    - Junho
+    - jun.
+    - jun
+    ru:
+    - июнь
+    - июня
+    - июне
+    sr-Cyrl:
+    - јун
+    - јуна
+    - јуну
+    sr-Latn:
+    - jun
+    - juna
+    - jun
+    sw:
+    - Juni
+    - Mwezi wa Sita
+    tr:
+    - Haziran
+    - haziran
+    - Haz
+    uk:
+    - червень
+    - червня
+    - червні
+    ur:
+    - جون
+    - جون
+    vi:
+    - tháng 6
+    - tháng Sáu
+    - T6
+    zh-Hans:
+    - 六月
+    - 6月
+    - 6月份
+    zh-Hant:
+    - 六月
+    - 6月
+    - 6月份
+  M07:
+    ar:
+    - يوليو
+    - يوليه
+    - تموز
+    - جويلية
+    - يوليوز
+    bn:
+    - জুলাই
+    de:
+    - Juli
+    - Jul.
+    - Jul
+    en:
+    - July
+    - Jul
+    - Jul.
+    es:
+    - julio
+    - Julio
+    - jul.
+    - jul
+    fa:
+    - ژوئیه
+    - جولای
+    - ژوییه
+    fr:
+    - juillet
+    - Juillet
+    - juil.
+    - juill.
+    he:
+    - יולי
+    - ביולי
+    hi:
+    - जुलाई
+    - जुल.
+    id:
+    - Juli
+    - Jul
+    ja:
+    - 7月
+    - 七月
+    - ７月
+    - 文月
+    ko:
+    - 7월
+    - 칠월
+    pt-BR:
+    - julho
+    - Julho
+    - jul.
+    - jul
+    ru:
+    - июль
+    - июля
+    - июле
+    sr-Cyrl:
+    - јул
+    - јула
+    - јулу
+    sr-Latn:
+    - jul
+    - jula
+    sw:
+    - Julai
+    - Mwezi wa Saba
+    tr:
+    - Temmuz
+    - temmuz
+    - Tem
+    uk:
+    - липень
+    - липня
+    - липні
+    ur:
+    - جولائی
+    - جولای
+    vi:
+    - tháng 7
+    - tháng Bảy
+    - T7
+    zh-Hans:
+    - 七月
+    - 7月
+    - 7月份
+    zh-Hant:
+    - 七月
+    - 7月
+    - 7月份
+  M08:
+    ar:
+    - أغسطس
+    - اغسطس
+    - آب
+    - أوت
+    - غشت
+    bn:
+    - আগস্ট
+    - অগাস্ট
+    - আগষ্ট
+    de:
+    - August
+    - Aug.
+    - Aug
+    en:
+    - August
+    - Aug
+    - Aug.
+    es:
+    - agosto
+    - Agosto
+    - ago.
+    - ago
+    fa:
+    - اوت
+    - آگوست
+    - اگست
+    fr:
+    - août
+    - Août
+    - aout
+    - août.
+    he:
+    - אוגוסט
+    - באוגוסט
+    - אוג'
+    hi:
+    - अगस्त
+    - अग.
+    id:
+    - Agustus
+    - Agu
+    - Ags
+    - Agt
+    ja:
+    - 8月
+    - 八月
+    - ８月
+    - 葉月
+    ko:
+    - 8월
+    - 팔월
+    pt-BR:
+    - agosto
+    - Agosto
+    - ago.
+    - ago
+    ru:
+    - август
+    - августа
+    - августе
+    sr-Cyrl:
+    - август
+    - августа
+    - августу
+    sr-Latn:
+    - avgust
+    - avgusta
+    - avg
+    sw:
+    - Agosti
+    - Mwezi wa Nane
+    tr:
+    - Ağustos
+    - ağustos
+    - Ağu
+    uk:
+    - серпень
+    - серпня
+    - серпні
+    ur:
+    - اگست
+    - آگست
+    vi:
+    - tháng 8
+    - tháng Tám
+    - T8
+    zh-Hans:
+    - 八月
+    - 8月
+    - 8月份
+    zh-Hant:
+    - 八月
+    - 8月
+    - 8月份
+  M09:
+    ar:
+    - سبتمبر
+    - أيلول
+    - ايلول
+    - شتنبر
+    bn:
+    - সেপ্টেম্বর
+    - সেপ্টেম্বার
+    - সেপ্ট.
+    de:
+    - September
+    - Sept.
+    - Sep.
+    - Sep
+    en:
+    - September
+    - Sept
+    - Sep
+    - Sept.
+    es:
+    - septiembre
+    - Septiembre
+    - setiembre
+    - sept.
+    - sep.
+    fa:
+    - سپتامبر
+    - سپتمبر
+    - سپتامبر
+    fr:
+    - septembre
+    - Septembre
+    - sept.
+    - sept
+    he:
+    - ספטמבר
+    - בספטמבר
+    - ספט'
+    hi:
+    - सितंबर
+    - सितम्बर
+    - सित.
+    id:
+    - September
+    - Sep
+    - Sept
+    ja:
+    - 9月
+    - 九月
+    - ９月
+    - 長月
+    ko:
+    - 9월
+    - 구월
+    pt-BR:
+    - setembro
+    - Setembro
+    - set.
+    - set
+    ru:
+    - сентябрь
+    - сентября
+    - сентябре
+    sr-Cyrl:
+    - септембар
+    - септембра
+    - септембру
+    sr-Latn:
+    - septembar
+    - septembra
+    - sep
+    sw:
+    - Septemba
+    - Mwezi wa Tisa
+    tr:
+    - Eylül
+    - eylül
+    - Eyl
+    uk:
+    - вересень
+    - вересня
+    - вересні
+    ur:
+    - ستمبر
+    - سپتمبر
+    - ستمبر
+    vi:
+    - tháng 9
+    - tháng Chín
+    - T9
+    zh-Hans:
+    - 九月
+    - 9月
+    - 9月份
+    zh-Hant:
+    - 九月
+    - 9月
+    - 9月份
+  M10:
+    ar:
+    - أكتوبر
+    - اكتوبر
+    - تشرين الأول
+    - تشرين أول
+    bn:
+    - অক্টোবর
+    - অক্টোবার
+    de:
+    - Oktober
+    - Okt.
+    - Okt
+    en:
+    - October
+    - Oct
+    - Oct.
+    es:
+    - octubre
+    - Octubre
+    - oct.
+    - oct
+    fa:
+    - اکتبر
+    - اکتوبر
+    fr:
+    - octobre
+    - Octobre
+    - oct.
+    - oct
+    he:
+    - אוקטובר
+    - באוקטובר
+    - אוק'
+    hi:
+    - अक्टूबर
+    - अक्तूबर
+    - अक्तू.
+    id:
+    - Oktober
+    - Okt
+    ja:
+    - 10月
+    - 十月
+    - １０月
+    - 神無月
+    ko:
+    - 10월
+    - 시월
+    pt-BR:
+    - outubro
+    - Outubro
+    - out.
+    - out
+    ru:
+    - октябрь
+    - октября
+    - октябре
+    sr-Cyrl:
+    - октобар
+    - октобра
+    - октобру
+    sr-Latn:
+    - oktobar
+    - oktobra
+    - okt
+    sw:
+    - Oktoba
+    - Mwezi wa Kumi
+    tr:
+    - Ekim
+    - ekim
+    - Eki
+    uk:
+    - жовтень
+    - жовтня
+    - жовтні
+    ur:
+    - اکتوبر
+    - اکتوبر
+    vi:
+    - tháng 10
+    - tháng Mười
+    - T10
+    zh-Hans:
+    - 十月
+    - 10月
+    - 10月份
+    zh-Hant:
+    - 十月
+    - 10月
+    - 10月份
+  M11:
+    ar:
+    - نوفمبر
+    - تشرين الثاني
+    - تشرين ثاني
+    - نونبر
+    bn:
+    - নভেম্বর
+    - নভেম্বার
+    de:
+    - November
+    - Nov.
+    - Nov
+    en:
+    - November
+    - Nov
+    - Nov.
+    es:
+    - noviembre
+    - Noviembre
+    - nov.
+    - nov
+    fa:
+    - نوامبر
+    - نومبر
+    fr:
+    - novembre
+    - Novembre
+    - nov.
+    - nov
+    he:
+    - נובמבר
+    - בנובמבר
+    - נוב'
+    hi:
+    - नवंबर
+    - नवम्बर
+    - नव.
+    id:
+    - November
+    - Nov
+    - Nopember
+    ja:
+    - 11月
+    - 十一月
+    - １１月
+    - 霜月
+    ko:
+    - 11월
+    - 십일월
+    pt-BR:
+    - novembro
+    - Novembro
+    - nov.
+    - nov
+    ru:
+    - ноябрь
+    - ноября
+    - ноябре
+    sr-Cyrl:
+    - новембар
+    - новембра
+    - новембру
+    sr-Latn:
+    - novembar
+    - novembra
+    - nov
+    sw:
+    - Novemba
+    - Mwezi wa Kumi na Moja
+    tr:
+    - Kasım
+    - kasım
+    - Kas
+    uk:
+    - листопад
+    - листопада
+    - листопаді
+    ur:
+    - نومبر
+    - نومبر
+    vi:
+    - tháng 11
+    - tháng Mười Một
+    - T11
+    zh-Hans:
+    - 十一月
+    - 11月
+    - 11月份
+    zh-Hant:
+    - 十一月
+    - 11月
+    - 11月份
+  M12:
+    ar:
+    - ديسمبر
+    - كانون الأول
+    - كانون أول
+    - دجنبر
+    bn:
+    - ডিসেম্বর
+    - ডিসেম্বার
+    de:
+    - Dezember
+    - Dez.
+    - Dez
+    en:
+    - December
+    - Dec
+    - Dec.
+    es:
+    - diciembre
+    - Diciembre
+    - dic.
+    - dic
+    fa:
+    - دسامبر
+    - دسمبر
+    - دیسامبر
+    fr:
+    - décembre
+    - Décembre
+    - déc.
+    - decembre
+    he:
+    - דצמבר
+    - בדצמבר
+    - דצמ'
+    hi:
+    - दिसंबर
+    - दिसम्बर
+    - दिस.
+    id:
+    - Desember
+    - Des
+    ja:
+    - 12月
+    - 十二月
+    - １２月
+    - 師走
+    ko:
+    - 12월
+    - 십이월
+    - 섯달
+    pt-BR:
+    - dezembro
+    - Dezembro
+    - dez.
+    - dez
+    ru:
+    - декабрь
+    - декабря
+    - декабре
+    sr-Cyrl:
+    - децембар
+    - децембра
+    - децембру
+    sr-Latn:
+    - decembar
+    - decembra
+    - dec
+    sw:
+    - Desemba
+    - Mwezi wa Kumi na Mbili
+    tr:
+    - Aralık
+    - aralık
+    - Ara
+    uk:
+    - грудень
+    - грудня
+    - грудні
+    ur:
+    - دسمبر
+    - دسمبر
+    vi:
+    - tháng 12
+    - tháng Mười Hai
+    - tháng Chạp
+    - T12
+    zh-Hans:
+    - 十二月
+    - 12月
+    - 12月份
+    - 腊月
+    zh-Hant:
+    - 十二月
+    - 12月
+    - 12月份
+    - 臘月

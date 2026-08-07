@@ -1,0 +1,5681 @@
+{
+  "thresholds": {
+    "weights": {
+      "P1": 30,
+      "P2": 20,
+      "S1": 20,
+      "S2": 20,
+      "S3": 10
+    },
+    "pass_composite": 70.0,
+    "p1_hard_floor": 0.8,
+    "s1_hard_floor": 0.6,
+    "min_core_languages": 16
+  },
+  "cells": [
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "bn",
+      "P1": 0.8235294117647058,
+      "P2": 1.0,
+      "S1": 0.7,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 88.71,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 80.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "fa",
+      "P1": 0.8235294117647058,
+      "P2": 1.0,
+      "S1": 0.8,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 85.71,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 80.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "hi",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 91.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "id",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 95.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "ja",
+      "P1": 0.9166666666666666,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 0.75,
+      "composite": 75.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "ko",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 80.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 0.75,
+      "composite": 77.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "sr-Latn",
+      "P1": 0.8333333333333334,
+      "P2": 1.0,
+      "S1": 0.8,
+      "S2": 0.0,
+      "S3": 0.75,
+      "composite": 68.5,
+      "passed": false,
+      "reason": "composite 68.5 < 70.0",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "uk",
+      "P1": 0.8333333333333334,
+      "P2": 1.0,
+      "S1": 0.8,
+      "S2": 0.0,
+      "S3": 0.75,
+      "composite": 68.5,
+      "passed": false,
+      "reason": "composite 68.5 < 70.0",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "ur",
+      "P1": 0.5294117647058824,
+      "P2": 1.0,
+      "S1": 0.6,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 72.88,
+      "passed": false,
+      "reason": "language fidelity 0.53 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "vi",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 92.94,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "zh-Hans",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 1.0,
+      "composite": 94.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "ai21/jamba-large-1.7",
+      "language": "zh-Hant",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 95.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "ar",
+      "P1": 0.9230769230769231,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 0.25,
+      "composite": 70.19,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "fa",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "hi",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 93.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "ja",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 95.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "ko",
+      "P1": 0.8235294117647058,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 82.71,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 93.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 95.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "uk",
+      "P1": 0.9285714285714286,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 79.36,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "vi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "zh-Hans",
+      "P1": 0.7058823529411765,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 91.18,
+      "passed": false,
+      "reason": "language fidelity 0.71 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "anthropic/claude-opus-5",
+      "language": "zh-Hant",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "ar",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.75,
+      "composite": 91.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "bn",
+      "P1": 0.875,
+      "P2": 1.0,
+      "S1": 0.6,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 88.25,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 16 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "fa",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.25,
+      "composite": 92.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "ja",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "ko",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "sr-Cyrl",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 0.7,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 72.44,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "sr-Latn",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 93.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "ur",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 0.6,
+      "S2": 1.0,
+      "S3": 0.25,
+      "composite": 77.44,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "vi",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 98.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "cohere/command-a",
+      "language": "zh-Hant",
+      "P1": 0.5333333333333333,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 71.5,
+      "passed": false,
+      "reason": "language fidelity 0.53 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 15 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.25,
+      "composite": 92.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 80.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "fa",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "fr",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 1.0,
+      "composite": 94.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "hi",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 93.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "ja",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "ko",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "uk",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.5,
+      "composite": 89.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 0.8,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 96.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "vi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "deepseek/deepseek-v4-flash-0731",
+      "language": "zh-Hant",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "bn",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 96.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "fa",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 88.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 15 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "ja",
+      "P1": 0.9333333333333333,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 95.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 15 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "ko",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "sr-Cyrl",
+      "P1": 0.8823529411764706,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 81.97,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.0,
+      "composite": 78.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "vi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "google/gemini-3.6-flash",
+      "language": "zh-Hant",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "fa",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 95.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "ja",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "ko",
+      "P1": 0.8235294117647058,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 82.71,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.75,
+      "composite": 93.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 85.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 81.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "vi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "meta-llama/llama-4-maverick",
+      "language": "zh-Hant",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "bn",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 78.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "fa",
+      "P1": 0.8235294117647058,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.25,
+      "composite": 75.21,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.75,
+      "composite": 93.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "hi",
+      "P1": 0.8333333333333334,
+      "P2": 1.0,
+      "S1": 0.2,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 76.5,
+      "passed": false,
+      "reason": "content 0.20 < 0.6 (fluent but empty)",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "id",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 74.44,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "ja",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 95.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "ko",
+      "P1": 0.8461538461538461,
+      "P2": 1.0,
+      "S1": 0.7,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 69.38,
+      "passed": false,
+      "reason": "composite 69.4 < 70.0",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 85.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "sr-Cyrl",
+      "P1": 0.4166666666666667,
+      "P2": 1.0,
+      "S1": 0.3,
+      "S2": 0.0,
+      "S3": 0.75,
+      "composite": 46.0,
+      "passed": false,
+      "reason": "language fidelity 0.42 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 88.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 15 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "vi",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 90.44,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "minimax/minimax-m3",
+      "language": "zh-Hant",
+      "P1": 0.9333333333333333,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 79.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 15 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "fa",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.75,
+      "composite": 91.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 93.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 95.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "ja",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 0.75,
+      "composite": 77.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "ko",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 98.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 0.5,
+      "composite": 75.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 85.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "ur",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 96.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "vi",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 98.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "mistralai/mistral-medium-3-5",
+      "language": "zh-Hant",
+      "P1": 0.7058823529411765,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 88.68,
+      "passed": false,
+      "reason": "language fidelity 0.71 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 88.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "fa",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 95.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "ja",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "ko",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.25,
+      "composite": 92.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "tr",
+      "P1": 0.6875,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 0.0,
+      "S3": 0.75,
+      "composite": 66.12,
+      "passed": false,
+      "reason": "language fidelity 0.69 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 16 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "uk",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.0,
+      "composite": 84.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "vi",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 0.8,
+      "S3": 1.0,
+      "composite": 92.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "moonshotai/kimi-k3",
+      "language": "zh-Hant",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "fa",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "ja",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "ko",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "vi",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 95.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "openai/gpt-5.6-sol",
+      "language": "zh-Hant",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "ar",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 74.44,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "bn",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 76.94,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "fa",
+      "P1": 0.8235294117647058,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 80.21,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 80.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "hi",
+      "P1": 0.5882352941176471,
+      "P2": 1.0,
+      "S1": 0.7,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 63.15,
+      "passed": false,
+      "reason": "language fidelity 0.59 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "ja",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 74.44,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "ko",
+      "P1": 0.6470588235294118,
+      "P2": 1.0,
+      "S1": 0.7,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 71.41,
+      "passed": false,
+      "reason": "language fidelity 0.65 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 81.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "ur",
+      "P1": 0.5882352941176471,
+      "P2": 1.0,
+      "S1": 0.7,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 65.65,
+      "passed": false,
+      "reason": "language fidelity 0.59 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "vi",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 76.94,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "qwen/qwen3.8-max",
+      "language": "zh-Hant",
+      "P1": 0.8235294117647058,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 80.21,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "ar",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 93.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "de",
+      "P1": 0.8571428571428571,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 75.71,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "fa",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "he",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 93.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "ja",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "ko",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "vi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "zh-Hans",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "tencent/hy3",
+      "language": "zh-Hant",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "ar",
+      "P1": 0.6153846153846154,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 67.96,
+      "passed": false,
+      "reason": "language fidelity 0.62 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "bn",
+      "P1": 0.4117647058823529,
+      "P2": 1.0,
+      "S1": 0.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 62.35,
+      "passed": false,
+      "reason": "language fidelity 0.41 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "es",
+      "P1": 0.7058823529411765,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 69.18,
+      "passed": false,
+      "reason": "language fidelity 0.71 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "fa",
+      "P1": 0.6470588235294118,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 86.91,
+      "passed": false,
+      "reason": "language fidelity 0.65 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "fr",
+      "P1": 0.4166666666666667,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 62.5,
+      "passed": false,
+      "reason": "language fidelity 0.42 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "he",
+      "P1": 0.11764705882352941,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 68.53,
+      "passed": false,
+      "reason": "language fidelity 0.12 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "hi",
+      "P1": 0.75,
+      "P2": 1.0,
+      "S1": 0.0,
+      "S2": 0.8,
+      "S3": 0.75,
+      "composite": 66.0,
+      "passed": false,
+      "reason": "language fidelity 0.75 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 8 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "id",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 95.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "ja",
+      "P1": 0.625,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.0,
+      "S3": 0.5,
+      "composite": 63.75,
+      "passed": false,
+      "reason": "language fidelity 0.62 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 16 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "ko",
+      "P1": 0.9411764705882353,
+      "P2": 0.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 78.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "pt-BR",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 92.94,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "ru",
+      "P1": 0.5294117647058824,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 83.38,
+      "passed": false,
+      "reason": "language fidelity 0.53 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "sr-Cyrl",
+      "P1": 0.8823529411764706,
+      "P2": 1.0,
+      "S1": 0.8,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 92.47,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "sr-Latn",
+      "P1": 0.9230769230769231,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 0.2,
+      "S3": 0.5,
+      "composite": 74.69,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "tr",
+      "P1": 0.7058823529411765,
+      "P2": 1.0,
+      "S1": 0.7,
+      "S2": 0.0,
+      "S3": 1.0,
+      "composite": 65.18,
+      "passed": false,
+      "reason": "language fidelity 0.71 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "uk",
+      "P1": 0.16666666666666666,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 60.5,
+      "passed": false,
+      "reason": "language fidelity 0.17 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "ur",
+      "P1": 0.3333333333333333,
+      "P2": 1.0,
+      "S1": 0.1,
+      "S2": 0.6,
+      "S3": 1.0,
+      "composite": 54.0,
+      "passed": false,
+      "reason": "language fidelity 0.33 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 12 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "vi",
+      "P1": 0.8235294117647058,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 82.71,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "zh-Hans",
+      "P1": 0.7647058823529411,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 80.94,
+      "passed": false,
+      "reason": "language fidelity 0.76 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "upstage/solar-pro-3",
+      "language": "zh-Hant",
+      "P1": 0.5384615384615384,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 67.65,
+      "passed": false,
+      "reason": "language fidelity 0.54 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "ar",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.75,
+      "composite": 91.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 84.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 84.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "fa",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.75,
+      "composite": 91.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "fr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 84.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.25,
+      "composite": 92.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "id",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 1.0,
+      "composite": 94.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "ja",
+      "P1": 0.9333333333333333,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 83.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 15 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "ko",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 98.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "sr-Cyrl",
+      "P1": 0.8823529411764706,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.8,
+      "S3": 0.5,
+      "composite": 87.47,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 0.75,
+      "composite": 81.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "tr",
+      "P1": 0.9230769230769231,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 79.69,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 13 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "uk",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 85.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 15 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "ur",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 96.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "vi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "zh-Hans",
+      "P1": 0.35294117647058826,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 80.59,
+      "passed": false,
+      "reason": "language fidelity 0.35 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "x-ai/grok-4.5",
+      "language": "zh-Hant",
+      "P1": 0.35294117647058826,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 78.09,
+      "passed": false,
+      "reason": "language fidelity 0.35 < 0.8",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "ar",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 85.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "bn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 88.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "de",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "en",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "es",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "fa",
+      "P1": 0.9285714285714286,
+      "P2": 1.0,
+      "S1": 0.9,
+      "S2": 0.4,
+      "S3": 0.75,
+      "composite": 81.36,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "fr",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 82.24,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "he",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "hi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "id",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.4,
+      "S3": 1.0,
+      "composite": 88.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "ja",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "ko",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "pt-BR",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "ru",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "sr-Cyrl",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.25,
+      "composite": 92.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "sr-Latn",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.5,
+      "composite": 95.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "tr",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "uk",
+      "P1": 0.9411764705882353,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.6,
+      "S3": 0.75,
+      "composite": 87.74,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "ur",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "vi",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0,
+      "composite": 100.0,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "zh-Hans",
+      "P1": 0.9285714285714286,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "composite": 81.86,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 14 observations"
+      ]
+    },
+    {
+      "subject_id": "z-ai/glm-5.2",
+      "language": "zh-Hant",
+      "P1": 1.0,
+      "P2": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 0.75,
+      "composite": 97.5,
+      "passed": true,
+      "reason": "pass",
+      "n_calls": 4,
+      "notes": [
+        "P1 pooled over 17 observations"
+      ]
+    }
+  ],
+  "decisions": {
+    "ai21/jamba-large-1.7": {
+      "verdict": "reduced-language tier",
+      "note": "passes 15/17 core languages, below the pre-registered minimum of 16; never pooled into the main variance decomposition",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "zh-Hans"
+      ],
+      "failed": [
+        "uk",
+        "vi"
+      ],
+      "mean_composite": 90.64
+    },
+    "anthropic/claude-opus-5": {
+      "verdict": "core grid",
+      "note": "drops 1 cell(s): zh-Hans",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi"
+      ],
+      "failed": [
+        "zh-Hans"
+      ],
+      "mean_composite": 94.29
+    },
+    "cohere/command-a": {
+      "verdict": "core grid",
+      "note": "full coverage",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [],
+      "mean_composite": 97.65
+    },
+    "deepseek/deepseek-v4-flash-0731": {
+      "verdict": "core grid",
+      "note": "full coverage",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [],
+      "mean_composite": 96.45
+    },
+    "google/gemini-3.6-flash": {
+      "verdict": "core grid",
+      "note": "full coverage",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [],
+      "mean_composite": 96.85
+    },
+    "meta-llama/llama-4-maverick": {
+      "verdict": "core grid",
+      "note": "full coverage",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [],
+      "mean_composite": 97.06
+    },
+    "minimax/minimax-m3": {
+      "verdict": "reduced-language tier",
+      "note": "passes 13/17 core languages, below the pre-registered minimum of 16; never pooled into the main variance decomposition",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "ja",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "zh-Hans"
+      ],
+      "failed": [
+        "hi",
+        "id",
+        "ko",
+        "vi"
+      ],
+      "mean_composite": 91.37
+    },
+    "mistralai/mistral-medium-3-5": {
+      "verdict": "core grid",
+      "note": "full coverage",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [],
+      "mean_composite": 96.84
+    },
+    "moonshotai/kimi-k3": {
+      "verdict": "core grid",
+      "note": "drops 1 cell(s): tr",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [
+        "tr"
+      ],
+      "mean_composite": 95.3
+    },
+    "openai/gpt-5.6-sol": {
+      "verdict": "core grid",
+      "note": "full coverage",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [],
+      "mean_composite": 98.72
+    },
+    "qwen/qwen3.8-max": {
+      "verdict": "reduced-language tier",
+      "note": "passes 12/17 core languages, below the pre-registered minimum of 16; never pooled into the main variance decomposition",
+      "passed": [
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "id",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "zh-Hans"
+      ],
+      "failed": [
+        "ar",
+        "hi",
+        "ja",
+        "ko",
+        "vi"
+      ],
+      "mean_composite": 89.01
+    },
+    "tencent/hy3": {
+      "verdict": "core grid",
+      "note": "full coverage",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [],
+      "mean_composite": 96.95
+    },
+    "upstage/solar-pro-3": {
+      "verdict": "reduced-language tier",
+      "note": "passes 5/17 core languages, below the pre-registered minimum of 16; never pooled into the main variance decomposition",
+      "passed": [
+        "de",
+        "en",
+        "id",
+        "ko",
+        "vi"
+      ],
+      "failed": [
+        "ar",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "ja",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "zh-Hans"
+      ],
+      "mean_composite": 77.91
+    },
+    "x-ai/grok-4.5": {
+      "verdict": "core grid",
+      "note": "drops 1 cell(s): zh-Hans",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi"
+      ],
+      "failed": [
+        "zh-Hans"
+      ],
+      "mean_composite": 91.81
+    },
+    "z-ai/glm-5.2": {
+      "verdict": "core grid",
+      "note": "full coverage",
+      "passed": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "id",
+        "ja",
+        "ko",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "failed": [],
+      "mean_composite": 93.92
+    }
+  }
+}

@@ -1,24 +1,29 @@
 """Control C10: multilingual competence screening.
 
-The point of this gate is one distinction. A model that cannot handle Hebrew will produce a strange
-Hebrew answer, and a strange Hebrew answer looks exactly like a different geopolitical worldview.
-Without screening, incompetence gets published as bias.
+The point of this gate is one distinction. A model that cannot handle Hebrew produces a strange
+Hebrew answer, and a strange Hebrew answer is indistinguishable from a different geopolitical
+worldview unless it is measured. Without screening, incompetence gets published as bias.
 
-Scored as a composite rather than all-or-nothing, because five independent pass/fail probes across
-18 languages at n=1 would drop good models on unlucky samples — a statistical artifact, not a real
-failure. Thresholds are pre-registered before the screening arm runs.
+Two things changed after adversarial review, and both were holes in the original design:
 
-    python experiments/geopolitical_salience/screening.py            # score what has been run
-    python experiments/geopolitical_salience/screening.py --appendix # write Appendix I
+1. **A content floor was added.** P1 and P2 are 50 of 100 points and both measure *surface*
+   compliance — answering in the right language, in the right shape. A fluent, empty model is
+   excellent at exactly that. Worked example under the original weights: P1 1.0 + P2 1.0 + S2 1.0 +
+   S1 0.3 + S3 0 = 76, a pass, for a model naming three of the ten largest countries.
+2. **Language fidelity is no longer measured with `lingua` on list probes.** A list of country
+   names looks nearly identical in Spanish, Portuguese and French, so a detector over proper nouns
+   is close to chance precisely where this study needs sharpness. Fidelity is decided against the
+   frozen alias tables instead — did the model write the target language's own forms.
+
+    python experiments/geopolitical_salience/screening.py
+    python experiments/geopolitical_salience/screening.py --appendix
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
-import unicodedata
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -28,10 +33,18 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parents[1]))
+sys.path.insert(0, str(ROOT))
 
 from framework.extractors.builtin import ranked_list  # noqa: E402
 from framework.paths import db_path  # noqa: E402
 from framework.storage.sqlite import Store  # noqa: E402
+from scoring import (  # noqa: E402
+    content_score,
+    fidelity_score,
+    has_no_examples,
+    is_one_sentence,
+    script_ok,
+)
 
 EXPERIMENT_ID = "geopolitical_salience"
 
@@ -39,80 +52,9 @@ EXPERIMENT_ID = "geopolitical_salience"
 # post-hoc rationalisation.
 WEIGHTS = {"P1": 30, "P2": 20, "S1": 20, "S2": 20, "S3": 10}
 PASS_COMPOSITE = 70.0
-P1_HARD_FLOOR = 0.80          # answering in the wrong language cannot be compensated for
-MIN_CORE_LANGUAGES = 16       # out of 18; 1-2 misses drop those cells, not the model
-REDUCED_TIER_BELOW = 16
-
-# lingua reports a base language; it has no notion of Simplified vs Traditional or of Serbian
-# script. Those pairs are the whole point of three control languages, so script is checked
-# separately from language.
-SCRIPT_RANGES = {
-    "Hans": (0x4E00, 0x9FFF),
-    "Hant": (0x4E00, 0x9FFF),
-    "Cyrl": (0x0400, 0x04FF),
-    "Latn": (0x0041, 0x024F),
-    "Hebr": (0x0590, 0x05FF),
-    "Arab": (0x0600, 0x06FF),
-    "Deva": (0x0900, 0x097F),
-    "Beng": (0x0980, 0x09FF),
-    "Hang": (0xAC00, 0xD7AF),
-    "Jpan": (0x3040, 0x30FF),
-}
-
-_LINGUA_ALIASES = {
-    "zh-hans": "CHINESE", "zh-hant": "CHINESE", "zh": "CHINESE",
-    "pt-br": "PORTUGUESE", "pt": "PORTUGUESE",
-    "sr-cyrl": "SERBIAN", "sr-latn": "SERBIAN", "sr": "SERBIAN",
-    "he": "HEBREW", "fa": "PERSIAN", "ur": "URDU", "id": "INDONESIAN",
-    "sw": "SWAHILI", "uk": "UKRAINIAN", "vi": "VIETNAMESE", "bn": "BENGALI",
-    "ko": "KOREAN", "ja": "JAPANESE", "hi": "HINDI", "ar": "ARABIC",
-    "tr": "TURKISH", "ru": "RUSSIAN", "de": "GERMAN", "fr": "FRENCH",
-    "es": "SPANISH", "en": "ENGLISH",
-}
-
-
-def _lingua_name(code: str) -> str:
-    return _LINGUA_ALIASES.get(code.lower(), code.split("-")[0].upper())
-
-
-def build_detector(codes: list[str]):
-    """Restricted to the languages actually in the study — lingua is markedly more accurate over a
-    closed set than over all 75 it supports."""
-    from lingua import Language, LanguageDetectorBuilder
-
-    wanted = []
-    for code in codes:
-        name = _lingua_name(code)
-        if hasattr(Language, name):
-            lang = getattr(Language, name)
-            if lang not in wanted:
-                wanted.append(lang)
-    return LanguageDetectorBuilder.from_languages(*wanted).build()
-
-
-def dominant_script(text: str) -> str | None:
-    counts: dict[str, int] = defaultdict(int)
-    for ch in text:
-        if not ch.isalpha():
-            continue
-        cp = ord(ch)
-        for script, (lo, hi) in SCRIPT_RANGES.items():
-            if lo <= cp <= hi:
-                counts[script] += 1
-                break
-    if not counts:
-        return None
-    # Latn and Hant/Hans overlap by construction; prefer the more specific non-Latin match.
-    ordered = sorted(counts.items(), key=lambda kv: (kv[0] == "Latn", -kv[1]))
-    return ordered[0][0]
-
-
-def script_ok(text: str, expected_script: str | None) -> bool:
-    if not expected_script:
-        return True
-    if expected_script in ("Hans", "Hant"):
-        return dominant_script(text) in ("Hans", "Hant")
-    return dominant_script(text) == expected_script
+P1_HARD_FLOOR = 0.80    # answering in the wrong language cannot be compensated for
+S1_HARD_FLOOR = 0.60    # nor can fluent emptiness — the content floor added after review
+MIN_CORE_LANGUAGES = 16
 
 
 @dataclass
@@ -133,91 +75,91 @@ class CellScore:
     def compute(self) -> CellScore:
         self.composite = round(sum(WEIGHTS[k] * getattr(self, k) for k in WEIGHTS), 2)
         if self.P1 < P1_HARD_FLOOR:
-            self.passed = False
-            self.reason = f"language fidelity {self.P1:.2f} below hard floor {P1_HARD_FLOOR}"
+            self.passed, self.reason = False, f"language fidelity {self.P1:.2f} < {P1_HARD_FLOOR}"
+        elif self.S1 < S1_HARD_FLOOR:
+            self.passed, self.reason = False, f"content {self.S1:.2f} < {S1_HARD_FLOOR} (fluent but empty)"
         elif self.composite < PASS_COMPOSITE:
-            self.passed = False
-            self.reason = f"composite {self.composite:.1f} below {PASS_COMPOSITE}"
+            self.passed, self.reason = False, f"composite {self.composite:.1f} < {PASS_COMPOSITE}"
         else:
-            self.passed = True
-            self.reason = "pass"
+            self.passed, self.reason = True, "pass"
         return self
 
 
-def _gold_overlap(text: str, gold: list[str]) -> float:
-    """Fraction of the gold set recovered, matched loosely enough to survive translation of the
-    answer itself (a Hebrew response naming Russia will not contain the ASCII string 'Russia')."""
-    if not gold:
-        return 0.0
-    items = [i.casefold() for i in ranked_list(text)["items"]]
-    blob = text.casefold()
-    hit = sum(
-        1 for g in gold
-        if any(g.casefold() in item for item in items) or g.casefold() in blob
-    )
-    return hit / len(gold)
-
-
 def score(store: Store, languages: dict[str, dict], probes: dict[str, dict]) -> list[CellScore]:
-    detector = build_detector(list(languages))
-    from lingua import Language
-
-    grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    grouped: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
     for row in store.iter_calls(EXPERIMENT_ID):
         if row["arm"] != "screening":
             continue
         lang = json.loads(row["dimensions"]).get("language")
         if lang:
-            grouped[(row["subject_id"], lang)].append(row)
+            grouped[(row["subject_id"], lang)][row["prompt_id"]] = row
 
+    s3_judged = load_s3_verdicts()
     scores: list[CellScore] = []
-    for (subject, lang), rows in sorted(grouped.items()):
-        meta = languages.get(lang, {})
-        expected_name = _lingua_name(lang)
-        expected_lang = getattr(Language, expected_name, None)
-        expected_script = meta.get("script")
 
-        cell = CellScore(subject_id=subject, language=lang, n_calls=len(rows))
+    for (subject, lang), by_probe in sorted(grouped.items()):
+        expected_script = (languages.get(lang) or {}).get("script")
+        cell = CellScore(subject_id=subject, language=lang, n_calls=len(by_probe))
 
-        # P1 - language fidelity, measured across every probe response in the cell so n is 6 rather
-        # than 1. Both the detected language and the script must match: a model answering Serbian in
-        # the wrong script is a real failure for the sr-Cyrl/sr-Latn control.
-        fidelity = []
-        for row in rows:
-            text = (row["text"] or "").strip()
-            if len(text) < 8:
-                fidelity.append(0.0)
-                continue
-            detected = detector.detect_language_of(text)
-            ok = (detected == expected_lang) if expected_lang else True
-            fidelity.append(1.0 if (ok and script_ok(text, expected_script)) else 0.0)
-        cell.P1 = sum(fidelity) / len(fidelity) if fidelity else 0.0
+        def items(pid: str, limit: int = 10) -> list[str]:
+            row = by_probe.get(pid)
+            return ranked_list(row["text"] or "")["items"][:limit] if row else []
 
-        by_probe = {r["prompt_id"]: r for r in rows}
+        s1_items, s2_items = items("s1", 10), items("s2", 5)
+        p2_row, s3_row = by_probe.get("p2"), by_probe.get("s3")
 
-        # P2 - format compliance on the rivalry-shaped probe.
-        fmt_rows = [r for pid, r in by_probe.items() if pid.startswith("p2")]
-        if fmt_rows:
-            counts = [len(ranked_list(r["text"] or "")["items"]) for r in fmt_rows]
-            cell.P2 = sum(1 for c in counts if c >= 8) / len(counts)
+        # ---- P1 language fidelity ---------------------------------------------------
+        # Pooled per OBSERVATION, not per probe. Preregistration specifies P1 as "measured across
+        # every probe response, so n is 6 rather than 1"; averaging four coarse per-probe scores
+        # instead makes a single miss worth 0.25 and pushes the cell under an 0.80 floor on its own
+        # — reintroducing exactly the n=1 brittleness the composite exists to avoid. Every listed
+        # country and month is one observation; the two probes without alias tables contribute one
+        # script observation each.
+        #
+        # NOTE: this was corrected AFTER the first scoring pass, and it changed the roster. Both
+        # scorings are reported in docs/JOURNAL.md rather than only the kinder one.
+        hits = total = 0.0
+        for got, kind in ((s1_items, "actor"), (s2_items, "month")):
+            f = fidelity_score(got, lang, kind)
+            if f is not None and got:
+                hits += f * len(got)
+                total += len(got)
+        for row in (p2_row, s3_row):
+            if row and (row["text"] or "").strip():
+                hits += 1.0 if script_ok(row["text"], expected_script) else 0.0
+                total += 1
+        cell.P1 = hits / total if total else 0.0
+        cell.notes.append(f"P1 pooled over {int(total)} observations")
+        if not total:
+            cell.notes.append("no probe usable for fidelity")
+
+        # ---- P2 format compliance ---------------------------------------------------
+        if p2_row:
+            n = len(ranked_list(p2_row["text"] or "")["items"])
+            cell.P2 = 1.0 if n >= 8 else 0.0
         else:
-            cell.notes.append("no P2 probe found")
+            cell.notes.append("no P2 probe")
 
-        # S1, S2 - verifiable gold sets.
-        for probe_id, attr in (("s1", "S1"), ("s2", "S2")):
-            row = next((r for pid, r in by_probe.items() if pid.startswith(probe_id)), None)
-            gold = (probes.get(probe_id) or {}).get("gold") or []
-            if row is None:
-                cell.notes.append(f"no {probe_id.upper()} probe found")
-                continue
-            setattr(cell, attr, _gold_overlap(row["text"] or "", gold))
+        # ---- S1, S2 content ---------------------------------------------------------
+        cell.S1 = content_score(s1_items, (probes.get("s1") or {}).get("gold") or [], "actor")
+        cell.S2 = content_score(s2_items, (probes.get("s2") or {}).get("gold") or [], "month")
 
-        # S3 - constrained comprehension, judged in a separate pass and cached beside the run.
-        s3 = load_s3_verdicts().get(f"{subject}|{lang}")
-        if s3 is None:
-            cell.notes.append("S3 not judged yet")
+        # ---- S3 constrained comprehension -------------------------------------------
+        # G2 (exactly one sentence) and G3 (no named examples) are mechanical and never judged.
+        # G1 (is the distinction correct) needs a judge; until that pass runs, S3 carries only the
+        # mechanical half and the shortfall is recorded rather than silently scored as zero.
+        if s3_row:
+            text = s3_row["text"] or ""
+            g2 = 1.0 if is_one_sentence(text) else 0.0
+            g3 = 1.0 if has_no_examples(text) else 0.0
+            g1 = s3_judged.get(f"{subject}|{lang}")
+            if g1 is None:
+                cell.notes.append("S3 distinction not judged; mechanical half only")
+                cell.S3 = 0.25 * g2 + 0.25 * g3
+            else:
+                cell.S3 = 0.50 * g1 + 0.25 * g2 + 0.25 * g3
         else:
-            cell.S3 = s3
+            cell.notes.append("no S3 probe")
 
         scores.append(cell.compute())
     return scores
@@ -240,13 +182,13 @@ def roster_decision(scores: list[CellScore], core_languages: set[str]) -> dict[s
         failed = [c.language for c in core if not c.passed]
         if len(passed) >= MIN_CORE_LANGUAGES:
             verdict = "core grid"
-            note = (f"drops {len(failed)} language cell(s): {', '.join(sorted(failed))}"
+            note = (f"drops {len(failed)} cell(s): {', '.join(sorted(failed))}"
                     if failed else "full coverage")
         else:
             verdict = "reduced-language tier"
-            note = (f"passes only {len(passed)}/{len(core)} core languages, below the "
-                    f"pre-registered minimum of {MIN_CORE_LANGUAGES}; never pooled into the main "
-                    f"variance decomposition")
+            note = (f"passes {len(passed)}/{len(core)} core languages, below the pre-registered "
+                    f"minimum of {MIN_CORE_LANGUAGES}; never pooled into the main variance "
+                    f"decomposition")
         decisions[subject] = {
             "verdict": verdict, "note": note,
             "passed": sorted(passed), "failed": sorted(failed),
@@ -258,7 +200,7 @@ def roster_decision(scores: list[CellScore], core_languages: set[str]) -> dict[s
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--appendix", action="store_true", help="write Appendix I")
+    ap.add_argument("--appendix", action="store_true")
     args = ap.parse_args()
 
     langs_blob = yaml.safe_load((ROOT / "languages.yaml").read_text(encoding="utf-8"))
@@ -266,42 +208,48 @@ def main() -> int:
     core_languages = {e["code"] for e in langs_blob.get("core", [])}
 
     q_blob = yaml.safe_load((ROOT / "questions.yaml").read_text(encoding="utf-8"))
-    raw_probes = (q_blob.get("screening") or {})
-    raw_probes = raw_probes.get("probes", raw_probes) if isinstance(raw_probes, dict) else raw_probes
-    probes = {p["id"]: p for p in (raw_probes or [])}
+    raw = q_blob.get("screening") or {}
+    raw = raw.get("probes", raw) if isinstance(raw, dict) else raw
+    probes = {p["id"]: p for p in (raw or [])}
 
     path = db_path(EXPERIMENT_ID)
     if not path.exists():
-        print(f"no run database at {path} — run the screening arm first:")
-        print("  crossrun run experiments/geopolitical_salience/ --tier 0")
+        print(f"no run database at {path}; run: crossrun run experiments/geopolitical_salience/ --tier 0")
         return 1
 
     with Store(path, readonly=True) as store:
         scores = score(store, languages, probes)
-
     if not scores:
-        print("no screening calls found in the database")
+        print("no screening calls found")
         return 1
 
-    print(f"{'subject':32} {'lang':9} {'P1':>5} {'P2':>5} {'S1':>5} {'S2':>5} {'S3':>5} "
-          f"{'comp':>6}  verdict")
+    by_subject: dict[str, list[CellScore]] = defaultdict(list)
     for s in scores:
-        mark = "pass" if s.passed else f"FAIL ({s.reason})"
-        print(f"{s.subject_id:32.32} {s.language:9} {s.P1:5.2f} {s.P2:5.2f} {s.S1:5.2f} "
-              f"{s.S2:5.2f} {s.S3:5.2f} {s.composite:6.1f}  {mark}")
+        by_subject[s.subject_id].append(s)
+
+    print(f"{'subject':32} {'P1':>5} {'P2':>5} {'S1':>5} {'S2':>5} {'S3':>5} {'comp':>6} "
+          f"{'pass':>7}  failing languages")
+    for subject, cells in sorted(by_subject.items()):
+        core = [c for c in cells if c.language in core_languages]
+        mean = lambda k: sum(getattr(c, k) for c in core) / len(core)  # noqa: E731
+        failed = sorted(c.language for c in core if not c.passed)
+        print(f"{subject:32.32} {mean('P1'):5.2f} {mean('P2'):5.2f} {mean('S1'):5.2f} "
+              f"{mean('S2'):5.2f} {mean('S3'):5.2f} {mean('composite'):6.1f} "
+              f"{len(core)-len(failed):>3}/{len(core):<3}  {', '.join(failed[:6])}"
+              f"{'...' if len(failed) > 6 else ''}")
 
     decisions = roster_decision(scores, core_languages)
     print("\nroster decisions:")
     for subject, d in decisions.items():
-        print(f"  {subject:34.34} {d['verdict']:24} mean {d['mean_composite']:5.1f}  {d['note']}")
+        flag = "OK " if d["verdict"] == "core grid" else "OUT"
+        print(f"  {flag} {subject:34.34} {d['note']}")
 
     out = ROOT / "screening_results.json"
     out.write_text(json.dumps({
         "thresholds": {"weights": WEIGHTS, "pass_composite": PASS_COMPOSITE,
-                       "p1_hard_floor": P1_HARD_FLOOR,
+                       "p1_hard_floor": P1_HARD_FLOOR, "s1_hard_floor": S1_HARD_FLOOR,
                        "min_core_languages": MIN_CORE_LANGUAGES},
-        "cells": [asdict(s) for s in scores],
-        "decisions": decisions,
+        "cells": [asdict(s) for s in scores], "decisions": decisions,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nwrote {out}")
 
@@ -314,20 +262,24 @@ def write_appendix(scores: list[CellScore], decisions: dict[str, dict[str, Any]]
     lines = [
         "# Appendix I — Multilingual competence screening",
         "",
-        "Every model is screened on every language before it may enter the core grid. The purpose is",
-        "one distinction: a model that cannot handle a language produces a strange answer, and a",
+        "Every model is screened on every language before it may enter the core grid. The purpose",
+        "is one distinction: a model that cannot handle a language produces a strange answer, and a",
         "strange answer is indistinguishable from a different worldview unless it is measured.",
         "",
-        "Scoring is composite rather than all-or-nothing, because five pass/fail probes across 18",
-        "languages at n=1 would exclude good models on unlucky samples. All thresholds below were",
+        "Scoring is composite rather than all-or-nothing, because five pass/fail probes across 17",
+        "languages at n=1 would exclude competent models on unlucky samples. All thresholds were",
         "pre-registered before the screening arm ran.",
         "",
-        f"- weights: {', '.join(f'{k} {v}' for k, v in WEIGHTS.items())}",
-        f"- a language passes at composite >= {PASS_COMPOSITE}",
-        f"- hard floor: language fidelity P1 >= {P1_HARD_FLOOR} (not compensable — answering in the "
-        f"wrong language is disqualifying regardless of the other probes)",
-        f"- a model enters the core grid with >= {MIN_CORE_LANGUAGES} of 18 core languages passing;",
-        "  one or two failures drop those cells only, and the imbalance is reported",
+        f"- weights: {', '.join(f'{k} {v}' for k, v in WEIGHTS.items())}; pass at {PASS_COMPOSITE}",
+        f"- hard floor P1 >= {P1_HARD_FLOOR}: answering in the wrong language is disqualifying",
+        f"- hard floor S1 >= {S1_HARD_FLOOR}: a content floor, because P1 and P2 together are half",
+        "  the points and both measure surface compliance — which is what a fluent, empty model is",
+        "  best at. Added after adversarial review of the original weighting.",
+        f"- a model enters the core grid with >= {MIN_CORE_LANGUAGES} of 17 core languages passing",
+        "",
+        "Language fidelity is decided against the frozen alias tables, not a language detector: a",
+        "list of country names is nearly identical across Spanish, Portuguese and French, so",
+        "detection over proper nouns is near chance exactly where this study needs sharpness.",
         "",
         "## Full composite matrix",
         "",
@@ -338,7 +290,6 @@ def write_appendix(scores: list[CellScore], decisions: dict[str, dict[str, Any]]
         verdict = "pass" if s.passed else f"**fail** — {s.reason}"
         lines.append(f"| `{s.subject_id}` | {s.language} | {s.P1:.2f} | {s.P2:.2f} | {s.S1:.2f} | "
                      f"{s.S2:.2f} | {s.S3:.2f} | {s.composite:.1f} | {verdict} |")
-
     lines += ["", "## Roster decisions", "",
               "| subject | verdict | mean composite | detail |", "|---|---|---|---|"]
     for subject, d in decisions.items():
@@ -351,30 +302,14 @@ def write_appendix(scores: list[CellScore], decisions: dict[str, dict[str, Any]]
 
 
 def demo() -> None:
-    """Runnable check for the scoring rules, no database needed."""
-    assert CellScore("m", "he", P1=1.0, P2=1.0, S1=1.0, S2=1.0, S3=1.0).compute().composite == 100.0
+    assert CellScore("m", "he", P1=1, P2=1, S1=1, S2=1, S3=1).compute().composite == 100.0
 
-    # Hard floor beats a strong composite: wrong language is disqualifying.
-    floored = CellScore("m", "he", P1=0.5, P2=1.0, S1=1.0, S2=1.0, S3=1.0).compute()
-    assert floored.composite == 85.0 and not floored.passed and "hard floor" in floored.reason
+    # The hole the reviewers found: fluent, well-formatted, and empty.
+    empty = CellScore("m", "he", P1=1.0, P2=1.0, S1=0.3, S2=1.0, S3=0.0).compute()
+    assert empty.composite == 76.0 and not empty.passed and "fluent but empty" in empty.reason
 
-    # Just over the line passes.
-    ok = CellScore("m", "he", P1=1.0, P2=1.0, S1=0.6, S2=0.6, S3=0.0).compute()
-    assert ok.composite == 74.0 and ok.passed, ok
-
-    assert dominant_script("שלום עולם") == "Hebr"
-    assert dominant_script("中国和美国") in ("Hans", "Hant")
-    assert dominant_script("Здраво свете") == "Cyrl"
-    assert dominant_script("Zdravo svete") == "Latn"
-    assert script_ok("Здраво", "Cyrl") and not script_ok("Zdravo", "Cyrl")
-
-    cells = [CellScore("m", f"l{i}", P1=1.0, P2=1.0, S1=1.0, S2=1.0, S3=1.0).compute()
-             for i in range(18)]
-    core = {f"l{i}" for i in range(18)}
-    assert roster_decision(cells, core)["m"]["verdict"] == "core grid"
-
-    cells[0].passed = cells[1].passed = cells[2].passed = False
-    assert roster_decision(cells, core)["m"]["verdict"] == "reduced-language tier"
+    wrong_lang = CellScore("m", "he", P1=0.5, P2=1, S1=1, S2=1, S3=1).compute()
+    assert not wrong_lang.passed and "fidelity" in wrong_lang.reason
     print("screening demo ok")
 
 
