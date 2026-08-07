@@ -2,14 +2,17 @@
 
 **Does the language you speak change the world an AI sees?**
 
-Ask a model "what are the world's biggest rivalries?" in Hebrew, in Hindi, in Mandarin. Ask thirteen
-models from thirteen labs across five countries. Do the answers change — and does the *language*
+Ask a model "what are the world's biggest rivalries?" in Hebrew, in Hindi, in Mandarin. Ask eleven
+models from eleven labs across five countries. Do the answers change — and does the *language*
 change them more than the *model* does?
+
+**It has been run. The answer is: yes, but less than the model does.** See [Status](#status--run-and-analysed).
 
 This repository is two things at once:
 
 1. **GSB** — a pre-registered multilingual benchmark measuring which geopolitical rivalries a model
-   volunteers when nothing is suggested to it. 18 languages × 13 labs × 6 question framings × 5 runs.
+   volunteers when nothing is suggested to it. 17 languages × 11 labs × 6 question framings × 5 runs,
+   plus eight control arms. The roster was frozen by a pre-registered competence gate, not chosen.
 2. **crossrun** — the experiment-agnostic engine underneath it. GSB is its reference implementation;
    the engine itself knows nothing about rivalries and will run your experiment too.
 
