@@ -4,66 +4,67 @@
 
 ## Where things stand
 
-The **engine is built and tested**; the **study has not been run**. Not a single paid API call has
-been made yet.
+**Phases 0–3 are done. The study is instrumented, screened, and ready to run.** $2.55 of a $10 key
+has been spent. The main run has not started, and cannot on this budget — see *Money* below.
 
-This repo holds two things. `framework/` is `crossrun`, a general engine for running an experiment
-grid across many AI models (or agents, or endpoints) with resumable execution and a hard budget cap.
-`experiments/geopolitical_salience/` will hold GSB, the actual study — it does not exist yet. The
-study's full design is in [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) and was approved before any
-code was written.
+Two things live here. `framework/` is `crossrun`, an experiment-agnostic engine for running a grid
+across many AI models with resumable execution and a hard budget cap. `experiments/geopolitical_salience/`
+is GSB, the study: which geopolitical rivalries a model volunteers when nothing is suggested to it,
+across 17 languages and 11 labs. Design in [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md), signed
+hypotheses in [PREREGISTRATION.md](PREREGISTRATION.md), what actually happened in
+[docs/JOURNAL.md](docs/JOURNAL.md).
 
-## What works right now
+## Done
 
-```bash
-pip install -r requirements.txt
-python -m pytest                                       # 46 pass
-python crossrun.py sync                                # no key needed, public endpoint
-python crossrun.py validate experiments/hello_models/
-python crossrun.py dry-run  experiments/hello_models/  # spends nothing
-```
+- Engine, 64 tests, live control panel (`crossrun watch`)
+- Instruments frozen: 9 questions + 4 screening probes, translated into 22 languages twice by two
+  independent labs, back-translated, equivalence-scored by two judges with the stricter winning
+- 147-entity lexicon with per-language aliases in 23 languages; month table for the same
+- Screening arm run: 1,320 calls, 0 failures, $1.754. **Roster frozen at 11 of 15 models.**
 
-`run` and `watch` are implemented and exercised end to end by `tests/test_runner.py` against a fake
-subject, so the whole loop — queue, concurrency, resume, budget stop, storage, snapshots — is
-verified without network access.
-
-## The one thing blocking progress
-
-**`OPENROUTER_API_KEY` is not set.** Copy `.env.example` to `.env` and add a key with a few dollars
-of credit. Then:
+## Next command to run
 
 ```bash
-python crossrun.py run experiments/hello_models/
+python crossrun.py dry-run experiments/geopolitical_salience/ --tier 1
 ```
 
-12 calls, roughly one cent. That closes the Phase 0 gate ("hello_models completes and exports").
-Watch it in a second terminal with `python crossrun.py watch hello_models`.
+Then the pilot, then the core grid. Everything is resumable — kill it and rerun the same command.
 
-## Two findings that changed the plan
+## Money
 
-1. **Hypothesis H8 is dead.** The study intended to compare base models against their instruct
-   siblings — the most causally clean part of the design. OpenRouter's serving catalogue contains
-   **zero** true base models; the per-lab web pages that listed them include delisted entries. The
-   pre-registered default ("drop the arm if fewer than two pairs are servable") was applied. H8 is
-   out of the confirmatory family. Testing it would require running weights locally.
-2. **No India-origin model exists on OpenRouter.** Expected, and the plan does not depend on it — the
-   `hi` vs `ur` control pair carries that interaction across the existing 13 models.
+| | |
+|---|---|
+| spent | $2.55 |
+| remaining on the key | $7.45 |
+| core grid (tier 1) | ~$14 |
+| full grid, all 9 arms | ~$27 |
 
-Both are recorded in [docs/JOURNAL.md](docs/JOURNAL.md) and the decisions table in
-[PLAN.md](PLAN.md). Neither was discovered after the fact; both surfaced during Phase 0 slug
-resolution, which is exactly what that phase is for.
+**The main run needs roughly $25–30 more credit.** Everything up to it is paid for and done.
 
-## What comes next
+## Four things that would have ruined the study, caught before it started
 
-Phase 1 is preregistration — writing, committing, and hashing `PREREGISTRATION.md` **before** any
-main-run call, with H8 already removed. Then Phase 2 builds the GSB experiment directory: canonical
-English prompts, two independent translations into 23 languages with back-translation and equivalence
-scoring, and the entity lexicon. See [TODO.md](TODO.md).
+1. **`reasoning: {exclude: true}` does not disable reasoning** — it hides it while still billing and
+   still consuming `max_tokens`. First smoke test returned 2 of 12 parseable answers, four of them
+   empty strings. Now resolved per model from catalogue metadata. Never set this by hand.
+2. **"Rivalry" has no stable cross-linguistic equivalent.** It failed equivalence in 13 of 22
+   languages, splitting into *competition* or *enmity*. Stating the construct out of band to the
+   translator halved it but did not fix it. `q4`/`q6`, which use concrete behavioural framings, are
+   stable in all 22. Recorded as a pre-registered covariate in `construct_stability.yaml`.
+3. **The parser discarded unnumbered lists** — 308 of 330 perfect responses thrown away, which
+   downstream reads as "this model surfaced nothing", not as a parse error.
+4. **Four Latin-centric bugs in the competence scorer**, each of which depressed non-English scores.
+   In a study about language bias, the instrument had language bias.
+
+The diagnostic that found the last two, and which is worth reusing: **a language failing across
+every model is never a model problem — it is the gate.**
 
 ## Things not to break
 
 - The budget cap is real money. `dry-run` before every paid run.
-- `framework/` must not learn what a rivalry is. Domain logic goes in the experiment directory.
-- Prompts are frozen files on disk, never generated at request time — otherwise the study measures
-  translation variance instead of language effect.
-- Reasoning tokens stay off. Uncapped, billed at output rate, not part of the construct.
+- `framework/` must not learn what a rivalry is. Domain logic lives in the experiment directory.
+- Prompts are frozen files. Never translate at request time, or the study measures translation
+  variance instead of language effect.
+- `experiment.yaml` and `arms.yaml` are **generated** — edit `roster.yaml` / `languages.yaml` /
+  `questions.yaml` and rerun `build_config.py`.
+- Thresholds in `screening.py` are pre-registered. Fixing a measurement bug is legitimate; moving a
+  threshold after seeing results is not.

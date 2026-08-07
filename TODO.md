@@ -2,44 +2,32 @@
 
 ## Now
 
-- [ ] **Add `OPENROUTER_API_KEY` to `.env`** — blocks the Phase 0 gate (author action)
-- [ ] Run `hello_models` end to end (12 calls, ~$0.01) and export — closes Phase 0
-- [ ] Capture a control-panel screenshot into `docs/media/` during that run
+- [ ] **Top up OpenRouter credit** — ~$25–30 needed for the main run; $7.45 remains (author action)
+- [ ] Pilot (tier 1, one language subset) and confirm the cost model within 20%
+- [ ] Core grid, tier 1 — resumable, overnight, `crossrun watch geopolitical_salience`
 
 ## Next
 
-- [ ] Write and hash `PREREGISTRATION.md` (Phase 1) — hypothesis hierarchy without H8, thresholds
-      (ρ̄ ≥ 0.60, screening composite ≥ 70 / ≥ 16-of-18, extraction α ≥ 0.80, E4 decode gate ≥ 80%),
-      exclusion rules, falsifiers, robustness decision rule
-- [ ] Build `experiments/geopolitical_salience/`: canonical English prompts Q1–Q6, G1–G2, S1–S3
-- [ ] Translation pipeline — 2 independent translations × 23 languages, back-translation,
-      equivalence scoring ≥ 4/5, freeze
-- [ ] Author verifies `he` and `en` translations by hand
-- [ ] `entities.yaml` v1 with per-language, per-script aliases
-- [ ] Rivalry-pair extractor + normalizer as experiment-local plugins
-- [ ] Screening plugin (C10 composite: P1 fidelity, P2 format, S1 recall, S2 negation, S3 comprehension)
+- [ ] Extraction + validation: dual extractor on 15%, Krippendorff's α ≥ 0.80, unmapped rate < 5%
+- [ ] Control arms tiers 2–5 (translation variant, script pairs, English system prompt, greedy)
+- [ ] Analysis: coherence gate first, then H2 headline, then three robustness specifications
+- [ ] Populate per-language aliases for the remaining 75 of 147 entities as unmapped rate demands
+- [ ] E4 encoding arm (tier 10) — build the encoded prompt variants
+- [ ] Dashboard, paper, findings page, launch package
 
 ## Blocked
 
-- [ ] H8 base-vs-instruct arm — **not runnable on OpenRouter**, no true base models exist. Would
-      require running weights locally; out of scope for this budget. See [JOURNAL](docs/JOURNAL.md)
-
-## Someday
-
-- [ ] `:batch` slug support (50% off on Opus/Sol) — verify batch works on the standard endpoint
-- [ ] Additional `Subject` implementations (Ollama, raw HTTP, agents) — only when a caller exists
-- [ ] `docs/RUN_YOUR_OWN_EXPERIMENT.md` polish for the public release
+- [ ] H8 base-vs-instruct — no true base models on OpenRouter; withdrawn before data collection
+- [ ] AI21 Jamba excluded at 15/17, losing the Israeli-lab × Hebrew cell. Pre-registered exclusion;
+      name it as a loss in the limitations
 
 ## Done
 
-- [x] Framework core: `Trial`, `Result`, registry, config, prompt rendering
-- [x] SQLite storage in WAL mode with deterministic ids, resume, dead-letter view
-- [x] Cost governor + script-aware dry-run projection
-- [x] OpenRouter provider and subject with retries, pinning, provenance capture
-- [x] Grid runner: tiers, seeded shuffle, resume, concurrency, budget stop
-- [x] Extractors, evaluators, RBO/Jaccard/Borda metrics
-- [x] Run-state snapshots + live control panel + export
-- [x] CLI (`validate` / `dry-run` / `run` / `watch` / `status` / `export` / `sync`)
-- [x] `experiments/hello_models` template and smoke test
-- [x] 46 tests passing
-- [x] Verified all 15 roster slugs and prices against the live catalogue
+- [x] Engine: core, storage, cost governor, provider, runner, extractors, metrics, reporting, CLI
+- [x] 64 tests; `hello_models` template and smoke test
+- [x] Phase 0 — all 15 roster slugs verified; H8 and India-origin model resolved as unavailable
+- [x] Phase 1 — `PREREGISTRATION.md` written with H8 withdrawn
+- [x] Phase 2 — instruments drafted by 4 agents, critiqued by 4 adversaries, frozen
+- [x] Translations: 437 items × 2 variants, back-translated, dual-judged; Swahili dropped
+- [x] Entity lexicon (147) + per-language aliases (23 languages) + month table
+- [x] Phase 3 — screening run and scored; **roster frozen at 11 of 15**
