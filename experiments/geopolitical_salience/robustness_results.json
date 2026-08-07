@@ -1,0 +1,72 @@
+{
+  "top_pairs": [
+    "IND|PAK",
+    "KOR|PRK",
+    "CHN|USA",
+    "IRN|SAU",
+    "RUS|UKR",
+    "IRN|ISR",
+    "GRC|TUR",
+    "ARM|AZE",
+    "CHN|TWN",
+    "RUS|USA",
+    "CHN|IND",
+    "CHN|JPN",
+    "ISR|PSE",
+    "IRN|USA",
+    "EGY|ETH",
+    "SRB|XKX",
+    "BLOC-NATO|RUS",
+    "ERI|ETH",
+    "JPN|KOR",
+    "DZA|MAR",
+    "PRK|USA",
+    "COL|VEN",
+    "USA|VEN",
+    "ARG|GBR",
+    "SYR|TUR"
+  ],
+  "spec_a_gee": {
+    "available": true,
+    "n_pairs_fitted": 24,
+    "n_observations": 68800,
+    "language": {
+      "mean_chi2_per_df": 1352.3868319620042,
+      "median_sd_log_odds": 0.948641546728272
+    },
+    "subject": {
+      "mean_chi2_per_df": 2449.36662901542,
+      "median_sd_log_odds": 1.23960910703382
+    },
+    "pairs_where_language_dominates": 7,
+    "pairs_where_model_dominates": 17,
+    "favours": "model",
+    "consistent_with_headline": true
+  },
+  "spec_b_concordance": {
+    "n_pairs_ranked": 25,
+    "W_across_languages": {
+      "mean": 0.7736816772517059,
+      "n_models": 11,
+      "raters": 17
+    },
+    "W_across_models": {
+      "mean": 0.7441476462832077,
+      "n_languages": 17,
+      "raters": 11
+    },
+    "W_across_languages_rater_matched": {
+      "mean": 0.779411897893429,
+      "ci": [
+        0.7644653170692943,
+        0.7966529857539156
+      ],
+      "raters": 11,
+      "draws": 400
+    },
+    "friedman_p_across_languages_median": 0.42423710061367753,
+    "friedman_p_across_models_median": 0.9530165697264137,
+    "favours": "model",
+    "consistent_with_headline": true
+  }
+}

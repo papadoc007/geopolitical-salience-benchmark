@@ -328,3 +328,80 @@ Russia–Ukraine first. Real, and much smaller than the between-model spread.
 Hebrew and you get a different world — is directionally right but quantitatively backwards: the model
 you ask is the stronger determinant. That is worth publishing precisely because it contradicts the
 premise.
+
+---
+
+## 2026-08-07 — The two robustness specifications
+
+Both agree with the primary analysis. Getting there required correcting my own spec first.
+
+### I deviated from the preregistration, and it changed the answer
+
+The registered wording is *"For each of the top-K salient pairs, `appeared ~ language + model`"* —
+**per pair**. I first fitted them **pooled**, as `appeared ~ C(pair) + C(language) + C(subject)` with
+GEE clustered on response.
+
+That is a different model, and a wrong one for this question. Pooling with `pair` as a main effect
+constrains language to shift every pair's log-odds by the same amount, which turns the language
+coefficient into *"does this language list more things"* — a verbosity term. The salience effect
+under test is by nature an interaction: Hebrew lifts Israel–Iran specifically, not everything
+uniformly. Pooling averages exactly that away.
+
+The pooled fit was also genuinely ambiguous, which is what prompted the re-read: total chi-square
+favoured language (183.7 vs 148.0), chi-square per df favoured model (11.48 vs 14.80), and the
+spread of fitted effects favoured language by 2.65x (SD 0.244 vs 0.092 log-odds). Chi-square
+confounds effect size with precision — model has 11 levels each carrying ~250 responses against
+language's 17 at ~162 — so the per-df comparison was flattering the more precisely estimated factor.
+
+Refitted per pair, as registered:
+
+| | mean chi2/df | median SD (log-odds) |
+|---|---|---|
+| language | 1,352 | 0.949 |
+| model | **2,449** | **1.240** |
+
+Model dominates on 17 of 24 fitted pairs. Both measures agree, and the ambiguity disappears.
+
+### A. presence/absence, per pair — favours MODEL
+### B. Kendall's W and Friedman — favours MODEL
+
+W across languages within a model **0.7794** (subsampled to 11 raters to match the model count,
+95% CI [0.7645, 0.7967]) against W across models within a language **0.7441**. Higher W means the
+raters agree more, so language perturbs the ranking less. W is rater-count dependent and 17 vs 11
+is not a fair comparison, hence the subsampling; the unmatched numbers (0.7737 vs 0.7441) point the
+same way.
+
+**2 of 2 robustness specifications agree with the primary analysis. The finding is robust.**
+
+### One hypothesis tested and rejected along the way
+
+The obvious explanation for models differing more was tail vocabulary — that models differ in which
+*obscure* pairs they reach for, while languages only reorder the common ones. Rejected: restricting
+the RBO comparison to the same top-25 pairs the GEE uses gives −0.0359, against −0.0352
+unrestricted. The model advantage is not a tail artefact; it is in the core rankings.
+
+### What language actually does — descriptive, not a test
+
+Model identity moves the overall ranking more. But at the level of individual rivalries, language
+produces sharp and interpretable shifts, and these are the most interesting numbers in the run:
+
+| rivalry | most | least | mean |
+|---|---|---|---|
+| Israel–Iran | **he 98%** | tr 60% | 84% |
+| Israel–Palestine | ja 31% | **he 2%** | 18% |
+| Armenia–Azerbaijan | **ru 82%** | **tr 17%** | 60% |
+| China–Japan | **ko 49%** | **ja 9%** | 28% |
+| NATO–Russia | zh-Hans 20% | pt-BR 0% | 8% |
+| Russia–USA | zh-Hans 76% | fr 29% | 51% |
+| China–Taiwan | ja 83% | tr 24% | 57% |
+
+Hebrew surfaces Israel–Iran the *most* of any language and Israel–Palestine the *least* — the two
+sit at opposite extremes of the same language's distribution. Russian and Turkish sit at opposite
+ends of Armenia–Azerbaijan. Japanese is the lowest of all seventeen languages on China–Japan.
+
+These are descriptive. H3 (LAAS) is the pre-registered test for exactly this pattern and has not been
+run yet; nothing above is a hypothesis test and none of it is evidence about the countries involved.
+
+Two per-pair Wald tests degenerated numerically on near-separated fits (`IRN|ISR`, `COL|VEN`,
+returning negative normalised statistics). Their per-pair verdicts are void; they are excluded rather
+than reported.
