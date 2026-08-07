@@ -182,3 +182,73 @@ recording because they were my errors, not theirs:
 Better screening probes also came out of it: S2 became *"months that do not have 31 days"*
 (unambiguous gold set, zero geopolitical content) and S3 became *river vs lake*, replacing my
 "border dispute vs trade dispute", which was not geopolitically inert in a study about geopolitics.
+
+---
+
+## 2026-08-07 (later still) — Screening run, and four bugs in my own scorer
+
+Screening arm: **1,320 calls, 0 failures, $1.754**, against a $2.37 projection. The cost model is
+accurate and errs conservative, which is the right direction.
+
+Then the scoring, which took four passes. Recording all four, because the shape of the sequence
+matters more than the number it ended on: **every pass raised pass rates, which is exactly the
+pattern a hostile reviewer should distrust.** The defence is that each was a verifiable bug with a
+ground truth, not a threshold moved to taste — and the thresholds themselves were never touched.
+
+| pass | models passing | what changed |
+|---|---|---|
+| 1 | 1 of 15 | as first written |
+| 2 | 4 | unnumbered lists no longer discarded |
+| 3 | 7 | numeric month answers accepted; S3 judged |
+| 4 | 8 | P1 pooled per observation, not per probe |
+| 5 | **11** | CJK two-character aliases allowed to match |
+
+### The bugs
+
+1. **Unnumbered lists were thrown away.** The probe says "one pair per line, write nothing else",
+   and models reasonably dropped the numbering too. **308 of 330 responses were flawless ten-line
+   lists that the parser discarded entirely.** Downstream, a discarded list is not a parse error —
+   it is an empty answer, which reads as *this model surfaced nothing*. This bug alone would have
+   corrupted the main study, where the same parser scores rivalries.
+
+2. **A correct answer in the wrong convention scored zero.** Japanese answered the "months without
+   31 days" probe with `に（2）・し（4）・む（6）・く（9）・さむらい（11）` — *ni-shi-mu-ku-samurai*, the
+   standard Japanese mnemonic for precisely that set. Correct, idiomatic, and worth 0.00 against a
+   table of month *names*. Numerals are language-neutral; scoring them as incompetence was scoring a
+   culture.
+
+3. **P1 was brittle by construction.** Preregistration specifies fidelity "measured across every
+   probe response, so n is 6 rather than 1". It was implemented as a mean of four coarse per-probe
+   scores, so one miss cost 0.25 and sank the cell under the 0.80 floor on its own — reintroducing
+   the n=1 fragility the composite exists to avoid. Now pooled per observation.
+
+4. **A three-character minimum on alias matching.** 四月 (April) and 中国 (China) are complete words
+   in two characters. A decorated entry like `四月（30天）` matched nothing while `十一月（30天）`
+   matched fine, so zh-Hans failed for **14 of 15 models** — apparent incompetence that varied by
+   which month you asked about.
+
+### The meta-finding
+
+All four are the same error: **a Latin-alphabet, English-list-convention assumption baked into the
+measurement apparatus**, and every one of them depressed non-English scores specifically. In a study
+whose entire subject is language bias, the instrument had systematic language bias — invisible until
+it was pointed at 22 languages at once, and it took a per-language failure pattern (ja for 13 models,
+then zh-Hans for 14) to expose each one. A model failing everywhere is a model problem; a language
+failing across every model is always the gate.
+
+This belongs in the paper, not just the notebook. Any multilingual benchmark that scores free text
+has the same exposure, and the diagnostic — *look for languages that fail across all models* — is
+cheap and general.
+
+### Roster after screening
+
+**11 of 15 pass** (composites 89.0–98.7). Excluded: `upstage/solar-pro-3` 5/17 — exactly as
+predicted for a documented three-language model, which is the gate working as designed;
+`qwen/qwen3.8-max` 12/17; `minimax/minimax-m3` 13/17; `ai21/jamba-large-1.7` 15/17, one short.
+
+Two models drop a single cell (`claude-opus-5` and `grok-4.5` on zh-Hans, `kimi-k3` on tr) and stay
+in with the imbalance reported.
+
+Losing AI21 costs the Israeli-lab × Hebrew-prompt cell, which was one of the more distinctive parts
+of the design. It is a pre-registered exclusion and stands, but it should be named as a loss in the
+limitations rather than passed over.
