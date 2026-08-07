@@ -30,3 +30,6 @@ dashboard/dist/
 # os
 .DS_Store
 Thumbs.db
+
+# run logs
+data/*.log
