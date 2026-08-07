@@ -252,3 +252,79 @@ in with the imbalance reported.
 Losing AI21 costs the Israeli-lab × Hebrew-prompt cell, which was one of the more distinctive parts
 of the design. It is a pre-registered exclusion and stands, but it should be named as a loss in the
 limitations rather than passed over.
+
+---
+
+## 2026-08-07 — Main run, and the headline hypothesis is falsified
+
+**10,283 calls, 0 failures, $21.21.** All nine arms. Then the analysis, in the pre-registered order.
+
+### One more engine bug, caught the hard way
+
+The run died at 8,597 calls with two arms unstarted. A 200 response whose body was not valid JSON —
+truncated payload, proxy page, something — made `resp.json()` raise outside the `except` clause,
+which propagated through `asyncio.gather` and killed the process. It was the single failure mode the
+retry budget did not cover. Nothing was lost (resume by `call_id` picked it straight back up) but it
+needed a human to notice, which is exactly what a retry budget exists to prevent.
+
+### The coherence gate, and why the rule had to be read iteratively
+
+| pair | rho |
+|---|---|
+| q1 ~ q5 | 0.692 |
+| q1 ~ q2 | 0.642 |
+| q2 ~ q5 | 0.589 |
+| q2 ~ q3 | 0.509 |
+| q1 ~ q3 | 0.375 |
+| q3 ~ q5 | 0.313 |
+
+Evaluated in one shot, **every** question falls under 0.60 and nothing pools — because q3 drags each
+of the others down with it. Evaluated iteratively, q3 drops out and q1/q2/q5 clear at 0.667, 0.616,
+0.640. The preregistration names q3 as the question most likely to fail, so the iterative reading is
+the one it describes; both are reported, and the primary construct is **{q1, q2, q5}**, with q3
+(conflict-onset prediction) reported separately as adjacent.
+
+### H2: falsified, and the direction is reversed
+
+The headline hypothesis was that prompt language shapes a model's answer more than model identity
+does. It does not.
+
+| comparison | mean RBO | 95% CI |
+|---|---|---|
+| same LANGUAGE, different model | 0.6833 | [0.6758, 0.6912] |
+| same MODEL, different language | **0.7185** | [0.7114, 0.7254] |
+| different both | 0.6515 | |
+
+Difference **−0.0352**, 95% CI [−0.0456, −0.0246]. Zero is excluded, and the sign is opposite to the
+hypothesis. **Model identity predicts what gets surfaced better than prompt language does.**
+
+Robust to every way it was checked. Per question, independently: q1 −0.013, q2 −0.041, q3 −0.115,
+q4 −0.129, q5 −0.024, q6 −0.055. **0 of 6 favour language; all six CIs exclude zero.** The result
+therefore does not depend on how the pooling gate resolved.
+
+### It is not an artifact — the controls say language IS being measured
+
+Two pre-registered checks rule out the boring explanation that the pipeline simply cannot see
+language:
+
+- **Sanity floor (C2).** Serbian in Cyrillic vs Serbian in Latin — same language, same country,
+  script alone — agrees at RBO **0.804**, against **0.699** for unrelated language pairs. The
+  pipeline detects language just fine.
+- **Falsifier (C1).** Two independent translations of the same item in the same language agree at
+  **0.7275**, versus **0.6822** for two different languages. So the language effect is not
+  translation noise. But note the margin is small (0.045), and it deserves to be stated that way
+  rather than as a clean pass.
+
+So both effects are real and both are modest. Language matters. Model matters more.
+
+### What the data looks like
+
+Across all 17 languages, India–Pakistan and North–South Korea dominate almost everywhere, and the
+language-specific tilts are visible but narrower than expected: Hebrew surfaces Israel–Iran at 98%
+(second), Chinese puts US–China first at 98%, Korean puts Iran–Saudi first, Japanese puts
+Russia–Ukraine first. Real, and much smaller than the between-model spread.
+
+**This is a better result than the one the project set out to find.** The founding intuition — ask in
+Hebrew and you get a different world — is directionally right but quantitatively backwards: the model
+you ask is the stronger determinant. That is worth publishing precisely because it contradicts the
+premise.

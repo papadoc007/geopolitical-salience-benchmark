@@ -1,0 +1,117 @@
+{
+  "kept": 5519,
+  "excluded": {
+    "cell failed screening": 90,
+    "truncated": 1
+  },
+  "coherence": {
+    "pairwise": [
+      {
+        "a": "q1",
+        "b": "q2",
+        "rho": 0.6421019329727918
+      },
+      {
+        "a": "q1",
+        "b": "q3",
+        "rho": 0.3745423965046141
+      },
+      {
+        "a": "q1",
+        "b": "q5",
+        "rho": 0.6919890299238809
+      },
+      {
+        "a": "q2",
+        "b": "q3",
+        "rho": 0.5085236859474136
+      },
+      {
+        "a": "q2",
+        "b": "q5",
+        "rho": 0.5889211309136931
+      },
+      {
+        "a": "q3",
+        "b": "q5",
+        "rho": 0.31345254277941287
+      }
+    ],
+    "mean_rho": 0.5199217865069677,
+    "one_shot_mean_rho": {
+      "q1": 0.5695444531337622,
+      "q2": 0.5798489166112996,
+      "q3": 0.39883954174381353,
+      "q5": 0.5314542345389955
+    },
+    "one_shot_pooled": [],
+    "drop_order": [
+      {
+        "dropped": "q3",
+        "mean_rho": 0.39883954174381353,
+        "among": [
+          "q1",
+          "q2",
+          "q3",
+          "q5"
+        ]
+      }
+    ],
+    "final_mean_rho": {
+      "q1": 0.6670454814483364,
+      "q2": 0.6155115319432425,
+      "q5": 0.640455080418787
+    },
+    "threshold": 0.6,
+    "pooled": [
+      "q1",
+      "q2",
+      "q5"
+    ],
+    "reclassified_adjacent": [
+      "q3"
+    ]
+  },
+  "h2": {
+    "n_cells": 184,
+    "same_language_diff_model": {
+      "mean": 0.6833143968238646,
+      "ci": [
+        0.6757596475621717,
+        0.6911933400264382
+      ],
+      "n": 906
+    },
+    "same_model_diff_language": {
+      "mean": 0.7185138181305891,
+      "ci": [
+        0.7113927543949139,
+        0.725400869144204
+      ],
+      "n": 1448
+    },
+    "different_both": {
+      "mean": 0.6515110181759564,
+      "n": 14482
+    },
+    "difference": -0.03519942130672449,
+    "difference_ci": [
+      -0.04559628533357517,
+      -0.024564834628838
+    ],
+    "intervals_overlap": false,
+    "supported": false
+  },
+  "c1": {
+    "available": true,
+    "within_language_across_translations": {
+      "mean": 0.7274672187428571,
+      "n": 119
+    },
+    "between_languages_same_model": {
+      "mean": 0.682151838118855,
+      "n": 952
+    },
+    "language_effect_survives": true
+  }
+}
