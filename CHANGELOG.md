@@ -74,3 +74,24 @@ Newest first.
 - Unanchored one-letter pair separators were cutting country names apart; unmapped actor rate
   39.8% to 1.43%.
 - A 200 with a malformed JSON body escaped the retry loop and killed a run.
+
+## 2026-08-07 (close) — Robustness specifications
+
+### Added
+- `experiments/geopolitical_salience/robustness.py` — both pre-registered alternative
+  specifications: per-pair presence/absence logistic, and Kendall W / Friedman on rankings.
+- `data/extracted_pairs.csv.gz` — 73,346 extracted pair-rows, committed so every analysis is
+  reproducible without the gitignored 47 MB raw database.
+
+### Result
+- **2/2 robustness specifications agree with the primary analysis.** Per pair: language mean
+  chi2/df 1,352 and median SD 0.949 log-odds, model 2,449 and 1.240; model dominates 17 of 24
+  pairs. Kendall W rater-matched: languages 0.7794 [0.7645, 0.7967] vs models 0.7441.
+- Rejected the obvious alternative explanation that the model advantage is tail vocabulary:
+  restricting RBO to the same 25 pairs gives -0.0359 against -0.0352 unrestricted.
+
+### Fixed
+- The presence/absence GLM was fitted pooled with `pair` as a main effect; the preregistration
+  specifies per pair. Pooling constrains language to shift every pair identically, turning its
+  coefficient into a verbosity term and averaging away the interaction under test. Refitted as
+  registered, which resolved the ambiguity the pooled fit produced.
