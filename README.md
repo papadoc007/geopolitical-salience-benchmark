@@ -149,10 +149,38 @@ tests/
 
 ---
 
-## Status
+## Status — run and analysed
 
-Phase 0 of 12. The engine is built and tested; the study has not been run. See
-[docs/JOURNAL.md](docs/JOURNAL.md) for what has actually happened, including what did not work.
+**10,283 calls · 11 models · 17 languages · 9 arms · 0 failures · $27.**
+
+The pre-registered headline hypothesis was that prompt language shapes what a model surfaces more
+than model identity does. **It is false, and the direction is reversed.**
+
+| comparison | mean RBO | 95% CI |
+|---|---|---|
+| same LANGUAGE, different model | 0.6833 | [0.6758, 0.6912] |
+| same MODEL, different language | **0.7185** | [0.7114, 0.7254] |
+
+Difference −0.0352, CI [−0.0456, −0.0246]. All six questions agree independently. Both pre-registered
+robustness specifications agree. Two controls rule out an artifact: Serbian across scripts — same
+language, script alone — agrees at RBO 0.804 against a 0.699 baseline, so the pipeline detects
+language; and two independent translations of the same item agree more than two languages do
+(0.7275 vs 0.6822), so the effect is not translation noise.
+
+Language matters. Model matters more.
+
+Reproduce with no API key and no spend:
+
+```bash
+python experiments/geopolitical_salience/analysis.py      # coherence gate, H2, C1 falsifier
+python experiments/geopolitical_salience/robustness.py    # both robustness specifications
+```
+
+Roughly half the pre-registered analyses are still unrun — H3, H4/H5, E1–E3, and seven collected
+arms — all on data already in hand. See [TODO.md](TODO.md) and [HANDOFF.md](HANDOFF.md).
+
+[docs/JOURNAL.md](docs/JOURNAL.md) is the honest narrative, including the seven bugs that each would
+have produced a wrong answer and how each was caught.
 
 ## AI-use disclosure
 
