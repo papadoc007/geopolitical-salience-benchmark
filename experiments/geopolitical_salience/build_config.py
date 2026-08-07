@@ -207,6 +207,32 @@ def main() -> int:
     for s in subjects:
         s.pop("languages", None)
 
+    # After the C10 gate has run, the roster is whatever survived it. Screening decides membership;
+    # this file only proposes candidates.
+    #
+    # Note the two-step: models that cleared the gate keep ALL 17 language cells here, including the
+    # one or two each failed. Those cells are excluded at ANALYSIS, not at collection — a failing
+    # cell costs about 30 cents to collect and is worth having, because "what did Claude actually do
+    # in Chinese" is reportable, whereas a hole in the grid is not.
+    screening = ROOT / "screening_results.json"
+    if screening.exists():
+        import json
+        decisions = json.loads(screening.read_text(encoding="utf-8"))["decisions"]
+        kept = {sid for sid, d in decisions.items() if d["verdict"] == "core grid"}
+        dropped = {sid: d for sid, d in decisions.items() if d["verdict"] != "core grid"}
+        before = len(subjects)
+        subjects = [s for s in subjects if s["id"] in kept]
+        print(f"screening gate: {len(subjects)}/{before} subjects retained")
+        for sid, d in sorted(dropped.items()):
+            print(f"  excluded  {sid:34.34} {d['note'][:70]}")
+        excluded_cells = {sid: d["failed"] for sid, d in decisions.items()
+                          if sid in kept and d["failed"]}
+        if excluded_cells:
+            print("  analysis-excluded cells (collected, not analysed): "
+                  + "; ".join(f"{s.split('/')[-1]}:{','.join(c)}" for s, c in excluded_cells.items()))
+    else:
+        print("no screening_results.json yet — using the full candidate roster")
+
     core_langs = [e["code"] for e in languages.get("core", [])]
 
     experiment = {

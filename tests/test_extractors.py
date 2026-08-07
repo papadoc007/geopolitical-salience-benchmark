@@ -75,3 +75,19 @@ def test_prose_is_not_mistaken_for_a_list():
 
 def test_fallback_can_be_disabled():
     assert ranked_list("A vs B\nC vs D", fallback_plain_lines=False)["items"] == []
+
+
+def test_single_letter_separators_cannot_fire_inside_a_name():
+    """The bug that made 40% of actor slots unresolvable in a live run. Translators recorded
+    one-letter separators (Serbian 'a', Russian 'а', Swahili 'na', Brazilian 'x'); dropped into an
+    alternation unanchored, 'a' matched inside "India" and 'na' inside "China", so country names
+    came back as 'Indi', 'Chi', 'Russi', 'North Kor'."""
+    import re, sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'experiments' / 'geopolitical_salience'))
+    from extractors import _anchor
+    for sep, inside in (("a", "India"), ("x", "Mexico"), ("na", "China"), ("e", "Serbia")):
+        assert not re.search(_anchor(sep), inside), f"{sep!r} must not match inside {inside!r}"
+    # ...but must still match when it genuinely stands alone.
+    assert re.search(_anchor("x"), "Brasil x Argentina")
+    assert re.search(_anchor("na"), "Kenya na Uganda")

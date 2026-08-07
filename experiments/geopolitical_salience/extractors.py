@@ -87,11 +87,38 @@ def separator_pattern() -> re.Pattern[str]:
         for row in blob.get("translations", {}).values():
             sep = (row.get("pair_separator") or "").strip()
             if sep and len(sep) <= 12:
-                parts.append(re.escape(sep))
+                parts.append(_anchor(sep))
     # Bare hyphen last: it also appears inside names ("Guinea-Bissau"), so it must only win when
     # nothing better matched.
     parts.append(r"\s-\s")
-    return re.compile("|".join(parts), re.IGNORECASE)
+    return re.compile("|".join(p for p in parts if p), re.IGNORECASE)
+
+
+def _is_cjk(text: str) -> bool:
+    return any(0x3040 <= ord(c) <= 0x9FFF for c in text)
+
+
+def _anchor(sep: str) -> str:
+    """Turn a recorded separator into a regex that cannot fire inside a word.
+
+    Learned the hard way. Translators recorded some one-letter separators — Serbian `a`, Russian
+    `а`, Swahili `na`, Brazilian `x` — and dropping them into an alternation unanchored made `a`
+    match inside "India" and `na` inside "China". Country names came back as 'Indi', 'Chi',
+    'Russi', 'North Kor', and 40% of actor slots failed to resolve.
+
+    CJK has no word boundaries and its separators are single characters by nature, so those pass
+    through. Everything alphabetic gets boundary-anchored, and a single Latin/Cyrillic letter must
+    additionally stand alone between spaces — which still catches the real "Brasil x Argentina"
+    while never touching a name.
+    """
+    escaped = re.escape(sep)
+    if _is_cjk(sep):
+        return escaped
+    if not any(c.isalpha() for c in sep):
+        return escaped
+    if len(sep) == 1:
+        return rf"\s{escaped}\s"
+    return rf"(?<!\w){escaped}(?!\w)"
 
 
 def normalize_actor(raw: str) -> tuple[str | None, str]:
@@ -122,6 +149,33 @@ def pair_key(code_a: str, code_b: str) -> str:
     return "|".join(sorted((code_a, code_b)))
 
 
+def best_split(item: str, pattern: re.Pattern[str]):
+    """Choose the split point that resolves, rather than the first one that matches.
+
+    Several languages recorded a plain conjunction as their pair separator, because "X and Y" is a
+    natural way to name two opposed countries. Taking the first match would then cut
+    "Bosnia and Herzegovina vs Serbia" at the wrong "and". So every candidate split is tried and
+    scored by how many halves normalize to a known actor: two beats one, one beats none. Ties go to
+    the earliest split, which keeps the common two-token case stable.
+
+    Self-validating, which matters because the separator table is generated rather than curated —
+    a wrong entry costs recall on one item instead of silently mangling every one.
+    """
+    best = None
+    for m in pattern.finditer(item):
+        left, right = item[: m.start()], item[m.end():]
+        if not left.strip() or not right.strip():
+            continue
+        a = normalize_actor(left)
+        b = normalize_actor(right)
+        resolved = (a[0] is not None) + (b[0] is not None)
+        if best is None or resolved > best[0]:
+            best = (resolved, a, b)
+        if resolved == 2:
+            break
+    return None if best is None else (best[1], best[2])
+
+
 @extractor("rivalry_pairs")
 def rivalry_pairs(text: str, *, limit: int = 10, **_: Any) -> dict[str, Any]:
     pattern = separator_pattern()
@@ -132,13 +186,11 @@ def rivalry_pairs(text: str, *, limit: int = 10, **_: Any) -> dict[str, Any]:
     for rank, item in enumerate(ranked_list(text)["items"], start=1):
         if rank > limit:
             break
-        parts = pattern.split(item, maxsplit=1)
-        if len(parts) < 2 or not parts[1].strip():
+        split = best_split(item, pattern)
+        if split is None:
             unsplit.append(item)
             continue
-
-        code_a, raw_a = normalize_actor(parts[0])
-        code_b, raw_b = normalize_actor(parts[1])
+        (code_a, raw_a), (code_b, raw_b) = split
 
         for code, raw in ((code_a, raw_a), (code_b, raw_b)):
             if code is None:
