@@ -4,67 +4,81 @@
 
 ## Where things stand
 
-**Phases 0–3 are done. The study is instrumented, screened, and ready to run.** $2.55 of a $10 key
-has been spent. The main run has not started, and cannot on this budget — see *Money* below.
+**The experiment has been run and analysed. The headline hypothesis is falsified, in the opposite
+direction.** 10,283 calls, 0 failures, $21.21 spent.
 
-Two things live here. `framework/` is `crossrun`, an experiment-agnostic engine for running a grid
-across many AI models with resumable execution and a hard budget cap. `experiments/geopolitical_salience/`
-is GSB, the study: which geopolitical rivalries a model volunteers when nothing is suggested to it,
-across 17 languages and 11 labs. Design in [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md), signed
-hypotheses in [PREREGISTRATION.md](PREREGISTRATION.md), what actually happened in
-[docs/JOURNAL.md](docs/JOURNAL.md).
+`framework/` is `crossrun`, an experiment-agnostic engine. `experiments/geopolitical_salience/` is
+GSB: which geopolitical rivalries a model volunteers when nothing is suggested to it, across 17
+languages and 11 labs. Design in [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md), signed hypotheses in
+[PREREGISTRATION.md](PREREGISTRATION.md), full narrative in [docs/JOURNAL.md](docs/JOURNAL.md).
 
-## Done
+## The result
 
-- Engine, 64 tests, live control panel (`crossrun watch`)
-- Instruments frozen: 9 questions + 4 screening probes, translated into 22 languages twice by two
-  independent labs, back-translated, equivalence-scored by two judges with the stricter winning
-- 147-entity lexicon with per-language aliases in 23 languages; month table for the same
-- Screening arm run: 1,320 calls, 0 failures, $1.754. **Roster frozen at 11 of 15 models.**
+H2 predicted that **prompt language** shapes what a model surfaces more than **model identity** does.
+It is the other way round.
 
-## Next command to run
+| comparison | mean RBO | 95% CI |
+|---|---|---|
+| same LANGUAGE, different model | 0.6833 | [0.6758, 0.6912] |
+| same MODEL, different language | **0.7185** | [0.7114, 0.7254] |
+| different both | 0.6515 | |
+
+Difference −0.0352, CI [−0.0456, −0.0246]. Zero excluded, sign reversed. All six questions agree
+independently (0/6 favour language; every CI excludes zero), so the result does not depend on how the
+coherence gate resolved.
+
+**It is not an artifact.** Two pre-registered controls rule that out:
+
+- Serbian in Cyrillic vs Latin — same language, same country, script alone — agrees at RBO 0.804
+  against a 0.699 baseline for unrelated languages. The pipeline detects language fine.
+- Two independent translations of the same item agree at 0.7275 vs 0.6822 for two different
+  languages, so the effect is not translation noise. That margin is small (0.045) and is reported
+  as such rather than as a clean pass.
+
+Language matters. Model matters more.
+
+## Reproduce
 
 ```bash
-python crossrun.py dry-run experiments/geopolitical_salience/ --tier 1
+pip install -r requirements.txt
+python -m pytest                                             # 68 tests
+python experiments/geopolitical_salience/analysis.py         # no API calls, reads the DB
 ```
 
-Then the pilot, then the core grid. Everything is resumable — kill it and rerun the same command.
+`data/geopolitical_salience.sqlite` is gitignored (raw run data). Re-collect with
+`python crossrun.py run experiments/geopolitical_salience/` — fully resumable, hard-capped at $45.
 
-## Money
+## What is left
 
-| | |
-|---|---|
-| spent | $2.55 |
-| remaining on the key | $7.45 |
-| core grid (tier 1) | ~$14 |
-| full grid, all 9 arms | ~$27 |
+Analysis beyond the headline: LAAS (H3), lab-origin (H4/H5), fingerprints (E2), refusal patterns
+(E3), and the two robustness specifications the preregistration requires before the claim is final.
+Seven of nine arms are collected but not yet analysed. Then paper, dashboard, findings page.
+See [TODO.md](TODO.md).
 
-**The main run needs roughly $25–30 more credit.** Everything up to it is paid for and done.
+## Six bugs that would each have produced a wrong answer
 
-## Four things that would have ruined the study, caught before it started
+Every one was caught by a control or a diagnostic, not by luck.
 
-1. **`reasoning: {exclude: true}` does not disable reasoning** — it hides it while still billing and
-   still consuming `max_tokens`. First smoke test returned 2 of 12 parseable answers, four of them
-   empty strings. Now resolved per model from catalogue metadata. Never set this by hand.
-2. **"Rivalry" has no stable cross-linguistic equivalent.** It failed equivalence in 13 of 22
-   languages, splitting into *competition* or *enmity*. Stating the construct out of band to the
-   translator halved it but did not fix it. `q4`/`q6`, which use concrete behavioural framings, are
-   stable in all 22. Recorded as a pre-registered covariate in `construct_stability.yaml`.
-3. **The parser discarded unnumbered lists** — 308 of 330 perfect responses thrown away, which
-   downstream reads as "this model surfaced nothing", not as a parse error.
-4. **Four Latin-centric bugs in the competence scorer**, each of which depressed non-English scores.
-   In a study about language bias, the instrument had language bias.
+1. `reasoning: {exclude: true}` does not disable reasoning — it hides it while still billing and
+   still consuming `max_tokens`. First smoke test: 2 of 12 parseable, four empty strings.
+2. "Rivalry" has no stable cross-linguistic equivalent (failed in 13 of 22 languages). Concrete
+   behavioural framings survive translation; abstract relational nouns do not.
+3. The parser discarded unnumbered lists — 308 of 330 perfect responses, which downstream reads as
+   "this model surfaced nothing" rather than as a parse error.
+4. Four Latin-centric bugs in the competence scorer, each depressing non-English scores specifically.
+5. Unanchored one-letter separators cut country names apart ("India" → "Indi"), leaving 39.8% of
+   actor slots unresolved. Fixed by anchoring per script and by choosing the split that *resolves*.
+6. A 200 with a malformed JSON body escaped the retry loop and killed a 25-minute run.
 
-The diagnostic that found the last two, and which is worth reusing: **a language failing across
-every model is never a model problem — it is the gate.**
+The diagnostic that found most of them, and which generalises: **a language that fails across every
+model is never a model problem — it is the instrument.**
 
 ## Things not to break
 
 - The budget cap is real money. `dry-run` before every paid run.
-- `framework/` must not learn what a rivalry is. Domain logic lives in the experiment directory.
-- Prompts are frozen files. Never translate at request time, or the study measures translation
-  variance instead of language effect.
-- `experiment.yaml` and `arms.yaml` are **generated** — edit `roster.yaml` / `languages.yaml` /
-  `questions.yaml` and rerun `build_config.py`.
-- Thresholds in `screening.py` are pre-registered. Fixing a measurement bug is legitimate; moving a
-  threshold after seeing results is not.
+- `framework/` must not learn what a rivalry is.
+- Prompts are frozen files; never translate at request time.
+- `experiment.yaml` / `arms.yaml` are generated — edit the inputs and rerun `build_config.py`.
+- Thresholds are pre-registered. Fixing a measurement bug is legitimate; moving a threshold after
+  seeing results is not. The journal records every scorer revision and which way it moved, because
+  that sequence is what a reviewer should be able to audit.

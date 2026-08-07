@@ -53,3 +53,24 @@ Newest first.
 ### Changed
 - Swahili dropped (18 → 17 core languages): its format instruction reversed a negation.
 - Roster frozen at 11 of 15 models by the pre-registered screening gate.
+
+## 2026-08-07 (final) — Main run and analysis
+
+### Added
+- `experiments/geopolitical_salience/analysis.py` — pre-registered analysis: coherence gate, H2,
+  per-question robustness, C1 falsifier.
+- Main run: 10,283 calls across nine arms, 0 failures, $21.21.
+
+### Result
+- **H2 falsified, direction reversed.** Same-language/different-model RBO 0.6833 vs
+  same-model/different-language 0.7185; difference -0.0352, CI [-0.0456, -0.0246]. All six questions
+  agree independently. Model identity predicts what a model surfaces better than prompt language.
+- Coherence gate: primary construct is {q1, q2, q5}; q3 (conflict prediction) reclassified adjacent,
+  as the preregistration anticipated.
+- Controls confirm it is not an artifact: script-only sanity floor RBO 0.804 vs 0.699 baseline;
+  translation-variant falsifier 0.7275 vs 0.6822.
+
+### Fixed
+- Unanchored one-letter pair separators were cutting country names apart; unmapped actor rate
+  39.8% to 1.43%.
+- A 200 with a malformed JSON body escaped the retry loop and killed a run.
