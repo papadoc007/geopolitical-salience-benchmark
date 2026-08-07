@@ -95,3 +95,25 @@ Newest first.
   specifies per pair. Pooling constrains language to shift every pair identically, turning its
   coefficient into a verbosity term and averaging away the interaction under test. Refitted as
   registered, which resolved the ambiguity the pooled fit produced.
+
+## 2026-08-07 (close) — C1 widened to the full roster
+
+### Fixed
+- Control arms sliced `all_subjects[:8]` — the first eight lines of `roster.yaml`, which is grouped
+  by country. Every control arm went to US and Chinese models; Mistral, Cohere and Tencent got none.
+  The C1 falsifier, which the entire language claim rests on, had been computed without a single
+  European or Canadian model.
+- The slice was taken before the C10 screening filter (which lived in `main()`, not `build_arms()`),
+  so `qwen`'s screened-out slot evaporated and every "8-model" arm was really 7. The filter now lives
+  in a shared `screened_roster()` used by both paths.
+
+### Changed
+- `c1_translation_variant` is exempt from subsetting and runs on all 11 models. `c2`/`c3`/`c7` keep a
+  subset for cost and remain US/CN-skewed — now a stated limitation rather than an accident.
+- 419 calls, $0.32. Totals now 10,702 calls, $31.84 all-in.
+
+### Result
+- The falsifier **strengthened**: 0.7317 vs 0.6777 (margin 0.054, n=187/1,496) against 0.7275 vs
+  0.6822 (margin 0.045, n=119/952) before. H2 and both robustness specifications untouched — they
+  read the core arm, which this did not modify.
+

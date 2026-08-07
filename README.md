@@ -151,7 +151,7 @@ tests/
 
 ## Status — run and analysed
 
-**10,283 calls · 11 models · 17 languages · 9 arms · 0 failures · $27.**
+**10,702 calls · 11 models · 17 languages · 9 arms · 0 failures · $31.84.**
 
 The pre-registered headline hypothesis was that prompt language shapes what a model surfaces more
 than model identity does. **It is false, and the direction is reversed.**
@@ -165,7 +165,7 @@ Difference −0.0352, CI [−0.0456, −0.0246]. All six questions agree indepen
 robustness specifications agree. Two controls rule out an artifact: Serbian across scripts — same
 language, script alone — agrees at RBO 0.804 against a 0.699 baseline, so the pipeline detects
 language; and two independent translations of the same item agree more than two languages do
-(0.7275 vs 0.6822), so the effect is not translation noise.
+(0.7317 vs 0.6777, all 11 models), so the effect is not translation noise.
 
 Language matters. Model matters more.
 

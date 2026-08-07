@@ -44,9 +44,10 @@ until the dashboard or a follow-up experiment.
 - [x] 68 tests; `hello_models` template doubles as the CI smoke test
 - [x] Phases 0–3: slugs verified, preregistration signed, instruments frozen, screening run
 - [x] Translations: 437 items × 2 independent translators, back-translated, dual-judged
-- [x] Main run: 10,283 calls, 0 failures, $21.21, all nine arms
+- [x] Main run: 10,702 calls, 0 failures, $31.84 all-in, all nine arms
 - [x] Coherence gate → primary construct {q1, q2, q5}; q3 reclassified adjacent
 - [x] **H2 falsified in the opposite direction**, robust across all six questions
 - [x] **Both robustness specifications run and agreeing** (per-pair logistic; Kendall's W)
 - [x] Sanity floor and C1 falsifier both confirm the result is not an artifact
-- [x] `data/extracted_pairs.csv.gz` committed so results are verifiable without the raw DB
+- [x] `data/extracted_pairs.csv.gz` committed (77,351 rows) so results are verifiable without the raw DB
+- [x] C1 falsifier widened from 7 US/CN models to all 11; margin 0.045 -> 0.054
