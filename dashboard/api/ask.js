@@ -50,7 +50,9 @@ At most 120 words, no preamble, no markdown headings.
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' })
 
-  const key = process.env.AI_GATEWAY_API_KEY
+  // On Vercel the OIDC token is provisioned and rotated automatically, so a deployment needs no
+  // key at all; AI_GATEWAY_API_KEY is for running this anywhere else.
+  const key = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN
   if (!key || process.env.ASK_DISABLED === '1') {
     return res.status(503).json({ error: 'the assistant is off; the tools below still run locally' })
   }
