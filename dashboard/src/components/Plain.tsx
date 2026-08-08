@@ -1,19 +1,15 @@
 import { useState } from 'react'
-import { PLAIN, UI } from '../content/plain'
-import { dirOf, useLang } from '../lib/lang'
+import { PLAIN } from '../content/plain'
 
-/** The narrative layer: the conclusion of a tab said without the notation, in either language. */
+/** The narrative layer: the conclusion of a tab said without the notation. */
 export function Plain({ id }: { id: string }) {
-  const { lang } = useLang()
   const [open, setOpen] = useState(true)
-  const block = PLAIN[id]?.[lang]
+  const block = PLAIN[id]
   if (!block) return null
-  const dir = dirOf(lang)
 
   return (
     <section
       className="panel p-5 sm:p-6"
-      dir={dir}
       style={{ borderColor: 'var(--color-language)', background: 'var(--color-language-soft)' }}
     >
       <header className="flex items-start justify-between gap-3">
@@ -25,7 +21,7 @@ export function Plain({ id }: { id: string }) {
           className="rounded-lg border px-2 py-0.5 text-xs"
           style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
         >
-          {open ? UI.hide[lang] : UI.show[lang]}
+          {open ? 'hide' : 'show'}
         </button>
       </header>
       {open && (

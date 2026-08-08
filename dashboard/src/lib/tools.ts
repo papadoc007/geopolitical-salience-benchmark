@@ -163,17 +163,28 @@ export const TOOLS = {
   },
 
   hypothesis(bundle: Bundle, args: { id?: string }) {
-    const id = (args.id ?? '').toLowerCase()
+    const id = (args.id ?? '').trim().toLowerCase()
     const f = bundle.findings
     const bh = f.secondary?.benjamini_hochberg
-    const row = bh?.ordered?.find((r: any) => String(r.hypothesis).toLowerCase() === id)
+    // The ledger spells them `H1`; everything else in the bundle spells them `h1`.
+    const same = (x: unknown) => String(x).toLowerCase() === id
+    const row = bh?.ordered?.find((r: any) => same(r.hypothesis))
     const body = id === 'h2' ? f.primary?.h2 : f.secondary?.[id]
     if (!body && !row) return { error: `no hypothesis called ${args.id}` }
+    const inFamily = Boolean(row)
     return {
       id,
-      p: row?.p ?? body?.p ?? null,
+      p: row?.p ?? body?.p ?? body?.p_two_sided ?? null,
       adjusted_p: row?.adjusted_p ?? null,
-      survives_correction: bh?.rejected?.includes(id) ?? null,
+      in_corrected_family: inFamily,
+      survives_correction: inFamily ? (bh?.rejected ?? []).some(same) : null,
+      supported: body?.supported ?? null,
+      note:
+        id === 'h2'
+          ? 'H2 is the primary hypothesis and stands alone at alpha = 0.05, so it carries no adjusted p. It is falsified: the interval excludes zero with the sign opposite to the registered prediction.'
+          : inFamily
+            ? 'One of the secondary family, corrected together under Benjamini-Hochberg; its own p may not be read alone.'
+            : null,
       detail: body ?? null,
     }
   },

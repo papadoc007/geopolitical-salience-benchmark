@@ -1,10 +1,8 @@
-import { UI } from '../content/plain'
+import { REPO } from '../content/plain'
 import type { Bundle } from '../lib/data'
-import { dirOf, useLang } from '../lib/lang'
 import { Interval, Panel, Stat, Verdict } from './ui'
 
 export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () => void }) {
-  const { lang } = useLang()
   const h2 = bundle.findings.primary?.h2
   const rob = bundle.findings.robustness
   const bh = bundle.findings.secondary?.benjamini_hochberg
@@ -17,20 +15,24 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
 
   return (
     <div className="space-y-6">
-      <section className="rise" dir={dirOf(lang)}>
+      <section className="rise">
         <div
           className="mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] tracking-[0.16em] uppercase"
           style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
         >
-          {UI.hero.kicker[lang]}
+          Pre-registered · hypothesis falsified
         </div>
         <h1 className="display max-w-4xl text-4xl leading-[1.08] font-semibold sm:text-6xl">
-          {UI.hero.title_a[lang]}
+          The language you ask in changes what a model says.
           <br />
-          <span style={{ color: 'var(--color-model)' }}>{UI.hero.title_b[lang]}</span>
+          <span style={{ color: 'var(--color-model)' }}>Which model you ask changes it more.</span>
         </h1>
         <p className="mt-5 max-w-3xl text-[17px]" style={{ color: 'var(--muted)' }}>
-          {UI.hero.lede[lang]}
+          GSB asked eleven models from eleven labs, in seventeen languages, which geopolitical
+          rivalries they would volunteer when nothing was suggested to them. The pre-registered
+          headline said prompt language would dominate model identity. It does not, and the
+          direction is reversed. Every number below was fixed in the preregistration before any data
+          existed.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
@@ -38,7 +40,7 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
             className="rounded-lg px-4 py-2 text-sm font-medium"
             style={{ background: 'var(--color-language)', color: '#04100f' }}
           >
-            {UI.hero.cta[lang]}
+            Run the analysis yourself →
           </button>
           <a
             href={`${import.meta.env.BASE_URL}data/raw.json.gz`}
@@ -46,7 +48,16 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
             className="rounded-lg border px-4 py-2 text-sm"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
-            {UI.hero.download[lang]}
+            Download the raw data
+          </a>
+          <a
+            href={REPO}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-lg border px-4 py-2 text-sm"
+            style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
+          >
+            Everything on GitHub
           </a>
         </div>
       </section>

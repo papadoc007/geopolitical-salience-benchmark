@@ -7,23 +7,13 @@ import { Headline } from './components/Headline'
 import { Hypotheses } from './components/Hypotheses'
 import { Plain } from './components/Plain'
 import { Responses } from './components/Responses'
-import { UI } from './content/plain'
-import { LangProvider, dirOf, useLang } from './lib/lang'
+import { REPO, TABS_LABEL } from './content/plain'
 
 const TABS = ['finding', 'explore', 'ask', 'responses', 'hypotheses', 'data'] as const
 
 type TabId = (typeof TABS)[number]
 
 export default function App() {
-  return (
-    <LangProvider>
-      <Shell />
-    </LangProvider>
-  )
-}
-
-function Shell() {
-  const { lang, setLang } = useLang()
   const [bundle, setBundle] = useState<Bundle | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [tab, setTab] = useState<TabId>(() => hashTab())
@@ -73,19 +63,20 @@ function Shell() {
                   background: tab === id ? 'var(--panel-2)' : 'transparent',
                 }}
               >
-                {UI.tabs[id][lang]}
+                {TABS_LABEL[id]}
               </button>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
-            <button
-              onClick={() => setLang(lang === 'en' ? 'he' : 'en')}
-              className="rounded-lg border px-2 py-1 text-xs"
+            <a
+              href={REPO}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs"
               style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
-              aria-label="Switch language"
             >
-              {lang === 'en' ? 'עברית' : 'English'}
-            </button>
+              <GitHubMark /> code &amp; data
+            </a>
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="rounded-lg border px-2 py-1 text-xs"
@@ -137,17 +128,44 @@ function Shell() {
           className="mx-auto max-w-[86rem] px-5 py-8 text-xs leading-relaxed"
           style={{ color: 'var(--faint)' }}
         >
-          <p className="max-w-3xl" dir={dirOf(lang)}>
-            {UI.disclaimer[lang]}
+          <p className="max-w-3xl">
+            GSB measures model representation and salience — what a model volunteers when nothing is
+            suggested to it. It does not, and cannot, establish which rivalry is objectively largest,
+            most dangerous, or most legitimate. Entity coding decisions are themselves political;
+            each is declared in the appendix with its alternative and a sensitivity re-analysis,
+            rather than presented as neutral fact.
           </p>
           <p className="mt-3">
             Pre-registered before data collection · built on{' '}
             <span style={{ color: 'var(--muted)' }}>crossrun</span>, the experiment-agnostic engine
             in the same repository.
           </p>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+            <a href={REPO} target="_blank" rel="noreferrer" style={{ color: 'var(--color-language)' }}>
+              the repository — every script, prompt and coded pair
+            </a>
+            <a href={`${REPO}/blob/main/PREREGISTRATION.md`} target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>
+              preregistration
+            </a>
+            <a href={`${REPO}/blob/main/docs/JOURNAL.md`} target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>
+              journal, including every bug found
+            </a>
+            <a href={`${REPO}/blob/main/appendix/C_entity_coding.md`} target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>
+              entity coding appendix
+            </a>
+            <span>MIT code · CC BY 4.0 data</span>
+          </p>
         </div>
       </footer>
     </div>
+  )
+}
+
+function GitHubMark() {
+  return (
+    <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+    </svg>
   )
 }
 
