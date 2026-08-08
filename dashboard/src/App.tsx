@@ -4,19 +4,25 @@ import { DataTab } from './components/DataTab'
 import { Explorer } from './components/Explorer'
 import { Headline } from './components/Headline'
 import { Hypotheses } from './components/Hypotheses'
+import { Plain } from './components/Plain'
 import { Responses } from './components/Responses'
+import { UI } from './content/plain'
+import { LangProvider, dirOf, useLang } from './lib/lang'
 
-const TABS = [
-  { id: 'finding', label: 'The finding' },
-  { id: 'explore', label: 'Explore' },
-  { id: 'responses', label: 'Responses' },
-  { id: 'hypotheses', label: 'Hypotheses' },
-  { id: 'data', label: 'Data' },
-] as const
+const TABS = ['finding', 'explore', 'responses', 'hypotheses', 'data'] as const
 
-type TabId = (typeof TABS)[number]['id']
+type TabId = (typeof TABS)[number]
 
 export default function App() {
+  return (
+    <LangProvider>
+      <Shell />
+    </LangProvider>
+  )
+}
+
+function Shell() {
+  const { lang, setLang } = useLang()
   const [bundle, setBundle] = useState<Bundle | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [tab, setTab] = useState<TabId>(() => hashTab())
@@ -56,28 +62,38 @@ export default function App() {
             GSB<span style={{ color: 'var(--faint)' }}> · Geopolitical Salience Benchmark</span>
           </button>
           <nav className="flex gap-1">
-            {TABS.map((t) => (
+            {TABS.map((id) => (
               <button
-                key={t.id}
-                onClick={() => go(t.id)}
+                key={id}
+                onClick={() => go(id)}
                 className="rounded-lg px-2.5 py-1 text-sm transition-colors"
                 style={{
-                  color: tab === t.id ? 'var(--text)' : 'var(--faint)',
-                  background: tab === t.id ? 'var(--panel-2)' : 'transparent',
+                  color: tab === id ? 'var(--text)' : 'var(--faint)',
+                  background: tab === id ? 'var(--panel-2)' : 'transparent',
                 }}
               >
-                {t.label}
+                {UI.tabs[id][lang]}
               </button>
             ))}
           </nav>
-          <button
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="ml-auto rounded-lg border px-2 py-1 text-xs"
-            style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
-            aria-label="Toggle colour theme"
-          >
-            {theme === 'dark' ? 'light' : 'dark'}
-          </button>
+          <div className="ml-auto flex items-center gap-1.5">
+            <button
+              onClick={() => setLang(lang === 'en' ? 'he' : 'en')}
+              className="rounded-lg border px-2 py-1 text-xs"
+              style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
+              aria-label="Switch language"
+            >
+              {lang === 'en' ? 'עברית' : 'English'}
+            </button>
+            <button
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="rounded-lg border px-2 py-1 text-xs"
+              style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
+              aria-label="Toggle colour theme"
+            >
+              {theme === 'dark' ? 'light' : 'dark'}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -103,7 +119,8 @@ export default function App() {
         )}
 
         {bundle && (
-          <div className="rise">
+          <div className="rise space-y-6">
+            <Plain id={tab} />
             {tab === 'finding' && <Headline bundle={bundle} onExplore={() => go('explore')} />}
             {tab === 'explore' && <Explorer bundle={bundle} />}
             {tab === 'responses' && <Responses bundle={bundle} />}
@@ -118,12 +135,8 @@ export default function App() {
           className="mx-auto max-w-[86rem] px-5 py-8 text-xs leading-relaxed"
           style={{ color: 'var(--faint)' }}
         >
-          <p className="max-w-3xl">
-            GSB measures model representation and salience — what a model volunteers when nothing is
-            suggested to it. It does not, and cannot, establish which rivalry is objectively
-            largest, most dangerous, or most legitimate. Entity coding decisions are themselves
-            political; each is declared in the appendix with its alternative and a sensitivity
-            re-analysis, rather than presented as neutral fact.
+          <p className="max-w-3xl" dir={dirOf(lang)}>
+            {UI.disclaimer[lang]}
           </p>
           <p className="mt-3">
             Pre-registered before data collection · built on{' '}
@@ -138,5 +151,5 @@ export default function App() {
 
 function hashTab(): TabId {
   const id = window.location.hash.replace('#', '') as TabId
-  return TABS.some((t) => t.id === id) ? id : 'finding'
+  return TABS.includes(id) ? id : 'finding'
 }
