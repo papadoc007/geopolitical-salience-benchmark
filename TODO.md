@@ -11,6 +11,8 @@ experiments — nothing here blocks a result.
       the generalization result → limitations.
 - [ ] **Findings page and launch package.** The dashboard covers the interactive half; a short
       written findings page and a launch thread do not exist yet.
+- [ ] **Appendix: three open coding questions, declared.** Five minutes of writing, and it is the
+      difference between a reported limitation and a hole a reviewer finds. See the v2 item below.
 - [ ] **License.** Currently TBD, and the repo is private until the Phase 12 release gate, which is
       the author's explicit decision.
 
@@ -25,15 +27,17 @@ experiments — nothing here blocks a result.
       patch. `entities_v2_overlay.yaml` adds 12 absent UN member states and aliases for surfaces the
       models actually produced; `lexicon_v2.py` implements the affix tolerance clause 6 already
       mandated. Unmapped 1.61% → 0.78%. v1 stays frozen and stays the result of record.
-- [ ] **Promote v2 to the instrument of a future run.** It is currently only a robustness check
-      (`robustness_v3.py`), and it is now clean: the extraction validation re-scores against it
-      (alpha 0.9201 → 0.9342 and 0.9720 → 0.9865 against the two independent coders, while
-      coder-vs-coder stays flat), and the parenthetical regression is fixed — all 46 slots v2
-      resolves differently from v1 are v1 bugs being corrected, with **zero** v2 regressions.
-      What remains before it collects data is a **declared decision on the 96 surfaces it
-      declines**: Scotland and England as distinct from the UK, Tigray, "mainland China", the
-      PRC-preferred term for South Korea, and bare "Korea". Each needs a coding decision with its
-      alternative, in `entities.yaml` style, not a quiet alias.
+- [~] **Promote v2 to the instrument of a future run.** Everything mechanical is done: the
+      extraction validation re-scores against it, the parenthetical regression is fixed, and v2 has
+      **zero** regressions. The one remaining item is a **declared coding decision on three
+      topics**, worth 93 slots = 0.085% of all actor slots:
+      Scotland/England as distinct from the UK (39), Tigray as region vs armed movement (36), and
+      the two framing-loaded terms `中国大陆` / `南朝鲜` (11). Bare "Korea" needs nothing — the
+      unmapped-with-review rule in `entities.yaml` is working as written.
+      **Measured as NOT blocking** (2026-08-08): v2 affects nothing published, since v1 is the
+      result of record. Decide these when scoping the next run, in the same session as languages
+      and models — or sooner if that run's question touches the UK, the Horn of Africa, or China
+      directly, in which case the coding becomes load-bearing and must close before data.
 - [ ] E4 encoding arm (tier 10) — Base64/hex prompt variants are designed but not built.
 
 ## Someday
@@ -78,3 +82,12 @@ experiments — nothing here blocks a result.
 - [x] `data/extracted_pairs.csv.gz` and `data/bundle/` so results are verifiable without the raw DB
 - [x] Dashboard: static site that recomputes the headline in the browser, with raw JSON download
 - [x] Agent kit: a Claude Code skill and a portable prompt for replicating the method
+- [x] 2026-08-08 — **Hebrew/Israel–Palestine verified** under adversarial review: five
+      investigations, fifteen refutation attempts, all failed. Real model behaviour, and a
+      substitution rather than a silence. `docs/findings/hebrew-israel-palestine.md`
+- [x] 2026-08-08 — **Lexicon v2** built as a separate instrument, with `robustness_v3.py` as its
+      only consumer. Unmapped 1.61% → 0.78%, headline −0.0352 → −0.0359, direction unchanged, and
+      the Israel–Palestine rates identical in every language
+- [x] 2026-08-08 — Dashboard: `Responses` tab (prompt + raw answers + line-by-line extraction),
+      hover cards on every abbreviation, and a per-model cost panel
+- [x] 2026-08-08 — Bugs 13 and 14 fixed; 118 tests

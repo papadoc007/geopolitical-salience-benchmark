@@ -9,25 +9,26 @@ volunteers, more than **which model** you ask. The experiment is run and **every
 analysis is complete**: 11,164 grid calls, 12 models, 22 languages, 9 arms, 0 failures, $22.74, plus
 4,759 double-coding calls at $0.55 for the extraction gate. The headline hypothesis was that
 language dominates. **It is false and the direction is reversed — model identity matters more** —
-and the same holds outside geopolitics entirely. Language is not inert: H1 is supported on every
-model in the roster. No further API spend is needed for any result. What is left is publication:
+and the same holds on three non-geopolitical probes. Language is not inert: H1 is supported on every
+model in the roster. **No further API spend is needed for anything.** What is left is publication:
 the paper, a findings page, a license, and deployment.
 
-## First ten minutes in a new session
+## First ten minutes
 
 ```bash
 cd C:\Users\User\Desktop\GEO_war
-python -m pytest                                              # 87 tests, ~5s
+python -m pytest                                              # 118 tests, ~17s
 python experiments/geopolitical_salience/analysis.py          # coherence gate, H2, C1
 python experiments/geopolitical_salience/robustness.py        # both robustness specifications
 python experiments/geopolitical_salience/secondary.py         # H1, H3, H4, H5, H6 + BH  (~3 min)
 python experiments/geopolitical_salience/exploratory.py       # E1, E2, E3               (~5 min)
 python experiments/geopolitical_salience/arms.py              # all seven control arms   (~4 min)
+python experiments/geopolitical_salience/robustness_v3.py     # the headline under lexicon v2 (~6 min)
 ```
 
-No API key needed for any of that, and nothing is spent. `validate_extraction.py` is the one module
-that costs money; its results are already committed and its raw codings are cached, so re-running it
-re-issues nothing.
+No API key needed for any of that, and nothing is spent. `validate_extraction.py` is the only module
+that can spend; its results are committed and its 4,759 raw codings are cached, so re-running it
+re-issues nothing. `--lexicon v2` re-scores for free and is network-guarded.
 
 The dashboard:
 
@@ -37,19 +38,17 @@ cd dashboard && npm install && npm run sync && npm run check && npm run dev
 ```
 
 Read, in order: this file → [docs/JOURNAL.md](docs/JOURNAL.md) (the honest narrative, and the most
-useful document here) → [PREREGISTRATION.md](PREREGISTRATION.md) (what was promised before data) →
-`docs/phases/10`–`12` (what the last stretch actually did).
+useful document here) → [PREREGISTRATION.md](PREREGISTRATION.md) → `docs/phases/10`–`12`.
 
 ## The repo is three things
 
-- **`framework/`** — `crossrun`, an experiment-agnostic engine for running a grid across many AI
-  models with resumable execution and a hard budget cap. Knows nothing about geopolitics.
-- **`experiments/geopolitical_salience/`** — GSB itself: frozen instruments, plugins, and six
-  analysis modules.
-- **`dashboard/`** — a static site that recomputes the headline in the browser over any slice, and
-  offers every number as a download. `.claude/skills/cross-model-experiment/` and
-  [docs/AGENT_KIT.md](docs/AGENT_KIT.md) are the replication kit for someone doing this to a
-  different question.
+- **`framework/`** — `crossrun`, an experiment-agnostic engine: resumable execution, a hard budget
+  cap, full provenance. Knows nothing about geopolitics.
+- **`experiments/geopolitical_salience/`** — GSB: frozen instruments, plugins, seven analysis
+  modules.
+- **`dashboard/`** — a static site that recomputes the headline in the browser over any slice.
+  `.claude/skills/cross-model-experiment/` and [docs/AGENT_KIT.md](docs/AGENT_KIT.md) are the
+  replication kit for someone doing this to a different question.
 
 ## The result
 
@@ -61,110 +60,157 @@ useful document here) → [PREREGISTRATION.md](PREREGISTRATION.md) (what was pro
 
 Difference **−0.0352**, CI [−0.0456, −0.0246]. Zero excluded, sign opposite to the hypothesis. All
 six questions agree independently. Both pre-registered robustness specifications agree. Greedy
-decoding, an English system prompt and free prose all agree — and free prose *widens* the gap to
-−0.101, so the ranked-list instruction was not producing the effect.
+decoding, an English system prompt and free prose all agree — free prose *widens* the gap to −0.101.
 
-**And it is not about geopolitics.** On threats (−0.054), historical events (−0.059) and scientific
-discoveries (−0.018), model identity wins too, every interval excluding zero.
+**Not about geopolitics.** Threats (−0.054), historical events (−0.059), scientific discoveries
+(−0.018): model wins on all three, every interval excluding zero.
 
 ### The rest of the family
 
-- **H1 supported on all 11 models** — pooled η² 0.198 against a null p95 of 0.066, every model
-  exceeding its own null at the permutation floor. The only secondary hypothesis to survive
-  Benjamini–Hochberg. Without it the headline reads as "language does nothing", which is false.
+- **H1 supported on all 11 models** — pooled η² 0.198 vs a null p95 of 0.066. The only secondary
+  hypothesis to survive Benjamini–Hochberg. Without it the headline reads as "language does
+  nothing", which is false.
 - **H3 is heterogeneous, not null.** Q p = 1.5e-04, I² = 0.82. Hebrew +1.68 and Ukrainian +1.42
-  raise their own actors; Hindi −1.76 and Japanese −1.05 lower theirs. A pooled estimate averages a
-  real signed pattern into nothing.
-- **H4/H5 null where estimable**, not estimable for France and Canada — neither is named as a
-  rivalry principal often enough to carry a contrast. The US contrast is not constant across prompt
-  languages (Q p = 0.016), which H5 is the registered test for and cannot reach: US and Canadian
-  labs have no home-language cell distinct from the default.
-- **E2 is a clean negative.** With language held at English, models do not cluster by country
-  (p = 0.70) or openness (p = 0.18); co-assignment stability 0.53 at k = 3.
-- **Extraction gates all cleared.** α 0.920–0.972 lexicon path, 0.919–0.942 free-text path, unmapped
-  rate 1.61%.
+  raise their own actors; Hindi −1.76 and Japanese −1.05 lower theirs.
+- **H4/H5 null where estimable**, not estimable for France and Canada. The US contrast is not
+  constant across prompt languages (Q p = 0.016), which H5 is the registered test for and cannot
+  reach.
+- **E2 is a clean negative.** No clustering by country (p = 0.70) or openness (p = 0.18).
+- **Extraction gates all cleared.** α 0.920–0.972 lexicon path, 0.919–0.942 free-text, unmapped 1.61%.
 
-## Data
+## What this session added
+
+1. **The whole secondary family, E1–E3, and all seven control arms** — with tiers 7/8/9 re-collected
+   (462 calls, $0.87) because three arms had been analysing subjects that were never run.
+2. **Extraction validation** against the pre-registered Krippendorff gate, which unlocked the
+   generalization result.
+3. **The dashboard**: five tabs, live re-computation of the headline, hover cards on every
+   abbreviation, a `Responses` browser showing the frozen prompt beside the raw answers beside the
+   line-by-line extraction, a per-model cost panel, and raw JSON download for everything.
+4. **The agent kit** — a skill and a portable prompt carrying the fourteen bugs so the next person
+   does not find them again.
+5. **The Hebrew/Israel–Palestine verification** — a reader doubted a number, so it was attacked by
+   five independent investigations and fifteen refuters. All failed. See
+   [docs/findings/hebrew-israel-palestine.md](docs/findings/hebrew-israel-palestine.md).
+6. **Lexicon v2** — a separate instrument, used only as a robustness check.
+
+## Lexicon v1 vs v2 — read this before touching extraction
+
+**v1 is frozen and is the result of record.** Every published number, the paper, and the dashboard
+run on it. v2 exists to answer one question: does the headline survive a materially better
+extractor?
+
+| | v1 | v2 |
+|---|---|---|
+| unmapped actor slots | 1.61% | **0.78%** |
+| headline difference | −0.0352 | −0.0359 |
+| Israel–Palestine, he/en/ar/ja | 1.8 / 18.2 / 7.3 / 31.1% | **identical** |
+
+v2 is `lexicon_v2.py` plus `entities_v2_overlay.yaml`, applied only inside `lexicon_v2.active()`.
+It has **zero regressions**: all 46 slots it resolves differently from v1 are v1 bugs being
+corrected. `test_v1_is_restored_after_the_context_exits` guarantees it never leaks.
+
+## What was left mid-flight
+
+Nothing is half-written. One decision is open, and it is **measured as not blocking**:
+
+**Three coding decisions before v2 could collect data** — 93 slots, 0.085% of all actor slots:
+
+| topic | slots | the question |
+|---|---|---|
+| Scotland / England | 39 | constituent countries of the UK — separate codes or not |
+| Tigray | 36 | a region inside Ethiopia, and sometimes the name of an armed movement |
+| `中国大陆`, `南朝鲜` | 11 | terms carrying one party's framing of a disputed status |
+
+They are listed with reasons under `declined` in `entities_v2_overlay.yaml`. Bare "Korea" needs
+nothing — `entities.yaml` already routes it to unmapped-with-review on purpose.
+
+They only bind when v2 collects data, and they become load-bearing only if a future run's question
+touches the UK, the Horn of Africa or China directly.
+
+## The single next concrete step
+
+**Write the paper.** Everything it needs exists: the phase documents carry the narrative, every
+statistic is in `dashboard/public/data/findings.json` (committed; `data/bundle/` is gitignored and
+regenerated by `export_bundle.py`), and the structure is settled by the analysis order —
+coherence gate → H2 falsified → both robustness specifications → the secondary family under BH →
+the arms → the generalization result → limitations.
+
+The five-minute version if you want a win first: add the three open coding questions to the
+appendix as **declared** open questions. That is the difference between a reported limitation and a
+hole a reviewer finds.
+
+## Data, and state that is not in git
 
 | | |
 |---|---|
 | `data/geopolitical_salience.sqlite` | ~49 MB, **gitignored**, $22.74 of irreplaceable calls |
 | `data/extraction_validation.jsonl` | 4,759 raw codings, **gitignored**, $0.55, resumable |
-| `data/extracted_pairs.csv.gz` | **committed**, extracted pair-rows |
-| `dashboard/public/data/` | **committed** — the published bundle; every number checkable from the repo alone |
+| `data/bundle/` | **gitignored** — regenerate with `export_bundle.py` |
+| `dashboard/public/data/` | **committed** — the published artefact, every number checkable from the repo alone |
+| `.env` | **gitignored**; `OPENROUTER_API_KEY` only, and only `validate_extraction.py --run` needs it |
 
-> **Back up the sqlite before any cleanup.** If it is lost the run must be repeated at cost. The
-> committed bundle keeps every result verifiable, but re-extraction needs the raw responses.
+No running services. No seeded state. `npm install` in `dashboard/` is the only setup step.
 
-## What is left
+> **Back up the sqlite before any cleanup.** If it is lost the run must be repeated at cost.
 
-None of it needs an API key.
-
-- **The paper.** Structure is settled by the analysis order; the phase documents carry the
-  narrative.
-- **Findings page, launch package, license**, and deploying the dashboard to Vercel.
-- `crossrun verify-claims` — a claims ledger that fails the build when a public sentence has no
-  backing statistic in `findings.json`.
-- Per-language aliases for Guyana, Somalia, Sudan, Haiti and the Soviet Union. **Before a future run
-  collects data, never after** — the gate passes at 1.61% and widening a frozen instrument post hoc
-  would mean re-running and re-reporting everything.
-
-## Twelve bugs, each of which would have produced a wrong answer
+## Fourteen bugs, each of which would have produced a wrong answer
 
 None found by luck. Every one was caught by a control, a gate, a diagnostic, or a config-versus-data
 diff.
 
 1. `reasoning: {exclude: true}` does not disable reasoning — it hides it while still billing and
-   still consuming `max_tokens`.
+   still consuming `max_tokens`. **Recurred four times**, most recently returning empty codebooks.
 2. "Rivalry" has no stable cross-linguistic equivalent (failed equivalence in 13 of 22 languages).
 3. The parser discarded unnumbered lists — 308 of 330 perfect responses.
-4. Four Latin-centric bugs in the competence scorer, each depressing non-English scores specifically.
-5. Unanchored one-letter separators cut country names apart: 39.8% of actor slots unresolved.
+4. Four Latin-centric bugs in the competence scorer, each depressing non-English scores.
+5. Unanchored one-letter separators cut country names apart: 39.8% of slots unresolved.
 6. A 200 response with a malformed JSON body escaped the retry loop and killed a 25-minute run.
 7. The robustness GLM was fitted pooled when the preregistration says per pair.
 8. Control arms sliced `roster.yaml[:8]` — file order, not a criterion.
-9. Haldane–Anscombe on a double-zero 2×2 turned the arm-size ratio into p = 2.9e-05 for a country
-   no model ever names.
-10. Cochran's Q was not reported beside pooled estimates, so a signed heterogeneous pattern read as
-    a null.
-11. `korean_case_study` named a subject the competence filter had removed from `experiment.yaml`,
-    so the arm ran without the model it exists to measure — and returned a plausible result anyway.
-12. Hedging measured in characters is a test of script density: it put Korean at 71% hedged and gave
-    language × compliance a Cramér's V of 0.351. Over prose lines, 98.5% compliant and V = 0.071.
+9. Haldane–Anscombe on a double-zero 2×2 turned arm-size imbalance into p = 2.9e-05.
+10. Cochran's Q was not reported, so a signed heterogeneous pattern read as a null.
+11. `korean_case_study` named a subject the competence filter had removed, so the arm ran without
+    the model it exists to measure — and returned a plausible result anyway.
+12. Hedging measured in characters is a script-density test: Korean at 71% hedged, V = 0.351.
+13. `analysis.extract()` dropped `unmapped`/`unsplit`, so coverage audits reported a clean zero.
+14. The containment fallback had no word boundary: `Somali` → Mali, `Burkina Faso` → China,
+    Western Sahara → the Western bloc. None appeared as unmapped, because v1 gave them an answer.
 
-Four diagnostics did most of the work, and all four generalise:
+Five diagnostics did the work, and all five generalise:
 
 - **A condition that fails across every model is never a model problem — it is the instrument.**
 - **When a gate rejects almost everything, suspect the gate.**
 - **Read the run panel.** Bugs 8 and 11 type-checked, validated, dry-ran and executed perfectly.
-- **Diff the config against the data after every run.** Configured subjects versus subjects with
-  rows. Five lines, and it catches an entire bug class.
+- **Diff the config against the data after every run.** Five lines; catches a whole bug class.
+- **Any statistic with a character count in it will come back as a language effect.** Count lines,
+  items or slots.
 
 ## Things not to break
 
-- The budget cap is real money. `dry-run` before every paid run. Itay has standing approval for
-  spends under $10; above that, ask.
+- The budget cap is real money. `dry-run` before every paid run. Itay has standing approval under
+  $10; above that, ask.
 - `framework/` must not learn what a rivalry is.
-- Prompts and `entities.yaml` are frozen files. Never translate at request time, and do not widen
-  the lexicon after seeing results.
+- Prompts and `entities.yaml` are frozen. Never translate at request time; never widen the lexicon
+  after seeing results — that is what v2 is for, and v2 is not the result of record.
 - `experiment.yaml` and `arms.yaml` are **generated** — edit `roster.yaml` / `languages.yaml` /
   `questions.yaml` and rerun `build_config.py --cap-usd 45`.
-- The dashboard's TypeScript RBO is a port. `npm run check` pins it to 44 Python-generated fixtures;
-  if it drifts, the site becomes a second contradictory result carrying the same name.
-- Thresholds are pre-registered. Fixing a measurement bug is legitimate; moving a threshold after
-  seeing results is not.
+- The dashboard's TypeScript RBO is a port. `npm run check` pins it to 44 Python-generated fixtures.
+- Thresholds are pre-registered. Fixing a measurement bug is legitimate; moving a threshold is not.
 
 ## Caveats already on the record
 
 - **C1 fails per language for `hi` and `ja`** — two independent translations of one item agree less
-  than two different languages do. Those are exactly the two languages carrying H3's significant
-  negatives, and the analysis output and dashboard both say so on the row.
-- The registered LAAS window carries no events for five of ten mono-associated languages; a
-  non-saturating window is reported beside it and labelled.
+  than two different languages do. Those are the two languages carrying H3's significant negatives,
+  and the analysis output and dashboard both say so on the row.
+- The registered LAAS window carries no events for five of ten mono languages; a non-saturating
+  window is reported beside it and labelled.
 - The C1 pooled margin is 0.054. Real, not comfortable.
-- Four roster models cannot disable reasoning; recorded as a covariate, not corrected for.
+- **Only one model actually billed hidden reasoning** — grok-4.5, 256k tokens, 70% of its output.
+  The paper's "four models cannot disable reasoning" overstates: in the screened roster it is two,
+  and gemini-3.6-flash emitted none. The cost panel reports measured, not declared.
 - `c2`/`c3`/`c7` run on a US/CN-skewed subset of 8 — a stated cost decision.
 - AI21 Jamba was excluded at 15/17 languages, costing the Israeli-lab × Hebrew-prompt cell.
 - Swahili dropped entirely: its format instruction reversed a negation under both translators.
-- Guyana, Somalia, Sudan, Haiti and the Soviet Union are undercounted for want of per-language
-  aliases. The gate passes at 1.61%; the consequence is named rather than patched.
+- Twelve UN member states are absent from the v1 lexicon; Guyana, Somalia and the Soviet Union have
+  no non-English aliases. Fixed in v2, not in v1, and reported as errata.

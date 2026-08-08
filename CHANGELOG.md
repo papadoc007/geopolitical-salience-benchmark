@@ -2,6 +2,79 @@
 
 Newest first.
 
+## 2026-08-08 (later) — Verification, the response browser, and lexicon v2
+
+### Added
+- **`docs/findings/hebrew-israel-palestine.md`** — a reader doubted the 2% Israel–Palestine rate
+  under Hebrew, so it was checked with five independent investigations and three adversarial
+  reviewers each. All fifteen refutation attempts failed. Verdict: real model behaviour, and a
+  substitution rather than a silence.
+- **`lexicon_v2.py`, `build_lexicon_v2.py`, `entities_v2_overlay.yaml`** — a SEPARATE instrument
+  implementing the affix tolerance `entities.yaml` clause 6 already mandated (clitics for
+  ar/he/fa/ur, case forms for ru/uk/sr, particles for ko/ja, per-script containment floors), plus
+  aliases for surfaces the models actually produced and 12 UN member states the v1 lexicon lacked
+  entirely. v1 stays frozen and stays the result of record.
+- **`robustness_v3.py`** — re-runs the headline under v2 and reports the delta, with a per-slot
+  safety diff. Its own question: does the finding survive a materially better extractor?
+- **Dashboard: a `Responses` tab** — pick arm, question, language and model and read the frozen
+  prompt as it was sent (right-to-left where that is right) beside all five runs and beside what
+  the extractor made of each line, including the lines that failed and the actor names it could
+  not resolve. Streams the same `raw.json.gz` the Data tab offers, so there is no second copy.
+- **Dashboard: hover cards on every abbreviation** — language codes, model slugs, question ids and
+  rivalry labels, each carrying the facts that decide how the level is analysed and any caveat
+  attached to it. Rendered through a portal so nothing clips them.
+- **Dashboard: a per-model cost panel** — billed cost from the provider's own usage figures, with
+  hidden reasoning broken out.
+- `validate_extraction.py --lexicon {v1,v2}` — re-scores the cached codings under either lexicon.
+  Free, and network-guarded: the coders were asked for English names, so only the name-to-code
+  mapping depends on the lexicon.
+- 31 further tests (118 total): script-neutrality, adversarial negative vectors for every v2 rule,
+  and both halves of the bracket-preference rule.
+
+### Found
+- **The Hebrew finding is not an extraction artifact.** The stem `פלסטי` — shared by every Hebrew
+  word for Palestine or Palestinian — occurs **zero** times in the 165 Hebrew responses of the
+  pooled construct, while `ישראל` occurs in 161. And the positive control passes: `ישראל נגד פלסטין`
+  appears six times in the Hebrew core arm, five of them under q4, and codes to `ISR|PSE` cleanly
+  every time at rank 1. Same lexicon, same extractor, same language, same models.
+- **It is a substitution, not a silence.** Hebrew names an Israel rivalry in 99.4% of responses,
+  above English's 98.2%, and names a different adversary: Iran 98.2%, Lebanon 12.1%, Hamas 5.5%,
+  Syria 2.4%, Palestine 1.8%. English pairs Israel with exactly two entities ever and never names
+  Hamas. Within-model, language the only change: llama-4-maverick 59.6% elsewhere → 0.0% in Hebrew.
+- **Arabic is nearly as extreme** (7.3%) with `غزة`, `حماس` and `الضفة` appearing zero times, and
+  **Japanese is the high outlier at 31.1%**. The spread on this single pair is 1.8%–31.1%.
+- **The headline survives a materially better extractor.** Unmapped 1.61% → 0.78%; headline
+  −0.0352 → −0.0359, direction unchanged. The Israel–Palestine rates are identical to the response
+  in every language, so that finding does not depend on the lexicon at all.
+- **v2 agrees more with independent coders, while the coders' agreement with each other stays put** —
+  lexicon-vs-deepseek 0.9201 → 0.9342, lexicon-vs-mistral 0.9720 → 0.9865, coder-vs-coder 0.9359 →
+  0.9355. That is the signature of the lexicon improving rather than the metric drifting.
+- **Twelve UN member states are absent from the v1 lexicon entirely** — Haiti, the Central African
+  Republic, Cameroon, Mozambique, El Salvador, Honduras, the Netherlands, Sweden, Austria,
+  Kyrgyzstan, Tajikistan, Burkina Faso. Guyana, Somalia and the Soviet Union are present with zero
+  non-English aliases; Guyana alone is 362 unmapped slots across fifteen languages.
+- **Only one model actually billed hidden reasoning.** The paper says four roster models cannot
+  disable it; in the screened roster it is two, and only grok-4.5 emitted any — 256k tokens, 70% of
+  its billed output. gemini-3.6-flash carries the same flag and emitted none.
+- Cost per thousand calls spans **135×** across the roster. The roster sets the bill, not the grid.
+
+### Fixed
+- **Bug 13** — `analysis.extract()` dropped the `unmapped` and `unsplit` keys, so any coverage audit
+  run through the analysis layer reported a clean zero everywhere and concluded extraction was
+  perfect. Two of five independent reviewers hit it within the hour.
+- **Bug 14** — the containment fallback had no word boundary, and was wrong in both directions. v1
+  read `Somali` and `Somalie` as Mali, `Burkina Faso` as China (the Serbian for China sits inside
+  "Burkina"), Western Sahara as the Western bloc, and `Central African Republic` as the African
+  Union. None appeared in the unmapped inventory, because v1 gave them an answer — it was just
+  wrong. Fixed in v2 only; a stricter matcher is what made them visible.
+- **The v2 parenthetical regression** — `欧盟（法国、德国等） vs 俄罗斯联邦` split at the enumeration
+  comma inside the gloss rather than at `vs`, yielding France instead of the European Union. Fixed
+  by preferring splits that do not cut through a bracket — a preference, not a prohibition, because
+  forbidding them outright loses 25 real pairs. v2 now has **zero** regressions: all 46 slots it
+  resolves differently from v1 are v1 bugs being corrected.
+- `build_meta` read `q.get("en")` but `questions.yaml` stores the English under `text`, so every
+  question's text had been an empty string in the bundle since the first export.
+
 ## 2026-08-08 — Phases 10-12: the study is complete
 
 ### Added
