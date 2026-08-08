@@ -53,4 +53,4 @@ python -m pytest
 - Conventional commits (`feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`), atomic.
 - `main` stays deployable; feature work on branches.
 - Never commit `.env`, `data/*.sqlite`, or raw run data.
-- Repo is **private** until the Phase 12 release gate, which is the author's explicit decision.
+- Code is MIT, data is CC BY 4.0. The repo went public on 2026-08-08 by the author's decision.

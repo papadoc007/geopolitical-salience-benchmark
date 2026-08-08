@@ -228,4 +228,6 @@ final conclusions, and the decision to publish are reviewed and approved by the 
 
 ## License
 
-TBD before public release.
+Code is [MIT](LICENSE). Data is [CC BY 4.0](LICENSE-DATA) — the bundle, the coded pairs, the
+catalogue snapshot, and the tables in `docs/` and `appendix/`. Re-scoring the corpus under a
+different entity lexicon counts as a modification and must be stated as one.

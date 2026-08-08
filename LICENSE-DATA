@@ -1,0 +1,29 @@
+# Data licence — CC BY 4.0
+
+The code in this repository is MIT-licensed (see [LICENSE](LICENSE)). The **data** is not code, and
+is released separately under the **Creative Commons Attribution 4.0 International licence**:
+
+    https://creativecommons.org/licenses/by/4.0/
+    Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## What this covers
+
+- `dashboard/public/data/` — the published bundle: aggregated salience, pair labels, findings, meta
+- `data/extracted_pairs.csv.gz` — the coded actor pairs
+- `data/catalogue.json` — the model catalogue snapshot taken at run time
+- the tables and figures in `docs/`, `appendix/` and `PREREGISTRATION.md`
+
+## What attribution means here
+
+Credit the benchmark, link back to this repository, and say whether you changed anything. If you
+re-score the corpus under a different lexicon, that is a modification and must be stated as one —
+the entity coding is part of the instrument, not a neutral fact about the world, and
+[appendix/C_entity_coding.md](appendix/C_entity_coding.md) declares every decision it makes and
+every question it leaves open.
+
+## What is not licensed here
+
+The model outputs were produced by third-party systems accessed through OpenRouter, and their
+providers' terms govern what those providers may claim about them. Nothing in this licence grants
+rights in the underlying models, nor in the model outputs beyond the compilation, coding and
+analysis that this project contributed.
