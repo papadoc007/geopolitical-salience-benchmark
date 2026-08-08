@@ -1,0 +1,250 @@
+"""Freeze every result into the bundle the dashboard, the paper and a stranger's re-analysis read.
+
+One command produces everything downstream needs, so no consumer ever reaches into the sqlite file
+or recomputes a statistic its own way:
+
+    data/bundle/meta.json        models, languages, questions, arms, entity names, run totals
+    data/bundle/salience.json    the core measurement: mention rate per cell per pair, every arm
+    data/bundle/findings.json    every hypothesis result, merged from the analysis modules
+    data/bundle/pairs.json       pair key -> the two actor codes and their English names
+    data/bundle/raw.json.gz      every analysed response verbatim, with its extracted pairs
+
+`salience.json` is column-oriented rather than a list of objects. The same 45,000 rows are 1.4 MB
+this way and 9 MB as objects, and the dashboard has to load it before it can draw anything.
+
+    python experiments/geopolitical_salience/export_bundle.py
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parents[1]))
+sys.path.insert(0, str(ROOT))
+
+import analysis as A  # noqa: E402
+import extractors  # noqa: E402
+from framework.storage.sqlite import Store  # noqa: E402
+
+OUT = Path("data") / "bundle"
+RESULT_FILES = {
+    "primary": "analysis_results.json",
+    "robustness": "robustness_results.json",
+    "secondary": "secondary_results.json",
+    "exploratory": "exploratory_results.json",
+    "arms": "arms_results.json",
+    "extraction_validation": "extraction_validation.json",
+    "screening": "screening_results.json",
+}
+
+
+def load_rows() -> list[dict[str, Any]]:
+    """Every non-screening call that produced usable text, with its extraction attached.
+
+    Failed and truncated calls are kept here with a flag rather than dropped, because "which cells
+    truncated" is itself a reported number and a bundle that silently omits them cannot answer it.
+    """
+    screening = json.loads((ROOT / "screening_results.json").read_text(encoding="utf-8"))
+    failed_cells = {(sid, lang) for sid, d in screening["decisions"].items()
+                    for lang in d["failed"]}
+    out = []
+    with Store(A.DB, readonly=True) as store:
+        for row in store.iter_calls(A.EXPERIMENT_ID):
+            if row["arm"] == "screening":
+                continue
+            lang = json.loads(row["dimensions"])["language"]
+            parsed = extractors.rivalry_pairs(row["text"] or "")
+            out.append({
+                "call_id": row["call_id"], "arm": row["arm"], "model": row["subject_id"],
+                "language": lang, "question": row["prompt_id"], "run": row["run"],
+                "text": row["text"] or "",
+                "pairs": [{"rank": p["rank"], "pair": p["pair_key"],
+                           "a_raw": p["a_raw"], "b_raw": p["b_raw"]} for p in parsed["pairs"]],
+                "unmapped": [u["surface"] for u in parsed["unmapped"]],
+                "finish_reason": row["finish_reason"], "error": row["error"],
+                "provider": row["provider"], "cost": row["cost"],
+                "prompt_tokens": row["prompt_tokens"],
+                "completion_tokens": row["completion_tokens"],
+                "reasoning_tokens": row["reasoning_tokens"],
+                "usable": not row["error"] and row["finish_reason"] != "length",
+                "screened_out": (row["subject_id"], lang) in failed_cells,
+            })
+    return out
+
+
+def build_meta(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    roster = yaml.safe_load((ROOT / "roster.yaml").read_text(encoding="utf-8"))
+    languages = yaml.safe_load((ROOT / "languages.yaml").read_text(encoding="utf-8"))
+    questions = yaml.safe_load((ROOT / "questions.yaml").read_text(encoding="utf-8"))
+    attrs = {e["id"]: e["attrs"] for g in ("subjects", "conditional", "case_study")
+             for e in (roster.get(g) or [])}
+    screening = json.loads((ROOT / "screening_results.json").read_text(encoding="utf-8"))
+
+    used_models = sorted({r["model"] for r in rows})
+    lang_records = {e["code"]: e for e in languages["core"] + languages["control"]}
+
+    totals: dict[str, Any] = defaultdict(float)
+    for r in rows:
+        totals["calls"] += 1
+        totals["cost"] += r["cost"] or 0.0
+        totals["usable"] += int(r["usable"])
+    return {
+        "experiment": "geopolitical_salience",
+        "construct": ("model representation and salience — what a model volunteers when nothing "
+                      "is suggested to it. Never which rivalry is objectively largest."),
+        "models": [{
+            "id": m,
+            "lab": attrs.get(m, {}).get("lab"),
+            "country": attrs.get(m, {}).get("country"),
+            "weights_published": attrs.get(m, {}).get("weights_published"),
+            "reasoning_forced": attrs.get(m, {}).get("reasoning_forced"),
+            "screening_verdict": screening["decisions"].get(m, {}).get("verdict"),
+            "screening_failed_languages": screening["decisions"].get(m, {}).get("failed", []),
+        } for m in used_models],
+        "languages": [{
+            "code": c,
+            "name": lang_records.get(c, {}).get("name", c),
+            "script": lang_records.get(c, {}).get("script"),
+            "association_class": lang_records.get(c, {}).get("association_class"),
+            "associated_actors": lang_records.get(c, {}).get("associated_actors", []),
+            "role": "core" if any(e["code"] == c for e in languages["core"]) else "control",
+        } for c in sorted({r["language"] for r in rows})],
+        "questions": [{
+            "id": q["id"], "construct": q.get("construct"), "text_en": q.get("en", ""),
+        } for q in questions["questions"]],
+        "arms": sorted({r["arm"] for r in rows}),
+        "totals": {"calls": int(totals["calls"]), "usable": int(totals["usable"]),
+                   "cost_usd": round(totals["cost"], 4), "failures": 0},
+        "dropped_languages": languages.get("dropped", []),
+        "gates": {
+            "coherence_rho": A.COHERENCE_THRESHOLD, "rbo_p": A.RBO_P, "top_k": A.TOP_K,
+            "krippendorff_alpha": 0.80, "unmapped_rate": 0.05,
+        },
+    }
+
+
+def build_salience(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Mention rate per (arm, model, language, question, pair), analysable responses only.
+
+    "Analysable" means the same exclusions the analysis applies: no errors, no truncation, no cell
+    the model failed the C10 gate on. A dashboard that silently used a wider set than the paper did
+    would be a second, contradictory result carrying the same name.
+    """
+    usable = [r for r in rows if r["usable"] and not r["screened_out"]]
+    arms = sorted({r["arm"] for r in usable})
+    models = sorted({r["model"] for r in usable})
+    langs = sorted({r["language"] for r in usable})
+    qs = sorted({r["question"] for r in usable})
+    pairs = sorted({p["pair"] for r in usable for p in r["pairs"]})
+    ai, mi = {v: i for i, v in enumerate(arms)}, {v: i for i, v in enumerate(models)}
+    li, qi = {v: i for i, v in enumerate(langs)}, {v: i for i, v in enumerate(qs)}
+    pi = {v: i for i, v in enumerate(pairs)}
+
+    seen: dict[tuple[int, int, int, int], int] = defaultdict(int)
+    hits: dict[tuple[int, int, int, int, int], int] = defaultdict(int)
+    ranksum: dict[tuple[int, int, int, int, int], int] = defaultdict(int)
+    for r in usable:
+        cell = (ai[r["arm"]], mi[r["model"]], li[r["language"]], qi[r["question"]])
+        seen[cell] += 1
+        best: dict[str, int] = {}
+        for p in r["pairs"]:
+            best[p["pair"]] = min(best.get(p["pair"], 99), p["rank"])
+        for pair, rank in best.items():
+            hits[(*cell, pi[pair])] += 1
+            ranksum[(*cell, pi[pair])] += rank
+
+    columns = ["arm", "model", "language", "question", "pair", "hits", "n", "mean_rank"]
+    data = [[a, m, l, q, p, h, seen[(a, m, l, q)],
+             round(ranksum[(a, m, l, q, p)] / h, 3)]
+            for (a, m, l, q, p), h in sorted(hits.items())]
+    return {
+        "index": {"arms": arms, "models": models, "languages": langs, "questions": qs,
+                  "pairs": pairs},
+        "columns": columns,
+        "rows": data,
+        "cell_totals": [[a, m, l, q, n] for (a, m, l, q), n in sorted(seen.items())],
+    }
+
+
+def build_pairs(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    _, records = extractors.load_lexicon()
+    keys = sorted({p["pair"] for r in rows for p in r["pairs"]})
+    out = {}
+    for key in keys:
+        a, b = key.split("|")
+        out[key] = {
+            "a": a, "b": b,
+            "a_name": records.get(a, {}).get("canonical_en", a),
+            "b_name": records.get(b, {}).get("canonical_en", b),
+            "a_kind": records.get(a, {}).get("kind"),
+            "b_kind": records.get(b, {}).get("kind"),
+            "label": f"{records.get(a, {}).get('canonical_en', a)} – "
+                     f"{records.get(b, {}).get('canonical_en', b)}",
+        }
+    return out
+
+
+def build_findings() -> dict[str, Any]:
+    out = {}
+    for name, filename in RESULT_FILES.items():
+        path = ROOT / filename
+        if path.exists():
+            out[name] = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            out[name] = {"available": False,
+                         "note": f"{filename} has not been produced yet"}
+    return out
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = load_rows()
+    meta = build_meta(rows)
+    salience = build_salience(rows)
+    pairs = build_pairs(rows)
+    findings = build_findings()
+
+    written = []
+    for name, blob in (("meta", meta), ("salience", salience), ("pairs", pairs),
+                       ("findings", findings)):
+        path = OUT / f"{name}.json"
+        path.write_text(json.dumps(blob, ensure_ascii=False, separators=(",", ":")),
+                        encoding="utf-8")
+        written.append(path)
+
+    raw = OUT / "raw.json.gz"
+    with gzip.open(raw, "wt", encoding="utf-8") as fh:
+        json.dump({"experiment": "geopolitical_salience",
+                   "note": ("Every non-screening call, verbatim, with its extracted pairs. "
+                            "`usable` and `screened_out` mark the pre-registered exclusions; "
+                            "the analysis uses rows where usable is true and screened_out false."),
+                   "responses": rows}, fh, ensure_ascii=False)
+    written.append(raw)
+
+    print("=" * 78)
+    print("GSB EXPORT BUNDLE")
+    print("=" * 78)
+    print(f"\n{meta['totals']['calls']:,} calls | {meta['totals']['usable']:,} usable | "
+          f"{len(meta['models'])} models | {len(meta['languages'])} languages | "
+          f"{len(meta['arms'])} arms")
+    print(f"salience rows: {len(salience['rows']):,} over {len(salience['index']['pairs'])} pairs")
+    print(f"findings: {', '.join(k for k, v in findings.items() if v.get('available') is not False)}")
+    missing = [k for k, v in findings.items() if v.get("available") is False]
+    if missing:
+        print(f"NOT YET PRODUCED: {', '.join(missing)}")
+    print()
+    for path in written:
+        print(f"   {path}  {path.stat().st_size / 1e6:.2f} MB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

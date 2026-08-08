@@ -74,6 +74,12 @@ subjects:
     country: CN
     weights_published: 'yes'
     reasoning_forced: 'no'
+- id: upstage/solar-pro-3
+  attrs:
+    lab: Upstage
+    country: KR
+    weights_published: 'no'
+    reasoning_forced: 'no'
 dimensions:
   language:
   - en

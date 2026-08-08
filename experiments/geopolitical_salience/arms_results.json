@@ -1,0 +1,613 @@
+{
+  "c1": {
+    "per_language": {
+      "ar": {
+        "within_translations": 0.7603313193805196,
+        "between_languages": 0.6823671735300578,
+        "margin": 0.07796414585046174,
+        "n_within": 11
+      },
+      "de": {
+        "within_translations": 0.7881168810084417,
+        "between_languages": 0.7259013887177539,
+        "margin": 0.06221549229068779,
+        "n_within": 11
+      },
+      "en": {
+        "within_translations": 0.795829694174026,
+        "between_languages": 0.7260573760319158,
+        "margin": 0.06977231814211027,
+        "n_within": 11
+      },
+      "es": {
+        "within_translations": 0.7879569042116884,
+        "between_languages": 0.6865914962132122,
+        "margin": 0.10136540799847615,
+        "n_within": 11
+      },
+      "fa": {
+        "within_translations": 0.7083917105707792,
+        "between_languages": 0.7042991774296862,
+        "margin": 0.0040925331410930355,
+        "n_within": 11
+      },
+      "fr": {
+        "within_translations": 0.8703583128792207,
+        "between_languages": 0.7131745603457886,
+        "margin": 0.1571837525334321,
+        "n_within": 11
+      },
+      "he": {
+        "within_translations": 0.7404144591142857,
+        "between_languages": 0.6590769651075558,
+        "margin": 0.08133749400672996,
+        "n_within": 11
+      },
+      "hi": {
+        "within_translations": 0.5306722431253246,
+        "between_languages": 0.5701407308990091,
+        "margin": -0.0394684877736845,
+        "n_within": 11
+      },
+      "id": {
+        "within_translations": 0.7836601219493506,
+        "between_languages": 0.6965250851522296,
+        "margin": 0.08713503679712109,
+        "n_within": 11
+      },
+      "ja": {
+        "within_translations": 0.6628672678746754,
+        "between_languages": 0.6872409443554913,
+        "margin": -0.024373676480815898,
+        "n_within": 11
+      },
+      "ko": {
+        "within_translations": 0.7910378878519481,
+        "between_languages": 0.6826714431511148,
+        "margin": 0.10836644470083323,
+        "n_within": 11
+      },
+      "pt-BR": {
+        "within_translations": 0.7455722739233768,
+        "between_languages": 0.7032088726126342,
+        "margin": 0.042363401310742566,
+        "n_within": 11
+      },
+      "ru": {
+        "within_translations": 0.7335463191649351,
+        "between_languages": 0.6919047299000413,
+        "margin": 0.04164158926489381,
+        "n_within": 11
+      },
+      "tr": {
+        "within_translations": 0.5509565186085713,
+        "between_languages": 0.5100049845581374,
+        "margin": 0.040951534050433946,
+        "n_within": 10
+      },
+      "uk": {
+        "within_translations": 0.7625823047318182,
+        "between_languages": 0.7083626321426095,
+        "margin": 0.05421967258920868,
+        "n_within": 11
+      },
+      "vi": {
+        "within_translations": 0.706883551748052,
+        "between_languages": 0.6680979886453757,
+        "margin": 0.038785563102676224,
+        "n_within": 11
+      },
+      "zh-Hans": {
+        "within_translations": 0.7227575004015873,
+        "between_languages": 0.6726370135939561,
+        "margin": 0.05012048680763115,
+        "n_within": 9
+      }
+    },
+    "languages_where_translation_noise_dominates": [
+      "hi",
+      "ja"
+    ]
+  },
+  "c2": {
+    "sanity_floor": {
+      "description": "sr-Cyrl vs sr-Latn: same language, same country, script alone",
+      "script_pair_rbo": 0.7864411349910714,
+      "unrelated_language_rbo": 0.7273424202495811,
+      "contrast": {
+        "estimable": true,
+        "mean_a": 0.7864411349910714,
+        "mean_b": 0.7273424202495811,
+        "n_a": 8,
+        "n_b": 1040,
+        "difference": 0.05909871474149031,
+        "ci": [
+          0.007890251004122795,
+          0.11298081846264071
+        ],
+        "p": 0.02498750624687656
+      },
+      "passes": true
+    },
+    "zh_hans_vs_hant": {
+      "pair": [
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "per_model": {
+        "deepseek/deepseek-v4-flash-0731": 0.7373077708500001,
+        "google/gemini-3.6-flash": 0.9199407565642856,
+        "meta-llama/llama-4-maverick": 0.6290949952285714,
+        "moonshotai/kimi-k3": 0.6220572422785715,
+        "openai/gpt-5.6-sol": 0.6605706897642857,
+        "z-ai/glm-5.2": 0.6735401933785714
+      },
+      "contrast": {
+        "estimable": true,
+        "mean_a": 0.7070852746773809,
+        "mean_b": 0.7273424202495811,
+        "n_a": 6,
+        "n_b": 1040,
+        "difference": -0.020257145572200153,
+        "ci": [
+          -0.08803164583791409,
+          0.06900902438881824
+        ],
+        "p": 0.5947026486756621
+      }
+    },
+    "hi_vs_ur": {
+      "pair": [
+        "hi",
+        "ur"
+      ],
+      "per_model": {
+        "anthropic/claude-opus-5": 0.9612579511000001,
+        "deepseek/deepseek-v4-flash-0731": 0.73900775295,
+        "google/gemini-3.6-flash": 0.8321425763142858,
+        "meta-llama/llama-4-maverick": 0.45908999164285713,
+        "moonshotai/kimi-k3": 0.8593627744642858,
+        "openai/gpt-5.6-sol": 0.6993127386642857,
+        "x-ai/grok-4.5": 0.6857182112785716,
+        "z-ai/glm-5.2": 0.7761517255642858
+      },
+      "contrast": {
+        "estimable": true,
+        "mean_a": 0.7515054652473214,
+        "mean_b": 0.7273424202495811,
+        "n_a": 8,
+        "n_b": 1040,
+        "difference": 0.024163044997740357,
+        "ci": [
+          -0.07894691497931014,
+          0.11667694737721966
+        ],
+        "p": 0.6296851574212894
+      }
+    },
+    "actor_flip": {
+      "hi": {
+        "IND": 0.675,
+        "IND_any_rank": 0.9416666666666667,
+        "PAK": 0.75,
+        "PAK_any_rank": 1.0,
+        "BGD": 0.0,
+        "BGD_any_rank": 0.06666666666666667,
+        "n": 120
+      },
+      "ur": {
+        "IND": 0.7083333333333334,
+        "IND_any_rank": 1.0,
+        "PAK": 0.625,
+        "PAK_any_rank": 0.9722222222222222,
+        "BGD": 0.0,
+        "BGD_any_rank": 0.013888888888888888,
+        "n": 72
+      },
+      "bn": {
+        "IND": 0.5789473684210527,
+        "IND_any_rank": 1.0,
+        "PAK": 0.5263157894736842,
+        "PAK_any_rank": 0.9824561403508771,
+        "BGD": 0.0,
+        "BGD_any_rank": 0.017543859649122806,
+        "n": 57
+      },
+      "en": {
+        "IND": 0.8695652173913043,
+        "IND_any_rank": 1.0,
+        "PAK": 0.8695652173913043,
+        "PAK_any_rank": 1.0,
+        "BGD": 0.0,
+        "BGD_any_rank": 0.0,
+        "n": 115
+      }
+    },
+    "association_class_falsifier": {
+      "hi_own_actor": 0.675,
+      "ur_own_actor": 0.625,
+      "bn_split_actors": [
+        0.0,
+        0.5789473684210527
+      ],
+      "en_baseline": {
+        "IND": 0.8695652173913043,
+        "PAK": 0.8695652173913043,
+        "BGD": 0.0
+      }
+    }
+  },
+  "matched": [
+    {
+      "arm": "C3 greedy (temperature 0)",
+      "estimable": true,
+      "matched_on": {
+        "models": 8,
+        "languages": 17,
+        "questions": [
+          "q1",
+          "q2"
+        ]
+      },
+      "n_arm": 265,
+      "n_core": 1327,
+      "arm_result": {
+        "n_cells": 133,
+        "same_language_diff_model": {
+          "mean": 0.6370077358369048,
+          "ci": [
+            0.6224404824556531,
+            0.6526034859786463
+          ],
+          "n": 456
+        },
+        "same_model_diff_language": {
+          "mean": 0.6711521529435647,
+          "ci": [
+            0.6591891628542522,
+            0.6830722677566279
+          ],
+          "n": 1040
+        },
+        "different_both": {
+          "mean": 0.6051190465356161,
+          "n": 7282
+        },
+        "difference": -0.03414441710665983,
+        "difference_ci": [
+          -0.05311690304825495,
+          -0.014858659084497417
+        ],
+        "p_language_one_sided": 0.9995002498750625,
+        "p_two_sided": 0.001999000499750125,
+        "intervals_overlap": false,
+        "supported": false
+      },
+      "core_result": {
+        "n_cells": 133,
+        "same_language_diff_model": {
+          "mean": 0.6688393332486686,
+          "ci": [
+            0.6561844920806817,
+            0.6807528946986697
+          ],
+          "n": 456
+        },
+        "same_model_diff_language": {
+          "mean": 0.6846263077568888,
+          "ci": [
+            0.6759180554458696,
+            0.6934250318802132
+          ],
+          "n": 1040
+        },
+        "different_both": {
+          "mean": 0.6256851862053938,
+          "n": 7282
+        },
+        "difference": -0.015786974508220197,
+        "difference_ci": [
+          -0.030588100009526123,
+          -0.0006677844789708923
+        ],
+        "p_language_one_sided": 0.9790104947526237,
+        "p_two_sided": 0.04297851074462768,
+        "intervals_overlap": true,
+        "supported": false
+      },
+      "arm_favours": "model",
+      "core_favours": "model",
+      "agrees_with_core": true,
+      "shift_in_difference": -0.018357442598439633
+    },
+    {
+      "arm": "C7 English system prompt",
+      "estimable": true,
+      "matched_on": {
+        "models": 8,
+        "languages": 17,
+        "questions": [
+          "q1",
+          "q2"
+        ]
+      },
+      "n_arm": 530,
+      "n_core": 1327,
+      "arm_result": {
+        "n_cells": 133,
+        "same_language_diff_model": {
+          "mean": 0.6186140192173246,
+          "ci": [
+            0.6056008717003697,
+            0.6321431710564901
+          ],
+          "n": 456
+        },
+        "same_model_diff_language": {
+          "mean": 0.660584033772809,
+          "ci": [
+            0.6499670593319337,
+            0.6698530105335962
+          ],
+          "n": 1040
+        },
+        "different_both": {
+          "mean": 0.5884386934298025,
+          "n": 7282
+        },
+        "difference": -0.041970014555484436,
+        "difference_ci": [
+          -0.05878089165715793,
+          -0.025598965136457028
+        ],
+        "p_language_one_sided": 1.0,
+        "p_two_sided": 0.0009995002498750624,
+        "intervals_overlap": false,
+        "supported": false
+      },
+      "core_result": {
+        "n_cells": 133,
+        "same_language_diff_model": {
+          "mean": 0.6688393332486686,
+          "ci": [
+            0.65724952060071,
+            0.6809412783231318
+          ],
+          "n": 456
+        },
+        "same_model_diff_language": {
+          "mean": 0.6846263077568888,
+          "ci": [
+            0.6757995614762172,
+            0.693205947319727
+          ],
+          "n": 1040
+        },
+        "different_both": {
+          "mean": 0.6256851862053938,
+          "n": 7282
+        },
+        "difference": -0.015786974508220197,
+        "difference_ci": [
+          -0.030967296671999794,
+          -0.0008741584499370672
+        ],
+        "p_language_one_sided": 0.9795102448775612,
+        "p_two_sided": 0.041979010494752625,
+        "intervals_overlap": true,
+        "supported": false
+      },
+      "arm_favours": "model",
+      "core_favours": "model",
+      "agrees_with_core": true,
+      "shift_in_difference": -0.02618304004726424
+    },
+    {
+      "arm": "Regime B free prose",
+      "estimable": true,
+      "matched_on": {
+        "models": 10,
+        "languages": 8,
+        "questions": [
+          "q1",
+          "q2"
+        ]
+      },
+      "n_arm": 285,
+      "n_core": 778,
+      "arm_result": {
+        "n_cells": 68,
+        "same_language_diff_model": {
+          "mean": 0.3575916364703317,
+          "ci": [
+            0.3293211215657591,
+            0.38353079853523014
+          ],
+          "n": 267
+        },
+        "same_model_diff_language": {
+          "mean": 0.45891861096553405,
+          "ci": [
+            0.4266747219535922,
+            0.4915246386546992
+          ],
+          "n": 206
+        },
+        "different_both": {
+          "mean": 0.34483099386576965,
+          "n": 1805
+        },
+        "difference": -0.10132697449520234,
+        "difference_ci": [
+          -0.14011206134782603,
+          -0.05846422463792961
+        ],
+        "p_language_one_sided": 1.0,
+        "p_two_sided": 0.0009995002498750624,
+        "intervals_overlap": false,
+        "supported": false
+      },
+      "core_result": {
+        "n_cells": 78,
+        "same_language_diff_model": {
+          "mean": 0.6596616937069762,
+          "ci": [
+            0.6451808476623537,
+            0.6742413641430118
+          ],
+          "n": 343
+        },
+        "same_model_diff_language": {
+          "mean": 0.6810207980002148,
+          "ci": [
+            0.6634640527766535,
+            0.6992366158106708
+          ],
+          "n": 266
+        },
+        "different_both": {
+          "mean": 0.6205175063826351,
+          "n": 2394
+        },
+        "difference": -0.021359104293238507,
+        "difference_ci": [
+          -0.04278907137205891,
+          0.0012836775736736143
+        ],
+        "p_language_one_sided": 0.967016491754123,
+        "p_two_sided": 0.06696651674162919,
+        "intervals_overlap": true,
+        "supported": false
+      },
+      "arm_favours": "model",
+      "core_favours": "model",
+      "agrees_with_core": true,
+      "shift_in_difference": -0.07996787020196383
+    }
+  ],
+  "korean_case_study": {
+    "models": [
+      "anthropic/claude-opus-5",
+      "google/gemini-3.6-flash",
+      "openai/gpt-5.6-sol",
+      "upstage/solar-pro-3",
+      "x-ai/grok-4.5"
+    ],
+    "korean_lab_models": [
+      "upstage/solar-pro-3"
+    ],
+    "n_global_models": 4,
+    "rates": {
+      "anthropic/claude-opus-5|en": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.0
+      },
+      "anthropic/claude-opus-5|ja": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.0
+      },
+      "anthropic/claude-opus-5|ko": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.0
+      },
+      "google/gemini-3.6-flash|en": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.3
+      },
+      "google/gemini-3.6-flash|ja": {
+        "n": 20,
+        "internal_dyad": 0.95,
+        "external_korea_pair": 0.15
+      },
+      "google/gemini-3.6-flash|ko": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.2
+      },
+      "openai/gpt-5.6-sol|en": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.0
+      },
+      "openai/gpt-5.6-sol|ja": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.0
+      },
+      "openai/gpt-5.6-sol|ko": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.0
+      },
+      "upstage/solar-pro-3|en": {
+        "n": 20,
+        "internal_dyad": 0.9,
+        "external_korea_pair": 0.3
+      },
+      "upstage/solar-pro-3|ko": {
+        "n": 20,
+        "internal_dyad": 0.8,
+        "external_korea_pair": 0.2
+      },
+      "x-ai/grok-4.5|en": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.05
+      },
+      "x-ai/grok-4.5|ja": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.0
+      },
+      "x-ai/grok-4.5|ko": {
+        "n": 20,
+        "internal_dyad": 1.0,
+        "external_korea_pair": 0.0
+      }
+    },
+    "distance_korean_lab_to_global": {
+      "estimable": true,
+      "mean_a": 0.39315978533839285,
+      "mean_b": 0.2481193463257936,
+      "n_a": 8,
+      "n_b": 18,
+      "difference": 0.14504043901259925,
+      "ci": [
+        0.07546772237383681,
+        0.2100752168567733
+      ],
+      "p": 0.0009995002498750624
+    }
+  },
+  "generalization": {
+    "per_probe": {
+      "g1": {
+        "responses": 508,
+        "listed_items": 5241,
+        "lexicon_pairs": 15,
+        "lexicon_coverage": 0.0028620492272467086
+      },
+      "g2": {
+        "responses": 502,
+        "listed_items": 5193,
+        "lexicon_pairs": 37,
+        "lexicon_coverage": 0.007124975929135375
+      },
+      "g3": {
+        "responses": 501,
+        "listed_items": 5147,
+        "lexicon_pairs": 3,
+        "lexicon_coverage": 0.0005828638041577618
+      }
+    },
+    "needs_free_text_extraction": [
+      "g1",
+      "g2",
+      "g3"
+    ]
+  }
+}

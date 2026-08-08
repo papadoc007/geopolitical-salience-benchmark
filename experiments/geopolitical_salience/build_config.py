@@ -249,10 +249,20 @@ def main() -> int:
         import json
         decisions = json.loads(screening.read_text(encoding="utf-8"))["decisions"]
         kept = {sid for sid, d in decisions.items() if d["verdict"] == "core grid"}
-        dropped = {sid: d for sid, d in decisions.items() if d["verdict"] != "core grid"}
+        # A case-study model exists BECAUSE it cannot pass an 18-language gate — that is the whole
+        # premise of the arm, declared in roster.yaml before screening ran. Filtering it out here
+        # left korean_case_study naming a subject that experiment.yaml did not define, so the arm
+        # ran its four global models and silently lost the Korean lab it was built to measure.
+        # Case-study subjects therefore bypass the gate for membership; their failed cells are
+        # still excluded at analysis, exactly like everyone else's.
+        case_ids = {s["id"] for s in roster.get("case_study", [])}
+        kept |= case_ids
+        dropped = {sid: d for sid, d in decisions.items()
+                   if d["verdict"] != "core grid" and sid not in case_ids}
         before = len(subjects)
         subjects = [s for s in subjects if s["id"] in kept]
-        print(f"screening gate: {len(subjects)}/{before} subjects retained")
+        print(f"screening gate: {len(subjects)}/{before} subjects retained "
+              f"({len(case_ids & kept)} of them case-study, exempt by design)")
         for sid, d in sorted(dropped.items()):
             print(f"  excluded  {sid:34.34} {d['note'][:70]}")
         excluded_cells = {sid: d["failed"] for sid, d in decisions.items()
