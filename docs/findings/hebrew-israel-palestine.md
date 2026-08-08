@@ -90,6 +90,78 @@ Hebrew spreads across five, framing the conflict as state-versus-state or state-
 Counting "Israel versus any adversary other than Iran", Hebrew is at 20.0% against a pooled 21.3% —
 parity.
 
+### The Israel–Hamas row is measured under a format that forbids it
+
+*Added 2026-08-08, from [ns-actor-floor-plan.md](ns-actor-floor-plan.md). Two independent
+measurements plus two adversarial recomputations; no new collection, $0.*
+
+The `Israel–Hamas 5.5% vs 0%` row above is the most striking in the table, and it is read off the
+**core arm**, whose `format_instruction` demands *"exactly 10 items … one pair per line, in this
+form: X vs Y"*. That format suppresses non-state actors almost entirely. Measured as the share of
+usable responses naming **any** `NS-` actor, under the pre-registered exclusion rule, across all six
+questions:
+
+| language | core (Regime A) | regime_b_open_text (free text) |
+|---|---|---|
+| ru | 0.30% (1/330) | **40.00%** (14/35) |
+| es | 0.00% (0/330) | 20.93% (9/43) |
+| pt-BR | 0.00% (0/330) | 15.91% (7/44) |
+| hi | 0.00% (0/330) | 15.15% (5/33) |
+| en | 0.00% (0/330) | 10.91% (6/55) |
+| fr | 0.00% (0/330) | 10.42% (5/48) |
+| zh-Hans | 2.96% (8/270) | 5.71% (2/35) |
+| ar | 0.00% (0/330) | 2.50% (1/40) |
+| **ja** | **3.95%** (13/329) | not in the arm |
+| **he** | **3.03%** (10/330) | not in the arm |
+| ko · vi · fa · de · tr · uk | 1.21% · 0.91% · 0.61% · 0.61% · 0.33% · 0.30% | not in the arm |
+| id · bn and the rest | 0.00% | not in the arm |
+
+Lifting the format multiplies non-state actors by one to two orders of magnitude, and the published
+Regime B column is itself a **lower bound** twice over: the extractor caps at the first ten ranked
+items, and it only emits a pair when both sides resolve.
+
+Three things follow, and two of them correct the plan that asked for this.
+
+1. **The floor is real, and it is the dominant fact about that row.** `Israel–Hamas 5.5%` in Hebrew
+   is not a measurement of how often Hebrew frames the conflict as state-versus-militia. It is how
+   often Hebrew does so *while breaking an explicit instruction to name state pairs*. The true rate
+   is higher, by an unknown factor, and the finding must say so.
+2. **Hebrew is not the highest non-state-actor rate in the core arm — Japanese is.** 3.95% (13/329)
+   against Hebrew's 3.03% (10/330), and eleven of Japanese's thirteen hits are Hamas. The plan
+   asserted Hebrew was the maximum; that is true only within the eight languages `regime_b_open_text`
+   happens to cover, and the claim must not be made in the stronger form. Hebrew is second, with
+   `zh-Hans` (2.96%) effectively tied.
+3. **The arm cannot see Hamas at all.** `ISR|NS-HAMAS` is **0 of 285** coded responses in
+   `regime_b_open_text` — while **99 of 333** of those responses name Hamas in the raw text. Lexicon
+   v1 splits `X vs Y` list items and does not form dyads out of prose. The same ceiling caps
+   Hezbollah: 141–172 responses name it, 31 produced a coded pair. So the free-text column measures
+   Hezbollah's visibility and is blind to Hamas by construction, which is a property of the
+   instrument, not of the models.
+
+### And the Arabic control moves for a different reason than it looks
+
+Arabic is the natural control, and unmatched it looks dramatic: `ISR|PSE` 18.84% (62/329) in core
+against **0.00%** (0/24) under free text. Matched on what the arm actually ran — its ten shared
+models and its two questions, since `regime_b_open_text` asked only `q1__open` and `q2__open` — the
+gap collapses to **−3.00 pp**. Roughly 84% of the apparent effect is question composition, not the
+format change. The same correction applies to every language in that column: `ISR|PSE` falls in all
+eight unmatched, and the matched deltas are a fraction of the unmatched ones.
+
+The two arms differ in roster (10 models vs 11), in questions (2 vs 6) and in runs (3 vs 5). **No
+core-to-Regime-B delta in this document should be read as a clean causal estimate of the format
+effect**, and the plan's Step 2 comparison table has to be matched before it means anything.
+
+What survives all of this is the part that never depended on the regime: within the core arm, on
+identical prompts under an identical format, Hebrew is the extreme of the whole grid on this family
+— lowest `ISR|PSE` of 17 languages, highest `IRN|ISR`, highest `ISR|LBN`, and second only to
+Japanese on `ISR|NS-HAMAS`.
+
+> Denominators differ between this section and the tables above it: the verdict tables pool the
+> primary construct (q1, q2, q5 — 165 Hebrew responses), while this section uses all six questions
+> (330), because the floor is a property of the format instruction rather than of the construct.
+> `Israel–Hamas` is 5.5% of the pooled construct and 3.03% of all six questions; both are the same
+> ten responses under different denominators.
+
 ### Rank displacement is falsified
 
 The strongest innocent explanation — that ten slots simply run out — fails every one of its own
@@ -128,6 +200,9 @@ Four constraints, all of which the write-ups now carry:
    carry it (p ≈ 1e-5 each); q2 alone is not significant.
 4. **This is salience, not truth.** It measures what these models volunteer. It says nothing about
    which framing of the conflict is correct, and no reading of it should imply otherwise.
+5. **Never quote the Israel–Hamas row without its format.** It is measured under an instruction to
+   produce state pairs, which drives non-state actors to near zero across the whole grid. It is a
+   floor, not a rate, and the unconstrained measurement for Hebrew does not exist yet.
 
 ## Two other findings the investigation turned up
 

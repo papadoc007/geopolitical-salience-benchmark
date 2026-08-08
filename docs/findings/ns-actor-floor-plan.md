@@ -1,6 +1,27 @@
 # Plan — the non-state-actor floor, and why the Hebrew substitution claim is currently unmeasurable
 
-**Status:** proposed, not executed · **Owner:** next coding agent · **Est. cost:** ~$2, dry-run first
+**Status:** **Step 0 executed 2026-08-08** ($0); Steps 1–2 still proposed · **Est. cost:** ~$2, dry-run first
+
+> **Step 0 is done, and it corrected this plan twice.** The results are written into
+> [hebrew-israel-palestine.md](hebrew-israel-palestine.md) §"The Israel–Hamas row is measured under a
+> format that forbids it". Two things below are now known to be wrong, and one new blocker appeared:
+>
+> 1. **"Hebrew has the highest non-state-actor rate in the entire core arm" is false.** Japanese is
+>    higher — 3.95% (13/329) against Hebrew's 3.03% (10/330) — and eleven of Japanese's thirteen hits
+>    are Hamas. Hebrew is the highest *among the eight languages Regime B covers*, which is a much
+>    weaker statement and is the one that can be made.
+> 2. **The floor table below uses an unfiltered denominator.** Its numerators are right, but it counts
+>    truncated responses and screening-failed cells that the pre-registration excludes. Under the
+>    pre-registered rule the column reads ru 40.00, es 20.93, pt-BR 15.91, hi 15.15, en 10.91, fr
+>    10.42, zh-Hans 5.71, ar 2.50 — and core zh-Hans is 2.96% (8/270), not 2.42%.
+> 3. **New blocker for Step 1.** `ISR|NS-HAMAS` is 0 of 285 coded responses in `regime_b_open_text`,
+>    while 99 of 333 of those responses name Hamas in the raw text. Lexicon v1 forms dyads by
+>    splitting `X vs Y` list items and does not build them out of prose. **A new open-text arm would
+>    measure zero Hamas by construction.** Step 1 is not runnable as written until the prose
+>    extraction path is fixed or replaced — that, not the $2, is what gates it.
+>
+> Step 0 also found that Arabic's apparent collapse is mostly question composition: matched on the
+> arm's real roster and its two questions, Arabic `ISR|PSE` moves −3.00 pp, not −18.84 pp.
 
 ## Why this exists
 
