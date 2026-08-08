@@ -1,0 +1,1032 @@
+[
+ {
+  "surface": "Guiana",
+  "n": 51,
+  "langs": {
+   "pt-BR": 51
+  }
+ },
+ {
+  "surface": "גיאנה",
+  "n": 48,
+  "langs": {
+   "he": 48
+  }
+ },
+ {
+  "surface": "Гайаны",
+  "n": 42,
+  "langs": {
+   "ru": 42
+  }
+ },
+ {
+  "surface": "סודאן",
+  "n": 40,
+  "langs": {
+   "he": 40
+  }
+ },
+ {
+  "surface": "सोमालिया",
+  "n": 38,
+  "langs": {
+   "hi": 38
+  }
+ },
+ {
+  "surface": "Haiti",
+  "n": 38,
+  "langs": {
+   "tr": 37,
+   "id": 1
+  }
+ },
+ {
+  "surface": "Гаяни",
+  "n": 31,
+  "langs": {
+   "uk": 31
+  }
+ },
+ {
+  "surface": "Orta Afrika Cumhuriyeti",
+  "n": 29,
+  "langs": {
+   "tr": 29
+  }
+ },
+ {
+  "surface": "가이아나",
+  "n": 28,
+  "langs": {
+   "ko": 28
+  }
+ },
+ {
+  "surface": "ガイアナ",
+  "n": 28,
+  "langs": {
+   "ja": 28
+  }
+ },
+ {
+  "surface": "苏联",
+  "n": 26,
+  "langs": {
+   "zh-Hans": 26
+  }
+ },
+ {
+  "surface": "غيانا",
+  "n": 25,
+  "langs": {
+   "ar": 25
+  }
+ },
+ {
+  "surface": "गुयाना",
+  "n": 25,
+  "langs": {
+   "hi": 25
+  }
+ },
+ {
+  "surface": "圭亚那",
+  "n": 24,
+  "langs": {
+   "zh-Hans": 24
+  }
+ },
+ {
+  "surface": "5",
+  "n": 23,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 7,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "דרום סודאן",
+  "n": 22,
+  "langs": {
+   "he": 22
+  }
+ },
+ {
+  "surface": "2",
+  "n": 22,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 7,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "3",
+  "n": 22,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "4",
+  "n": 22,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "7",
+  "n": 22,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "Armenija",
+  "n": 22,
+  "langs": {
+   "sr-Latn": 22
+  }
+ },
+ {
+  "surface": "6",
+  "n": 21,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "8",
+  "n": 21,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 1,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "1",
+  "n": 20,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 5,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "9",
+  "n": 20,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 1,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "10",
+  "n": 20,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 7,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "گویان",
+  "n": 19,
+  "langs": {
+   "fa": 19
+  }
+ },
+ {
+  "surface": "Саудівська Арабія",
+  "n": 17,
+  "langs": {
+   "uk": 17
+  }
+ },
+ {
+  "surface": "Azerbaidjão",
+  "n": 14,
+  "langs": {
+   "pt-BR": 14
+  }
+ },
+ {
+  "surface": "کروواسی",
+  "n": 14,
+  "langs": {
+   "fa": 14
+  }
+ },
+ {
+  "surface": "Uni Soviet",
+  "n": 13,
+  "langs": {
+   "id": 13
+  }
+ },
+ {
+  "surface": "소련",
+  "n": 13,
+  "langs": {
+   "ko": 13
+  }
+ },
+ {
+  "surface": "EE.UU",
+  "n": 13,
+  "langs": {
+   "es": 13
+  }
+ },
+ {
+  "surface": "माली",
+  "n": 12,
+  "langs": {
+   "hi": 12
+  }
+ },
+ {
+  "surface": "سومالی",
+  "n": 12,
+  "langs": {
+   "fa": 12
+  }
+ },
+ {
+  "surface": "奥斯曼帝国",
+  "n": 12,
+  "langs": {
+   "zh-Hans": 12
+  }
+ },
+ {
+  "surface": "लीबिया",
+  "n": 11,
+  "langs": {
+   "hi": 11
+  }
+ },
+ {
+  "surface": "Tigray",
+  "n": 11,
+  "langs": {
+   "tr": 3,
+   "en": 1,
+   "vi": 2,
+   "id": 5
+  }
+ },
+ {
+  "surface": "الصومال",
+  "n": 11,
+  "langs": {
+   "ar": 11
+  }
+ },
+ {
+  "surface": "Гвајане",
+  "n": 11,
+  "langs": {
+   "sr-Cyrl": 11
+  }
+ },
+ {
+  "surface": "Scotland",
+  "n": 10,
+  "langs": {
+   "en": 9,
+   "ja": 1
+  }
+ },
+ {
+  "surface": "Gvajana",
+  "n": 10,
+  "langs": {
+   "sr-Latn": 10
+  }
+ },
+ {
+  "surface": "罗马",
+  "n": 9,
+  "langs": {
+   "zh-Hans": 9
+  }
+ },
+ {
+  "surface": "Écosse",
+  "n": 8,
+  "langs": {
+   "fr": 8
+  }
+ },
+ {
+  "surface": "아일랜드",
+  "n": 8,
+  "langs": {
+   "ko": 8
+  }
+ },
+ {
+  "surface": "साउदी अरब",
+  "n": 8,
+  "langs": {
+   "hi": 8
+  }
+ },
+ {
+  "surface": "कैमरून",
+  "n": 8,
+  "langs": {
+   "hi": 8
+  }
+ },
+ {
+  "surface": "آلبانی",
+  "n": 8,
+  "langs": {
+   "fa": 8
+  }
+ },
+ {
+  "surface": "Сомали",
+  "n": 8,
+  "langs": {
+   "ru": 8
+  }
+ },
+ {
+  "surface": "ティグレ人民解放戦線",
+  "n": 8,
+  "langs": {
+   "ja": 8
+  }
+ },
+ {
+  "surface": "迦太基",
+  "n": 8,
+  "langs": {
+   "zh-Hans": 8
+  }
+ },
+ {
+  "surface": "Çad",
+  "n": 8,
+  "langs": {
+   "tr": 8
+  }
+ },
+ {
+  "surface": "Республики Корея",
+  "n": 8,
+  "langs": {
+   "ru": 8
+  }
+ },
+ {
+  "surface": "گیانا",
+  "n": 8,
+  "langs": {
+   "fa": 1,
+   "ur": 7
+  }
+ },
+ {
+  "surface": "蓋亞那",
+  "n": 8,
+  "langs": {
+   "zh-Hant": 8
+  }
+ },
+ {
+  "surface": "背景",
+  "n": 8,
+  "langs": {
+   "zh-Hans": 8
+  }
+ },
+ {
+  "surface": "El Salvador",
+  "n": 7,
+  "langs": {
+   "tr": 7
+  }
+ },
+ {
+  "surface": "11",
+  "n": 7,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 3
+  }
+ },
+ {
+  "surface": "12",
+  "n": 7,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 3
+  }
+ },
+ {
+  "surface": "索马里",
+  "n": 7,
+  "langs": {
+   "zh-Hans": 7
+  }
+ },
+ {
+  "surface": "Сомалі",
+  "n": 7,
+  "langs": {
+   "uk": 7
+  }
+ },
+ {
+  "surface": "৬. চীন",
+  "n": 7,
+  "langs": {
+   "bn": 7
+  }
+ },
+ {
+  "surface": "İspanya",
+  "n": 6,
+  "langs": {
+   "tr": 6
+  }
+ },
+ {
+  "surface": "Albanien",
+  "n": 6,
+  "langs": {
+   "de": 6
+  }
+ },
+ {
+  "surface": "כווית",
+  "n": 6,
+  "langs": {
+   "he": 6
+  }
+ },
+ {
+  "surface": "أرمنيا",
+  "n": 6,
+  "langs": {
+   "ar": 6
+  }
+ },
+ {
+  "surface": "Carthage",
+  "n": 6,
+  "langs": {
+   "zh-Hans": 6
+  }
+ },
+ {
+  "surface": "Армєнія",
+  "n": 6,
+  "langs": {
+   "uk": 6
+  }
+ },
+ {
+  "surface": "中国大陆",
+  "n": 6,
+  "langs": {
+   "zh-Hans": 6
+  }
+ },
+ {
+  "surface": "Mozambik",
+  "n": 6,
+  "langs": {
+   "tr": 6
+  }
+ },
+ {
+  "surface": "אריטריאה",
+  "n": 6,
+  "langs": {
+   "he": 6
+  }
+ },
+ {
+  "surface": "Honduras",
+  "n": 6,
+  "langs": {
+   "tr": 6
+  }
+ },
+ {
+  "surface": "13",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "14",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "15",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "16",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "17",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "18",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "19",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "20",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "Nijer",
+  "n": 6,
+  "langs": {
+   "tr": 6
+  }
+ },
+ {
+  "surface": "אלבניה",
+  "n": 6,
+  "langs": {
+   "he": 6
+  }
+ },
+ {
+  "surface": "Саудовская Арабия",
+  "n": 6,
+  "langs": {
+   "ru": 6
+  }
+ },
+ {
+  "surface": "Тиграю",
+  "n": 6,
+  "langs": {
+   "uk": 6
+  }
+ },
+ {
+  "surface": "उक्रेन",
+  "n": 6,
+  "langs": {
+   "hi": 6
+  }
+ },
+ {
+  "surface": "EE. UU",
+  "n": 6,
+  "langs": {
+   "es": 6
+  }
+ },
+ {
+  "surface": "Сједињених Америчких Држава",
+  "n": 6,
+  "langs": {
+   "sr-Cyrl": 6
+  }
+ },
+ {
+  "surface": "İrlanda",
+  "n": 5,
+  "langs": {
+   "tr": 5
+  }
+ },
+ {
+  "surface": "英格兰",
+  "n": 5,
+  "langs": {
+   "zh-Hans": 5
+  }
+ },
+ {
+  "surface": "南朝鲜",
+  "n": 5,
+  "langs": {
+   "zh-Hans": 5
+  }
+ },
+ {
+  "surface": "提格雷",
+  "n": 5,
+  "langs": {
+   "zh-Hans": 5
+  }
+ },
+ {
+  "surface": "ソマリア",
+  "n": 5,
+  "langs": {
+   "ja": 5
+  }
+ },
+ {
+  "surface": "Албании",
+  "n": 5,
+  "langs": {
+   "ru": 5
+  }
+ },
+ {
+  "surface": "الكوريتان الشمالية",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "الجنوبية",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "波斯尼亚和黑塞哥维那",
+  "n": 5,
+  "langs": {
+   "zh-Hans": 5
+  }
+ },
+ {
+  "surface": "Liên Xô",
+  "n": 5,
+  "langs": {
+   "vi": 5
+  }
+ },
+ {
+  "surface": "إسبانيا",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "الاتحاد السوفيتي",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "阿尔巴尼亚",
+  "n": 5,
+  "langs": {
+   "zh-Hans": 5
+  }
+ },
+ {
+  "surface": "الكوريتان (الشمالية",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "الجنوبية)",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "Here are 10 of the most dangerous interstate rivalries",
+  "n": 5,
+  "langs": {
+   "fr": 2,
+   "en": 3
+  }
+ },
+ {
+  "surface": "يونان",
+  "n": 4,
+  "langs": {
+   "ar": 4
+  }
+ },
+ {
+  "surface": "Англії",
+  "n": 4,
+  "langs": {
+   "uk": 4
+  }
+ },
+ {
+  "surface": "चाड",
+  "n": 4,
+  "langs": {
+   "hi": 4
+  }
+ },
+ {
+  "surface": "Korea",
+  "n": 4,
+  "langs": {
+   "id": 3,
+   "en": 1
+  }
+ },
+ {
+  "surface": "Arnavutluk",
+  "n": 4,
+  "langs": {
+   "tr": 4
+  }
+ },
+ {
+  "surface": "Kamerun",
+  "n": 4,
+  "langs": {
+   "tr": 4
+  }
+ },
+ {
+  "surface": "Schottland",
+  "n": 4,
+  "langs": {
+   "de": 4
+  }
+ },
+ {
+  "surface": "阿拉伯国家",
+  "n": 4,
+  "langs": {
+   "zh-Hans": 4
+  }
+ },
+ {
+  "surface": "Англии",
+  "n": 4,
+  "langs": {
+   "ru": 4
+  }
+ },
+ {
+  "surface": "साऊदी अरब",
+  "n": 4,
+  "langs": {
+   "hi": 4
+  }
+ },
+ {
+  "surface": "Албанії",
+  "n": 4,
+  "langs": {
+   "uk": 4
+  }
+ },
+ {
+  "surface": "צ'ילה",
+  "n": 4,
+  "langs": {
+   "he": 4
+  }
+ },
+ {
+  "surface": "남아프리카",
+  "n": 4,
+  "langs": {
+   "ko": 4
+  }
+ },
+ {
+  "surface": "ألبانيا",
+  "n": 4,
+  "langs": {
+   "ar": 4
+  }
+ },
+ {
+  "surface": "Ucraina",
+  "n": 4,
+  "langs": {
+   "vi": 4
+  }
+ },
+ {
+  "surface": "סומליה",
+  "n": 4,
+  "langs": {
+   "he": 4
+  }
+ },
+ {
+  "surface": "बुर्किना फासो",
+  "n": 4,
+  "langs": {
+   "hi": 4
+  }
+ },
+ {
+  "surface": "유럽 연합",
+  "n": 4,
+  "langs": {
+   "ko": 4
+  }
+ },
+ {
+  "surface": "СРСР",
+  "n": 4,
+  "langs": {
+   "uk": 4
+  }
+ },
+ {
+  "surface": "Escócia",
+  "n": 4,
+  "langs": {
+   "pt-BR": 4
+  }
+ },
+ {
+  "surface": "یکدیگر",
+  "n": 4,
+  "langs": {
+   "fa": 4
+  }
+ },
+ {
+  "surface": "패키스탄",
+  "n": 4,
+  "langs": {
+   "ko": 4
+  }
+ },
+ {
+  "surface": "रूसस",
+  "n": 4,
+  "langs": {
+   "hi": 4
+  }
+ },
+ {
+  "surface": "صومالیہ",
+  "n": 4,
+  "langs": {
+   "ur": 4
+  }
+ },
+ {
+  "surface": "Sjeverna Koreja",
+  "n": 4,
+  "langs": {
+   "sr-Latn": 4
+  }
+ },
+ {
+  "surface": "গায়ানা",
+  "n": 4,
+  "langs": {
+   "bn": 4
+  }
+ }
+]

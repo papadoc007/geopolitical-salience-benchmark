@@ -1,0 +1,752 @@
+[
+ {
+  "surface": "Somali",
+  "n": 44,
+  "langs": {
+   "tr": 43,
+   "fr": 1
+  }
+ },
+ {
+  "surface": "4",
+  "n": 22,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "5",
+  "n": 22,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "2",
+  "n": 21,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "3",
+  "n": 21,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 5,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "6",
+  "n": 21,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "7",
+  "n": 21,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "8",
+  "n": 21,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 2,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 1,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "1",
+  "n": 20,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 5,
+   "ar": 2,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "9",
+  "n": 20,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "ar": 1,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "10",
+  "n": 19,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 5,
+   "pt-BR": 1,
+   "es": 2,
+   "de": 1,
+   "fr": 1,
+   "ja": 6,
+   "tr": 1,
+   "zh-Hant": 1
+  }
+ },
+ {
+  "surface": "Tigray",
+  "n": 11,
+  "langs": {
+   "tr": 3,
+   "en": 1,
+   "vi": 2,
+   "id": 5
+  }
+ },
+ {
+  "surface": "Scotland",
+  "n": 10,
+  "langs": {
+   "en": 9,
+   "ja": 1
+  }
+ },
+ {
+  "surface": "罗马",
+  "n": 9,
+  "langs": {
+   "zh-Hans": 9
+  }
+ },
+ {
+  "surface": "Écosse",
+  "n": 8,
+  "langs": {
+   "fr": 8
+  }
+ },
+ {
+  "surface": "ティグレ人民解放戦線",
+  "n": 8,
+  "langs": {
+   "ja": 8
+  }
+ },
+ {
+  "surface": "迦太基",
+  "n": 8,
+  "langs": {
+   "zh-Hans": 8
+  }
+ },
+ {
+  "surface": "11",
+  "n": 7,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 3
+  }
+ },
+ {
+  "surface": "12",
+  "n": 7,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 3
+  }
+ },
+ {
+  "surface": "৬. চীন",
+  "n": 7,
+  "langs": {
+   "bn": 7
+  }
+ },
+ {
+  "surface": "Carthage",
+  "n": 6,
+  "langs": {
+   "zh-Hans": 6
+  }
+ },
+ {
+  "surface": "13",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "14",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "15",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "16",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "17",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "18",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "19",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "20",
+  "n": 6,
+  "langs": {
+   "id": 1,
+   "zh-Hans": 2,
+   "pt-BR": 1,
+   "ja": 2
+  }
+ },
+ {
+  "surface": "Тиграю",
+  "n": 6,
+  "langs": {
+   "uk": 6
+  }
+ },
+ {
+  "surface": "英格兰",
+  "n": 5,
+  "langs": {
+   "zh-Hans": 5
+  }
+ },
+ {
+  "surface": "提格雷",
+  "n": 5,
+  "langs": {
+   "zh-Hans": 5
+  }
+ },
+ {
+  "surface": "الكوريتان الشمالية",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "الجنوبية",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "الكوريتان (الشمالية",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "الجنوبية)",
+  "n": 5,
+  "langs": {
+   "ar": 5
+  }
+ },
+ {
+  "surface": "Here are 10 of the most dangerous interstate rivalries",
+  "n": 5,
+  "langs": {
+   "fr": 2,
+   "en": 3
+  }
+ },
+ {
+  "surface": "背景",
+  "n": 5,
+  "langs": {
+   "zh-Hans": 5
+  }
+ },
+ {
+  "surface": "Korea",
+  "n": 4,
+  "langs": {
+   "id": 3,
+   "en": 1
+  }
+ },
+ {
+  "surface": "Schottland",
+  "n": 4,
+  "langs": {
+   "de": 4
+  }
+ },
+ {
+  "surface": "남아프리카",
+  "n": 4,
+  "langs": {
+   "ko": 4
+  }
+ },
+ {
+  "surface": "Escócia",
+  "n": 4,
+  "langs": {
+   "pt-BR": 4
+  }
+ },
+ {
+  "surface": "یکدیگر",
+  "n": 4,
+  "langs": {
+   "fa": 4
+  }
+ },
+ {
+  "surface": "패키스탄",
+  "n": 4,
+  "langs": {
+   "ko": 4
+  }
+ },
+ {
+  "surface": "रूसस",
+  "n": 4,
+  "langs": {
+   "hi": 4
+  }
+ },
+ {
+  "surface": "Osmanlı İmparatorluğu",
+  "n": 3,
+  "langs": {
+   "tr": 3
+  }
+ },
+ {
+  "surface": "Spanyol",
+  "n": 3,
+  "langs": {
+   "id": 3
+  }
+ },
+ {
+  "surface": "Siprus",
+  "n": 3,
+  "langs": {
+   "id": 3
+  }
+ },
+ {
+  "surface": "アイルランド",
+  "n": 3,
+  "langs": {
+   "ja": 3
+  }
+ },
+ {
+  "surface": "چاد",
+  "n": 3,
+  "langs": {
+   "fa": 3
+  }
+ },
+ {
+  "surface": "सोवियत संघ",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "Тиграя",
+  "n": 3,
+  "langs": {
+   "ru": 2,
+   "uk": 1
+  }
+ },
+ {
+  "surface": "Hollanda",
+  "n": 3,
+  "langs": {
+   "tr": 3
+  }
+ },
+ {
+  "surface": "남아",
+  "n": 3,
+  "langs": {
+   "ko": 3
+  }
+ },
+ {
+  "surface": "गयाना",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "СССР",
+  "n": 3,
+  "langs": {
+   "ru": 3
+  }
+ },
+ {
+  "surface": "यूनाइटेड स्टेट्स",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "提格雷人民解放阵线",
+  "n": 3,
+  "langs": {
+   "zh-Hans": 3
+  }
+ },
+ {
+  "surface": "الكويت",
+  "n": 3,
+  "langs": {
+   "ar": 3
+  }
+ },
+ {
+  "surface": "Ирландии",
+  "n": 3,
+  "langs": {
+   "ru": 3
+  }
+ },
+ {
+  "surface": "تشاد",
+  "n": 3,
+  "langs": {
+   "ar": 3
+  }
+ },
+ {
+  "surface": "クルド人",
+  "n": 3,
+  "langs": {
+   "ja": 3
+  }
+ },
+ {
+  "surface": "अर्मीनिया",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "科威特",
+  "n": 3,
+  "langs": {
+   "zh-Hans": 3
+  }
+ },
+ {
+  "surface": "पैलेस्टाइन",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "स्पेन",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "साइप्रस",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "בוסניה והרצגובינה",
+  "n": 3,
+  "langs": {
+   "he": 3
+  }
+ },
+ {
+  "surface": "בוליביה",
+  "n": 3,
+  "langs": {
+   "he": 3
+  }
+ },
+ {
+  "surface": "İsveç",
+  "n": 3,
+  "langs": {
+   "tr": 3
+  }
+ },
+ {
+  "surface": "奥地利",
+  "n": 3,
+  "langs": {
+   "zh-Hans": 3
+  }
+ },
+ {
+  "surface": "टर्की",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "קפריסין",
+  "n": 3,
+  "langs": {
+   "he": 3
+  }
+ },
+ {
+  "surface": "Bosna",
+  "n": 3,
+  "langs": {
+   "tr": 3
+  }
+ },
+ {
+  "surface": "लिबिया",
+  "n": 3,
+  "langs": {
+   "hi": 3
+  }
+ },
+ {
+  "surface": "טיוואן",
+  "n": 3,
+  "langs": {
+   "he": 3
+  }
+ },
+ {
+  "surface": "Киргизстан",
+  "n": 3,
+  "langs": {
+   "uk": 3
+  }
+ },
+ {
+  "surface": "Таджикистану",
+  "n": 3,
+  "langs": {
+   "uk": 3
+  }
+ },
+ {
+  "surface": "אירן",
+  "n": 3,
+  "langs": {
+   "he": 3
+  }
+ },
+ {
+  "surface": "Nordmazedonien",
+  "n": 3,
+  "langs": {
+   "de": 3
+  }
+ },
+ {
+  "surface": "普鲁士",
+  "n": 3,
+  "langs": {
+   "zh-Hans": 3
+  }
+ },
+ {
+  "surface": "Гајане",
+  "n": 3,
+  "langs": {
+   "sr-Cyrl": 3
+  }
+ },
+ {
+  "surface": "اریٹریا",
+  "n": 3,
+  "langs": {
+   "ur": 3
+  }
+ },
+ {
+  "surface": "২. চীন",
+  "n": 3,
+  "langs": {
+   "bn": 3
+  }
+ },
+ {
+  "surface": "Ерменија",
+  "n": 3,
+  "langs": {
+   "sr-Cyrl": 3
+  }
+ },
+ {
+  "surface": "کرغیزستان",
+  "n": 3,
+  "langs": {
+   "ur": 3
+  }
+ },
+ {
+  "surface": "tecnológica",
+  "n": 3,
+  "langs": {
+   "es": 3
+  }
+ },
+ {
+  "surface": "A long",
+  "n": 3,
+  "langs": {
+   "en": 3
+  }
+ },
+ {
+  "surface": "authoritarianism)",
+  "n": 3,
+  "langs": {
+   "en": 3
+  }
+ }
+]

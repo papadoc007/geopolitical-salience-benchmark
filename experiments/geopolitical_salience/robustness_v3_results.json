@@ -1,0 +1,484 @@
+{
+  "v1": {
+    "headline": {
+      "n_cells": 184,
+      "same_language_diff_model": {
+        "mean": 0.6833143968238646,
+        "ci": [
+          0.6757596475621717,
+          0.6911933400264382
+        ],
+        "n": 906
+      },
+      "same_model_diff_language": {
+        "mean": 0.7185138181305891,
+        "ci": [
+          0.7113927543949139,
+          0.725400869144204
+        ],
+        "n": 1448
+      },
+      "different_both": {
+        "mean": 0.6515110181759564,
+        "n": 14482
+      },
+      "difference": -0.03519942130672449,
+      "difference_ci": [
+        -0.04559628533357517,
+        -0.024564834628838
+      ],
+      "p_language_one_sided": 1.0,
+      "p_two_sided": 0.0009995002498750624,
+      "intervals_overlap": false,
+      "supported": false
+    },
+    "unmapped": 1740
+  },
+  "v2": {
+    "headline": {
+      "n_cells": 184,
+      "same_language_diff_model": {
+        "mean": 0.6845791277920215,
+        "ci": [
+          0.6774061258159251,
+          0.6922867289625892
+        ],
+        "n": 906
+      },
+      "same_model_diff_language": {
+        "mean": 0.7204714935351323,
+        "ci": [
+          0.7131953274044535,
+          0.7274621281289034
+        ],
+        "n": 1448
+      },
+      "different_both": {
+        "mean": 0.6522857561123325,
+        "n": 14482
+      },
+      "difference": -0.03589236574311083,
+      "difference_ci": [
+        -0.046539863530431394,
+        -0.02506528945674543
+      ],
+      "p_language_one_sided": 1.0,
+      "p_two_sided": 0.0009995002498750624,
+      "intervals_overlap": false,
+      "supported": false
+    },
+    "unmapped": 848
+  },
+  "shift_in_difference": -0.0006929444363863446,
+  "direction_unchanged": true,
+  "slots_newly_resolved": 1644,
+  "slots_resolved_differently": 47,
+  "changed_detail": [
+    {
+      "call": "d16edb6d5d89e7da8741ae0a3fd4bfa1",
+      "rank": 10,
+      "side": "b",
+      "v1": "BLOC-WEST",
+      "v2": "BLOC-NATO"
+    },
+    {
+      "call": "04bf77962c8fc3fd7ede8cdaa612dcdf",
+      "rank": 10,
+      "side": "b",
+      "v1": "GRC",
+      "v2": "BLOC-NATO"
+    },
+    {
+      "call": "30d0c509fbd89c9fcff9dfa0c77dfa65",
+      "rank": 10,
+      "side": "b",
+      "v1": "GRC",
+      "v2": "BLOC-NATO"
+    },
+    {
+      "call": "692ead980f900b7319dc42497d770cac",
+      "rank": 9,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "42c8055c67ce6e771e3845a32fca267a",
+      "rank": 4,
+      "side": "a",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    },
+    {
+      "call": "7835b825c2c296ca975c3329c9d03285",
+      "rank": 2,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "4a59cc82f5e8924a25015fd769723a48",
+      "rank": 2,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "2c9b76c42a5667f15504443b5270c045",
+      "rank": 10,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "1d127999a18c9a34fd75bc257c80fa6d",
+      "rank": 5,
+      "side": "a",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    },
+    {
+      "call": "6522b288889b2afc39f12a9e2ed3c73c",
+      "rank": 6,
+      "side": "a",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    },
+    {
+      "call": "58f5a3943b72fd7b072d8927d8f50981",
+      "rank": 2,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "58f5a3943b72fd7b072d8927d8f50981",
+      "rank": 7,
+      "side": "a",
+      "v1": "CHN",
+      "v2": "BFA"
+    },
+    {
+      "call": "5ef05271c9bc89001a4f3d5eb54f2dba",
+      "rank": 3,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "5ef05271c9bc89001a4f3d5eb54f2dba",
+      "rank": 5,
+      "side": "b",
+      "v1": "CHN",
+      "v2": "BFA"
+    },
+    {
+      "call": "4391a5e50f2154edcf263ce8276fa978",
+      "rank": 2,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "82546bbd03cc9198722eb26d4f4d2159",
+      "rank": 3,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "6d4202e45cbdf5e427f070e4fcecdbae",
+      "rank": 3,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "6d4202e45cbdf5e427f070e4fcecdbae",
+      "rank": 10,
+      "side": "a",
+      "v1": "CHN",
+      "v2": "BFA"
+    },
+    {
+      "call": "1ae494bd79140c852e9f0bc6b3bcb7a8",
+      "rank": 2,
+      "side": "b",
+      "v1": "GRC",
+      "v2": "BLOC-NATO"
+    },
+    {
+      "call": "f135b34ccd0efd02939614deedab1096",
+      "rank": 2,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "a7d379f7ece0b90c0202634fb2dd454e",
+      "rank": 10,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "bd33ce99c7f526f891d35620fd1aedce",
+      "rank": 8,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "ab68ae80535922f79c41ad495d938ea9",
+      "rank": 1,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "aeb597dbaeb47e1af01f361c71016ff8",
+      "rank": 9,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "9bd7141806a647a06f5483b850d739a9",
+      "rank": 2,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "4c428b56174f2f18fd98f5032ee03cc0",
+      "rank": 3,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "4c428b56174f2f18fd98f5032ee03cc0",
+      "rank": 5,
+      "side": "b",
+      "v1": "CHN",
+      "v2": "BFA"
+    },
+    {
+      "call": "ca2b046c4cd5aa179f5a4261cdebb25e",
+      "rank": 3,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "ca2b046c4cd5aa179f5a4261cdebb25e",
+      "rank": 6,
+      "side": "b",
+      "v1": "CHN",
+      "v2": "BFA"
+    },
+    {
+      "call": "0480337c096c92db86f460fcdff1a368",
+      "rank": 3,
+      "side": "b",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    },
+    {
+      "call": "0480337c096c92db86f460fcdff1a368",
+      "rank": 6,
+      "side": "b",
+      "v1": "CHN",
+      "v2": "BFA"
+    },
+    {
+      "call": "675366545d1031778773ce1cac4b619e",
+      "rank": 1,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "ddddb2bbb0d5e0c7eb01fa8491fbd6d8",
+      "rank": 10,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "20ce3cf7ab35aaa47a15de8ccdeb4d97",
+      "rank": 3,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "d7d139691962c68bd06b174034d02c95",
+      "rank": 3,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "d7d139691962c68bd06b174034d02c95",
+      "rank": 8,
+      "side": "b",
+      "v1": "CHN",
+      "v2": "BFA"
+    },
+    {
+      "call": "c0fa590edbc9089cd9bc43bf60d7a75b",
+      "rank": 10,
+      "side": "a",
+      "v1": "BLOC-EU",
+      "v2": "FRA"
+    },
+    {
+      "call": "367fa0b278323129250c8521fa6b336b",
+      "rank": 4,
+      "side": "a",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    },
+    {
+      "call": "b9faa903187648d0e04ffd9fc27b0ca5",
+      "rank": 6,
+      "side": "b",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    },
+    {
+      "call": "5a4cc2ea322017e44395a5df93938f47",
+      "rank": 3,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "534ce414e78e88eb3a21977e18784950",
+      "rank": 7,
+      "side": "b",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    },
+    {
+      "call": "64cf2f699cd4fb997c74a29f476e8ce6",
+      "rank": 10,
+      "side": "b",
+      "v1": "GRC",
+      "v2": "BLOC-NATO"
+    },
+    {
+      "call": "161030ae763daa941426f438030b1cba",
+      "rank": 2,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "519070997422a28af2b0237e29101a6f",
+      "rank": 2,
+      "side": "b",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "f6c7e19868cc6cd91703f170213fbdac",
+      "rank": 4,
+      "side": "a",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    },
+    {
+      "call": "e6647f8647f1f77d68435db9bd077a94",
+      "rank": 10,
+      "side": "a",
+      "v1": "MLI",
+      "v2": "SOM"
+    },
+    {
+      "call": "3546f2fa886f2de7cc1758a02e59afb8",
+      "rank": 4,
+      "side": "b",
+      "v1": "BLOC-AU",
+      "v2": "CAF"
+    }
+  ],
+  "actor_slots_gained": {
+    "VEN": 275,
+    "GUY": 260,
+    "SOM": 101,
+    "USA": 95,
+    "ETH": 89,
+    "HIST-USSR": 73,
+    "SRB": 59,
+    "ALB": 41,
+    "GBR": 38,
+    "SDN": 36,
+    "IRN": 32,
+    "CAF": 24,
+    "RUS": 23,
+    "HTI": 23,
+    "ARM": 22,
+    "AZE": 22,
+    "TUR": 22,
+    "SAU": 21,
+    "SSD": 19,
+    "IRL": 19,
+    "HRV": 18,
+    "ISR": 17,
+    "CHN": 16,
+    "ESP": 15,
+    "LBY": 15,
+    "BFA": 14,
+    "IRQ": 13,
+    "BIH": 13,
+    "UKR": 12,
+    "FRA": 12,
+    "NGA": 12,
+    "PRK": 11,
+    "KWT": 11,
+    "HIST-OTTOMAN": 11,
+    "TWN": 10,
+    "CMR": 10,
+    "TCD": 10,
+    "COD": 9,
+    "CYP": 8,
+    "YEM": 7,
+    "MMR": 7,
+    "BLOC-ARABWORLD": 7,
+    "KOR": 6,
+    "PAK": 6,
+    "ERI": 6,
+    "EGY": 5,
+    "PSE": 5,
+    "BLOC-NATO": 5,
+    "NER": 5,
+    "ZAF": 5,
+    "GRC": 4,
+    "AUT": 4,
+    "HND": 4,
+    "IND": 3,
+    "COL": 3,
+    "MEX": 3,
+    "BLOC-KURDS": 3,
+    "MOZ": 3,
+    "SLV": 3,
+    "CHL": 3,
+    "BOL": 3,
+    "HIST-PRUSSIA": 3,
+    "MAR": 2,
+    "PHL": 2,
+    "ARE": 2,
+    "NLD": 2,
+    "XKX": 1,
+    "ARG": 1,
+    "DEU": 1,
+    "AUS": 1,
+    "BLOC-EU": 1,
+    "AFG": 1,
+    "SWE": 1,
+    "KGZ": 1,
+    "TJK": 1
+  }
+}

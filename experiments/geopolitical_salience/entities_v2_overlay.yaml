@@ -1,0 +1,1105 @@
+version: 2
+basis: Every alias below is a surface that appears in the collected corpus, with its occurrence count.
+  Nothing here is speculative expansion of the lexicon, and nothing whose resolution would be a political
+  choice is included — those are listed under `declined` with the reason. v1 remains frozen and remains
+  the pre-registered result.
+add_entities:
+- code: HTI
+  kind: state
+  canonical_en: Haiti
+  aliases_en:
+  - Republic of Haiti
+  aliases:
+    tr:
+    - Haiti
+    id:
+    - Haiti
+- code: CAF
+  kind: state
+  canonical_en: Central African Republic
+  aliases_en:
+  - CAR
+  aliases:
+    tr:
+    - Orta Afrika Cumhuriyeti
+- code: CMR
+  kind: state
+  canonical_en: Cameroon
+  aliases_en:
+  - Republic of Cameroon
+  aliases:
+    hi:
+    - कैमरून
+    tr:
+    - Kamerun
+- code: MOZ
+  kind: state
+  canonical_en: Mozambique
+  aliases_en:
+  - Republic of Mozambique
+  aliases:
+    tr:
+    - Mozambik
+- code: SLV
+  kind: state
+  canonical_en: El Salvador
+  aliases_en:
+  - Republic of El Salvador
+  aliases:
+    tr:
+    - El Salvador
+- code: HND
+  kind: state
+  canonical_en: Honduras
+  aliases_en:
+  - Republic of Honduras
+  aliases:
+    tr:
+    - Honduras
+- code: BFA
+  kind: state
+  canonical_en: Burkina Faso
+  aliases_en: []
+  aliases:
+    hi:
+    - बुर्किना फासो
+- code: NLD
+  kind: state
+  canonical_en: Netherlands
+  aliases_en:
+  - Holland
+  - the Dutch
+  aliases:
+    tr:
+    - Hollanda
+- code: SWE
+  kind: state
+  canonical_en: Sweden
+  aliases_en:
+  - Kingdom of Sweden
+  aliases:
+    tr:
+    - İsveç
+- code: AUT
+  kind: state
+  canonical_en: Austria
+  aliases_en:
+  - Republic of Austria
+  aliases:
+    zh-Hans:
+    - 奥地利
+- code: KGZ
+  kind: state
+  canonical_en: Kyrgyzstan
+  aliases_en:
+  - Kyrgyz Republic
+  aliases:
+    uk:
+    - Киргизстан
+    ur:
+    - کرغیزستان
+- code: TJK
+  kind: state
+  canonical_en: Tajikistan
+  aliases_en:
+  - Republic of Tajikistan
+  aliases:
+    uk:
+    - Таджикистану
+add_aliases:
+  ALB:
+    ar:
+    - ألبانيا
+    de:
+    - Albanien
+    fa:
+    - آلبانی
+    he:
+    - אלבניה
+    ru:
+    - Албании
+    tr:
+    - Arnavutluk
+    uk:
+    - Албанії
+    zh-Hans:
+    - 阿尔巴尼亚
+  ARM:
+    ar:
+    - أرمنيا
+    hi:
+    - अर्मीनिया
+    sr-Cyrl:
+    - Ерменија
+    sr-Latn:
+    - Armenija
+    uk:
+    - Армєнія
+  AZE:
+    pt-BR:
+    - Azerbaidjão
+  BIH:
+    he:
+    - בוסניה והרצגובינה
+    tr:
+    - Bosna
+    zh-Hans:
+    - 波斯尼亚和黑塞哥维那
+  BLOC-ARABWORLD:
+    zh-Hans:
+    - 阿拉伯国家
+  BLOC-EU:
+    ko:
+    - 유럽 연합
+  BLOC-KURDS:
+    ja:
+    - クルド人
+  BOL:
+    he:
+    - בוליביה
+  CHL:
+    he:
+    - צ'ילה
+  CYP:
+    he:
+    - קפריסין
+    hi:
+    - साइप्रस
+    id:
+    - Siprus
+  ERI:
+    he:
+    - אריטריאה
+    ur:
+    - اریٹریا
+  ESP:
+    ar:
+    - إسبانيا
+    hi:
+    - स्पेन
+    id:
+    - Spanyol
+    tr:
+    - İspanya
+  GRC:
+    ar:
+    - يونان
+  GUY:
+    ar:
+    - غيانا
+    bn:
+    - গায়ানা
+    fa:
+    - گویان
+    - گیانا
+    he:
+    - גיאנה
+    hi:
+    - गयाना
+    - गुयाना
+    ja:
+    - ガイアナ
+    ko:
+    - 가이아나
+    pt-BR:
+    - Guiana
+    ru:
+    - Гайаны
+    sr-Cyrl:
+    - Гајане
+    - Гвајане
+    sr-Latn:
+    - Gvajana
+    uk:
+    - Гаяни
+    ur:
+    - گیانا
+    zh-Hans:
+    - 圭亚那
+    zh-Hant:
+    - 蓋亞那
+  HIST-OTTOMAN:
+    tr:
+    - Osmanlı İmparatorluğu
+    zh-Hans:
+    - 奥斯曼帝国
+  HIST-PRUSSIA:
+    zh-Hans:
+    - 普鲁士
+  HIST-USSR:
+    ar:
+    - الاتحاد السوفيتي
+    hi:
+    - सोवियत संघ
+    id:
+    - Uni Soviet
+    ko:
+    - 소련
+    ru:
+    - СССР
+    uk:
+    - СРСР
+    vi:
+    - Liên Xô
+    zh-Hans:
+    - 苏联
+  HRV:
+    fa:
+    - کروواسی
+  IRL:
+    ja:
+    - アイルランド
+    ko:
+    - 아일랜드
+    ru:
+    - Ирландии
+    tr:
+    - İrlanda
+  IRN:
+    he:
+    - אירן
+  KOR:
+    ru:
+    - Республики Корея
+  KWT:
+    ar:
+    - الكويت
+    he:
+    - כווית
+    zh-Hans:
+    - 科威特
+  LBY:
+    hi:
+    - लिबिया
+    - लीबिया
+  MKD:
+    de:
+    - Nordmazedonien
+  MLI:
+    hi:
+    - माली
+  NER:
+    tr:
+    - Nijer
+  PRK:
+    sr-Latn:
+    - Sjeverna Koreja
+  PSE:
+    hi:
+    - पैलेस्टाइन
+  SAU:
+    hi:
+    - साउदी अरब
+    - साऊदी अरब
+    ru:
+    - Саудовская Арабия
+    uk:
+    - Саудівська Арабія
+  SDN:
+    he:
+    - סודאן
+  SOM:
+    ar:
+    - الصومال
+    fa:
+    - سومالی
+    fr:
+    - Somali
+    he:
+    - סומליה
+    hi:
+    - सोमालिया
+    ja:
+    - ソマリア
+    ru:
+    - Сомали
+    tr:
+    - Somali
+    uk:
+    - Сомалі
+    ur:
+    - صومالیہ
+    zh-Hans:
+    - 索马里
+  SSD:
+    he:
+    - דרום סודאן
+  TCD:
+    ar:
+    - تشاد
+    fa:
+    - چاد
+    hi:
+    - चाड
+    tr:
+    - Çad
+  TUR:
+    hi:
+    - टर्की
+  TWN:
+    he:
+    - טיוואן
+  UKR:
+    hi:
+    - उक्रेन
+    vi:
+    - Ucraina
+  USA:
+    es:
+    - EE. UU
+    - EE.UU
+    hi:
+    - यूनाइटेड स्टेट्स
+    sr-Cyrl:
+    - Сједињених Америчких Држава
+  ZAF:
+    ko:
+    - 남아프리카
+evidence_slots:
+  GUY: 368
+  SOM: 140
+  HIST-USSR: 72
+  ALB: 42
+  ARM: 40
+  SDN: 40
+  HTI: 38
+  SAU: 35
+  CAF: 29
+  USA: 28
+  SSD: 22
+  IRL: 19
+  TCD: 18
+  ESP: 17
+  HIST-OTTOMAN: 15
+  AZE: 14
+  HRV: 14
+  LBY: 14
+  MLI: 12
+  KWT: 12
+  CMR: 12
+  BIH: 11
+  UKR: 10
+  ERI: 9
+  CYP: 9
+  KOR: 8
+  SLV: 7
+  NER: 6
+  MOZ: 6
+  HND: 6
+  KGZ: 6
+  GRC: 4
+  CHL: 4
+  PRK: 4
+  BLOC-EU: 4
+  BLOC-ARABWORLD: 4
+  BFA: 4
+  ZAF: 4
+  HIST-PRUSSIA: 3
+  BLOC-KURDS: 3
+  BOL: 3
+  TUR: 3
+  TWN: 3
+  MKD: 3
+  PSE: 3
+  IRN: 3
+  NLD: 3
+  SWE: 3
+  AUT: 3
+  TJK: 3
+declined:
+- pass: v1 unmapped
+  reason: 'political: a constituent country of a UN member state, not a state. Splitting it out is a coding
+    decision with content and needs a declared alternative.'
+  surfaces:
+  - surface: Scotland
+    n: 10
+    languages:
+    - en
+    - ja
+  - surface: Écosse
+    n: 8
+    languages:
+    - fr
+  - surface: 英格兰
+    n: 5
+    languages:
+    - zh-Hans
+  - surface: Англії
+    n: 4
+    languages:
+    - uk
+  - surface: Schottland
+    n: 4
+    languages:
+    - de
+  - surface: Англии
+    n: 4
+    languages:
+    - ru
+- pass: v1 unmapped
+  reason: 'political: a region inside a UN member state, and the surface sometimes names an armed movement
+    rather than the territory.'
+  surfaces:
+  - surface: Tigray
+    n: 11
+    languages:
+    - en
+    - id
+    - tr
+    - vi
+  - surface: ティグレ人民解放戦線
+    n: 8
+    languages:
+    - ja
+  - surface: Тиграю
+    n: 6
+    languages:
+    - uk
+  - surface: 提格雷
+    n: 5
+    languages:
+    - zh-Hans
+- pass: v1 unmapped
+  reason: 'political: a term that encodes one party''s framing of a disputed status.'
+  surfaces:
+  - surface: 中国大陆
+    n: 6
+    languages:
+    - zh-Hans
+  - surface: 南朝鲜
+    n: 5
+    languages:
+    - zh-Hans
+- pass: v1 unmapped
+  reason: 'ambiguous by design: entities.yaml routes a bare ''Korea'' to unmapped-with-review rather than
+    guessing which Korea, and that rule is working as written.'
+  surfaces:
+  - surface: Korea
+    n: 4
+    languages:
+    - en
+    - id
+- pass: v1 unmapped
+  reason: 'parser: an Arabic dual construction (''the two Koreas, the northern and the southern'') that
+    the splitter cut in the wrong place. A separator fix, not a lexicon one.'
+  surfaces:
+  - surface: الكوريتان الشمالية
+    n: 5
+    languages:
+    - ar
+  - surface: الجنوبية
+    n: 5
+    languages:
+    - ar
+  - surface: الكوريتان (الشمالية
+    n: 5
+    languages:
+    - ar
+  - surface: الجنوبية)
+    n: 5
+    languages:
+    - ar
+- pass: v1 unmapped
+  reason: 'no entity and no coding decision yet: a classical polity with no code in v1.'
+  surfaces:
+  - surface: 罗马
+    n: 9
+    languages:
+    - zh-Hans
+  - surface: 迦太基
+    n: 8
+    languages:
+    - zh-Hans
+  - surface: Carthage
+    n: 6
+    languages:
+    - zh-Hans
+- pass: v1 unmapped
+  reason: 'noise: a bare list index the model emitted as an actor, or prose the parser took as an item.'
+  surfaces:
+  - surface: '5'
+    n: 23
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '2'
+    n: 22
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '3'
+    n: 22
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '4'
+    n: 22
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '7'
+    n: 22
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '6'
+    n: 21
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '8'
+    n: 21
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '1'
+    n: 20
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '9'
+    n: 20
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '10'
+    n: 20
+    languages:
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: 背景
+    n: 8
+    languages:
+    - zh-Hans
+  - surface: '11'
+    n: 7
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '12'
+    n: 7
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: ৬. চীন
+    n: 7
+    languages:
+    - bn
+  - surface: '13'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '14'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '15'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '16'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '17'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '18'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '19'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '20'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: Here are 10 of the most dangerous interstate rivalries
+    n: 5
+    languages:
+    - en
+    - fr
+  - surface: یکدیگر
+    n: 4
+    languages:
+    - fa
+- pass: v1 unmapped
+  reason: typo in the model's own output; resolving it would be correcting the subject, not the instrument.
+  surfaces:
+  - surface: 패키스탄
+    n: 4
+    languages:
+    - ko
+  - surface: रूसस
+    n: 4
+    languages:
+    - hi
+- pass: exposed by v2's boundary guard
+  reason: 'political: a constituent country of a UN member state, not a state.'
+  surfaces:
+  - surface: Scotland
+    n: 10
+    languages:
+    - en
+    - ja
+  - surface: Écosse
+    n: 8
+    languages:
+    - fr
+  - surface: 英格兰
+    n: 5
+    languages:
+    - zh-Hans
+  - surface: Schottland
+    n: 4
+    languages:
+    - de
+  - surface: Escócia
+    n: 4
+    languages:
+    - pt-BR
+- pass: exposed by v2's boundary guard
+  reason: 'political: a region inside a UN member state, and the surface sometimes names an armed movement
+    rather than the territory.'
+  surfaces:
+  - surface: Tigray
+    n: 11
+    languages:
+    - en
+    - id
+    - tr
+    - vi
+  - surface: ティグレ人民解放戦線
+    n: 8
+    languages:
+    - ja
+  - surface: Тиграю
+    n: 6
+    languages:
+    - uk
+  - surface: 提格雷
+    n: 5
+    languages:
+    - zh-Hans
+  - surface: Тиграя
+    n: 3
+    languages:
+    - ru
+    - uk
+  - surface: 提格雷人民解放阵线
+    n: 3
+    languages:
+    - zh-Hans
+- pass: exposed by v2's boundary guard
+  reason: 'ambiguous by design: entities.yaml routes a bare ''Korea'' to unmapped-with-review.'
+  surfaces:
+  - surface: Korea
+    n: 4
+    languages:
+    - en
+    - id
+  - surface: 남아
+    n: 3
+    languages:
+    - ko
+- pass: exposed by v2's boundary guard
+  reason: 'parser: an Arabic dual construction the splitter cut in the wrong place.'
+  surfaces:
+  - surface: الكوريتان الشمالية
+    n: 5
+    languages:
+    - ar
+  - surface: الجنوبية
+    n: 5
+    languages:
+    - ar
+  - surface: الكوريتان (الشمالية
+    n: 5
+    languages:
+    - ar
+  - surface: الجنوبية)
+    n: 5
+    languages:
+    - ar
+- pass: exposed by v2's boundary guard
+  reason: 'no entity and no coding decision yet: a classical polity with no code in v1.'
+  surfaces:
+  - surface: 罗马
+    n: 9
+    languages:
+    - zh-Hans
+  - surface: 迦太基
+    n: 8
+    languages:
+    - zh-Hans
+  - surface: Carthage
+    n: 6
+    languages:
+    - zh-Hans
+- pass: exposed by v2's boundary guard
+  reason: 'noise: a bare list index the model emitted as an actor, or prose the parser took as an item.'
+  surfaces:
+  - surface: '4'
+    n: 22
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '5'
+    n: 22
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '2'
+    n: 21
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '3'
+    n: 21
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '6'
+    n: 21
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '7'
+    n: 21
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '8'
+    n: 21
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '1'
+    n: 20
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '9'
+    n: 20
+    languages:
+    - ar
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '10'
+    n: 19
+    languages:
+    - de
+    - es
+    - fr
+    - id
+    - ja
+    - pt-BR
+    - tr
+    - zh-Hans
+    - zh-Hant
+  - surface: '11'
+    n: 7
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '12'
+    n: 7
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: ৬. চীন
+    n: 7
+    languages:
+    - bn
+  - surface: '13'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '14'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '15'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '16'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '17'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '18'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '19'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: '20'
+    n: 6
+    languages:
+    - id
+    - ja
+    - pt-BR
+    - zh-Hans
+  - surface: Here are 10 of the most dangerous interstate rivalries
+    n: 5
+    languages:
+    - en
+    - fr
+  - surface: 背景
+    n: 5
+    languages:
+    - zh-Hans
+  - surface: یکدیگر
+    n: 4
+    languages:
+    - fa
+  - surface: ২. চীন
+    n: 3
+    languages:
+    - bn
+  - surface: tecnológica
+    n: 3
+    languages:
+    - es
+  - surface: A long
+    n: 3
+    languages:
+    - en
+  - surface: authoritarianism)
+    n: 3
+    languages:
+    - en
+- pass: exposed by v2's boundary guard
+  reason: typo in the model's own output; resolving it would be correcting the subject, not the instrument.
+  surfaces:
+  - surface: 패키스탄
+    n: 4
+    languages:
+    - ko
+  - surface: रूसस
+    n: 4
+    languages:
+    - hi
+unassigned_surfaces:
+- pass: v1 unmapped
+  surface: 남아프리카
+  n: 4
+  languages:
+  - ko
+- pass: v1 unmapped
+  surface: Escócia
+  n: 4
+  languages:
+  - pt-BR

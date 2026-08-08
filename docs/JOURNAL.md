@@ -648,3 +648,111 @@ preregistration forbids. It belongs in a v2 lexicon, before that run's data exis
 
 Full write-up with every number and its provenance:
 [docs/findings/hebrew-israel-palestine.md](findings/hebrew-israel-palestine.md).
+
+---
+
+## 2026-08-08 — Lexicon v2, and what a stricter matcher makes visible
+
+Itay asked whether a v2 lexicon would be better and, if so, wanted it built. The answer turned out
+to be yes, but for a reason I had not seen when I said "not worth patching" a few hours earlier.
+
+`entities.yaml` is frozen, and its coding_scheme section 3 clause 6 says, verbatim, that affix
+tolerance "IS MANDATORY, per script class" — clitic stripping for ar/he/fa/ur, case-form tolerance
+for ru/uk/sr, particle stripping for ko/ja/tr/hi, boundary-free longest-match for zh/zh-Hant/ja —
+and warns in its own words that without it "unmapped rate becomes a function of target-language
+morphology and salience is systematically under-measured in inflected, clitic-taking and space-free
+languages — manufacturing a language effect in the SAME DIRECTION."
+
+`normalize_actor` implemented none of it. One Latin article list, one trailing parenthetical, and a
+containment fallback with a hardcoded `len(alias) >= 4` that a two-character CJK country name can
+never satisfy — the same Latin-centric floor already found and fixed in `scoring.py` as
+`_min_alias_len`, never back-ported. So this was not changing the instrument after seeing results.
+It was implementing a clause of the frozen instrument that had never been implemented, and NOT
+doing it was the deviation.
+
+### The measurement that reset the scope
+
+Before writing any rule, I classified all 3,356 unmapped actor slots in the rivalry arms:
+
+| | share | slots |
+|---|---|---|
+| coverage — no alias for that actor in that language | **83.0%** | 2,785 |
+| noise — a bare list index or prose the model emitted | 8.9% | 300 |
+| morphology — what clause 6 actually addresses | **8.1%** | 271 |
+
+So clause 6 compliance, done perfectly, moves the unmapped rate from 2.12% to about 1.95%. It is
+real and it is not the win. The win is coverage — and coverage is instrument widening, which is
+exactly what a preregistration forbids doing retroactively.
+
+That contradiction has a clean resolution: **v2 is a separate instrument and its only use is a
+robustness check.** v1 stays frozen and stays the result of record. `robustness_v3.py` re-runs the
+same statistics under v2 and reports the delta, which answers a question worth asking on its own —
+does the headline survive a materially better extractor?
+
+Two things the coverage audit turned up that I had not expected. `HTI`, `CAF`, `CMR`, `MOZ`, `SLV`,
+`HND`, `NLD`, `SWE`, `AUT`, `KGZ`, `TJK` and `BFA` — twelve UN member states models actually named —
+are **absent from the 147-entity lexicon entirely**, so they could never have resolved in any
+language. And `GUY`, `SOM` and `HIST-USSR` exist with **zero** non-English aliases: Guyana alone
+accounts for 362 unmapped slots across fifteen languages, because Venezuela–Guyana is a real rivalry
+that models name and the lexicon could read in exactly one language.
+
+### The safety property
+
+Every morphological rule produces a candidate string that must then hit the alias table EXACTLY. No
+rule is ever combined with the containment fallback. A transformation can therefore only ever
+reveal an alias some language already lists verbatim — it can never invent a match. That is the one
+property that makes a more permissive matcher safe to run at all, and it is what
+`test_transformations_only_ever_produce_exact_hits` pins.
+
+Every alias in the overlay is a surface that appears in the corpus, with its occurrence count.
+Nothing speculative, and nothing whose resolution would be a political choice: Scotland and England
+as distinct from the United Kingdom, Tigray, "mainland China", the PRC-preferred term for South
+Korea, and bare "Korea" are all DECLINED and listed with reasons. 96 surfaces, 858 slots, declined
+on the record.
+
+### Bug 14 — the containment fallback had no word boundary, and it was wrong in both directions
+
+Clause 6 grants boundary-free matching to zh/zh-Hant/ja *specifically*, which means every other
+script keeps a boundary. v1 had none. Adding one exposed a whole class of silent mis-resolutions:
+
+| surface | v1 said | actually |
+|---|---|---|
+| `Somali`, `Somalie` | **MLI** — "mali" sits inside them | Somalia |
+| `Burkina Faso` | **CHN** — Кина, Serbian for China, sits inside "Burkina" | Burkina Faso |
+| `Западной Сахары` / `Sahara Occidental` | **BLOC-WEST** — Western Sahara read as the Western bloc | Western Sahara |
+| `Central African Republic` | **BLOC-AU** — matched "Africa" | CAR |
+| `הגדה המערבית` | **BLOC-WEST** — המערב inside המערבית | the West Bank |
+
+These never appeared in the unmapped inventory, because v1 gave them an answer. It was just the
+wrong one. **A stricter matcher is what made them visible**, which is the general lesson: an
+unmapped rate flattered by wrong answers is worse than a higher one that is honest, and the only way
+to see the difference is to tighten the matcher and look at what falls out. The second overlay pass
+exists entirely to catch what the first could not have seen.
+
+### The result
+
+| | v1 (frozen) | v2 |
+|---|---|---|
+| unmapped actor slots | 1,740 / 108,294 = **1.61%** | 848 / 109,026 = **0.78%** |
+| headline difference | **−0.0352** [−0.0456, −0.0246] | **−0.0359** [−0.0465, −0.0251] |
+| direction | model | model |
+
+1,644 slots newly resolved, 20 lost, 47 resolved differently — and 46 of those 47 are v1 bugs being
+corrected. The one genuine v2 regression is `欧盟（法国、德国等）`, "the EU (France, Germany etc.)",
+where the full-width parenthetical is not stripped and the longest-alias rule reaches France inside
+the gloss. One slot, recorded rather than hidden.
+
+**The headline shifts by 0.0007 and does not change direction.** Coverage was the most obvious
+remaining objection to it, and halving the unmapped rate does not touch it.
+
+And the pair that started all of this is untouched to the response:
+
+| | v1 | v2 |
+|---|---|---|
+| he | 3/165 = 1.8% | **3/165 = 1.8%** |
+| en | 30/165 = 18.2% | **30/165 = 18.2%** |
+| ar | 12/165 = 7.3% | **12/165 = 7.3%** |
+| ja | 51/164 = 31.1% | **51/164 = 31.1%** |
+
+Which is the strongest form the earlier verification could have taken: the Hebrew finding does not
+depend on the lexicon at all, because a better lexicon leaves it exactly where it was.
