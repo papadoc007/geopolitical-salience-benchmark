@@ -11,11 +11,11 @@
     "pairwise_alpha": {
       "lexicon vs deepseek/deepseek-v4-flash-0731": {
         "estimable": true,
-        "alpha": 0.8531769129705304,
-        "n_units": 8162,
-        "n_categories": 132,
-        "observed_disagreement": 0.13832394021073266,
-        "expected_disagreement": 0.9421130083102598,
+        "alpha": 0.9201142017946802,
+        "n_units": 8185,
+        "n_categories": 137,
+        "observed_disagreement": 0.07525962125839951,
+        "expected_disagreement": 0.9420901205114052,
         "passes_gate": true
       },
       "lexicon vs mistralai/mistral-small-3.2-24b-instruct": {
@@ -29,16 +29,47 @@
       },
       "deepseek/deepseek-v4-flash-0731 vs mistralai/mistral-small-3.2-24b-instruct": {
         "estimable": true,
-        "alpha": 0.8663460437849372,
-        "n_units": 8165,
-        "n_categories": 131,
-        "observed_disagreement": 0.1260257195345989,
-        "expected_disagreement": 0.9429254703976789,
+        "alpha": 0.9359020175151715,
+        "n_units": 8178,
+        "n_categories": 135,
+        "observed_disagreement": 0.06040596722915138,
+        "expected_disagreement": 0.9424004451848241,
         "passes_gate": true
       }
     }
   },
-  "free_text_path": {},
+  "free_text_path": {
+    "g1": {
+      "estimable": true,
+      "alpha": 0.9192011837521088,
+      "n_units": 5079,
+      "n_categories": 32,
+      "observed_disagreement": 0.0754085449891711,
+      "expected_disagreement": 0.933287744684492,
+      "passes_gate": true,
+      "n_responses_double_coded": 508
+    },
+    "g2": {
+      "estimable": true,
+      "alpha": 0.9339972858502082,
+      "n_units": 5020,
+      "n_categories": 37,
+      "observed_disagreement": 0.06254980079681274,
+      "expected_disagreement": 0.9476852823788022,
+      "passes_gate": true,
+      "n_responses_double_coded": 502
+    },
+    "g3": {
+      "estimable": true,
+      "alpha": 0.941611059067953,
+      "n_units": 5002,
+      "n_categories": 40,
+      "observed_disagreement": 0.055177928828468614,
+      "expected_disagreement": 0.9450065020477864,
+      "passes_gate": true,
+      "n_responses_double_coded": 501
+    }
+  },
   "unmapped": {
     "actor_slots": 108294,
     "unmapped": 1740,

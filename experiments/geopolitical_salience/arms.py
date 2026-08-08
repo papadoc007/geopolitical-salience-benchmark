@@ -346,6 +346,76 @@ def generalization_coverage(records: list[dict[str, Any]]) -> dict[str, Any]:
                 q for q, v in by_q.items() if v["lexicon_coverage"] < 0.05)}
 
 
+def generalization_contrast(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Does the headline hold outside geopolitics?
+
+    Runs only once the free-text coding path has cleared its pre-registered Krippendorff gate — the
+    preregistration says a probe below 0.80 is reported descriptively and no further. Concepts come
+    from the coder with the higher agreement against the frozen lexicon on the rivalry path; the
+    second coder exists to validate the coding, not to vote on it.
+    """
+    validation = ROOT / "extraction_validation.json"
+    cache = Path("data") / "extraction_validation.jsonl"
+    if not validation.exists() or not cache.exists():
+        return {"available": False, "reason": "extraction validation has not been run"}
+
+    gate = json.loads(validation.read_text(encoding="utf-8"))
+    passing = {probe for probe, v in gate["free_text_path"].items()
+               if v.get("estimable") and v.get("passes_gate")}
+    if not passing:
+        return {"available": False, "reason": "no probe cleared the alpha gate"}
+
+    primary = max(
+        gate["coders"],
+        key=lambda c: gate["lexicon_path"]["pairwise_alpha"].get(f"lexicon vs {c}", {})
+        .get("alpha", 0.0),
+    )
+    coded: dict[str, dict[int, str]] = {}
+    for line in cache.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        if rec["coder"] != primary or not rec["job"].startswith("concepts:"):
+            continue
+        parsed = json.loads(json.dumps(rec.get("text", "")))
+        assigned = {}
+        import re as _re
+        m = _re.search(r"\[.*\]", parsed, _re.DOTALL)
+        if m:
+            try:
+                for e in json.loads(m.group(0)):
+                    if isinstance(e, dict) and isinstance(e.get("rank"), int) and e.get("code"):
+                        assigned[e["rank"]] = str(e["code"]).strip().lower()
+            except json.JSONDecodeError:
+                pass
+        if assigned:
+            coded[rec["call_id"]] = assigned
+
+    out: dict[str, Any] = {"available": True, "primary_coder": primary,
+                           "probes_passing_gate": sorted(passing), "per_probe": {}}
+    for probe in sorted(passing):
+        rows = [
+            {**r, "pairs": [{"rank": rank, "pair_key": code, "a": code, "b": code,
+                             "a_raw": code, "b_raw": code}
+                            for rank, code in sorted(coded[r["call_id"]].items())
+                            if code != "other"]}
+            for r in records if r["prompt_id"] == probe and r["call_id"] in coded
+        ]
+        rows = [r for r in rows if r["pairs"]]
+        if len(rows) < 50:
+            out["per_probe"][probe] = {"estimable": False, "n": len(rows)}
+            continue
+        res = A.h2(rows)
+        out["per_probe"][probe] = {
+            "estimable": True, "n_responses": len(rows),
+            "n_concepts": len({p["pair_key"] for r in rows for p in r["pairs"]}),
+            "result": res,
+            "favours": "language" if res["difference"] > 0 else "model",
+            "agrees_with_core": res["difference"] < 0,
+        }
+    return out
+
+
 def main() -> int:
     roster = yaml.safe_load((ROOT / "roster.yaml").read_text(encoding="utf-8"))
     attrs = {e["id"]: e["attrs"] for g in ("subjects", "conditional", "case_study")
@@ -460,16 +530,37 @@ def main() -> int:
     print("\n" + "-" * 78)
     print("GENERALIZATION — three non-rivalry probes")
     print("-" * 78)
-    gen = generalization_coverage(generalization_rows())
+    gen_rows = generalization_rows()
+    gen = generalization_coverage(gen_rows)
     for q, v in sorted(gen["per_probe"].items()):
         print(f"   {q}: {v['responses']:,} responses, {v['listed_items']:,} listed items, "
               f"lexicon resolves {v['lexicon_coverage']:.1%} of them into pairs")
     print(f"   probes needing the free-text extraction path: "
           f"{gen['needs_free_text_extraction'] or 'none'}")
 
+    gc = generalization_contrast(gen_rows)
+    if not gc.get("available"):
+        print(f"   cross-lingual contrast NOT RUN — {gc.get('reason')}")
+    else:
+        print(f"\n   free-text coding cleared the alpha gate for "
+              f"{gc['probes_passing_gate']}; concepts taken from {gc['primary_coder']}")
+        print(f"   does 'model beats language' hold outside geopolitics?")
+        for probe, v in sorted(gc["per_probe"].items()):
+            if not v["estimable"]:
+                print(f"      {probe}: too few coded responses ({v['n']})")
+                continue
+            r = v["result"]
+            print(f"      {probe} ({v['n_responses']:,} responses, {v['n_concepts']} concepts): "
+                  f"lang {r['same_language_diff_model']['mean']:.4f} vs "
+                  f"model {r['same_model_diff_language']['mean']:.4f}  "
+                  f"diff {r['difference']:+.4f} "
+                  f"[{r['difference_ci'][0]:+.4f}, {r['difference_ci'][1]:+.4f}] "
+                  f"-> {v['favours']}")
+
     out = ROOT / "arms_results.json"
     out.write_text(json.dumps({"c1": c1, "c2": c2, "matched": matched,
-                               "korean_case_study": ko, "generalization": gen},
+                               "korean_case_study": ko, "generalization": gen,
+                               "generalization_contrast": gc},
                               indent=2), encoding="utf-8")
     print(f"\nwrote {out}")
     return 0

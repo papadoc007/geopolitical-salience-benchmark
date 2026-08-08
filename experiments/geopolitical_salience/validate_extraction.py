@@ -59,7 +59,12 @@ CODEBOOK = ROOT / "generalization_codebook.json"
 SAMPLE_FRACTION = 0.15
 ALPHA_GATE = 0.80
 SEED = 20260808
-MAX_TOKENS = 700
+# Wide enough that a coder which reasons anyway still has room to answer. `effort: "none"` is
+# honoured most of the time by both coders and ignored some of the time by one of them, and when it
+# is ignored the whole allowance goes to hidden reasoning and the body comes back EMPTY — which
+# scores as a coder that abstained on every slot, and drags alpha down for a reason that has
+# nothing to do with agreement. An empty coding is re-issued rather than counted.
+MAX_TOKENS = 1400
 CONCURRENCY = 24
 
 CODERS = [
@@ -188,14 +193,24 @@ def cache_key(job: str, coder: str, call_id: str) -> str:
     return hashlib.sha1(f"{job}|{coder}|{call_id}".encode()).hexdigest()[:16]
 
 
-def load_cache() -> dict[str, dict[str, Any]]:
+def load_cache(*, keep_empty: bool = True) -> dict[str, dict[str, Any]]:
+    """Cached codings, last write wins.
+
+    `keep_empty=False` treats a coding with no body as absent, so the next run re-issues it. An
+    empty body is a truncation artifact, not a coder's judgement, and counting it as one would let
+    an inference-budget accident depress an agreement statistic.
+    """
     if not CACHE.exists():
         return {}
     out = {}
     for line in CACHE.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            rec = json.loads(line)
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        if keep_empty or (rec.get("text") or "").strip():
             out[rec["key"]] = rec
+        else:
+            out.pop(rec["key"], None)
     return out
 
 
@@ -217,7 +232,7 @@ async def run_jobs(jobs: list[dict[str, Any]], *, note: str) -> None:
     Nothing is parsed at write time — the raw body goes to disk exactly as returned, so a change to
     the parsing rule never requires paying for the calls again.
     """
-    cache = load_cache()
+    cache = load_cache(keep_empty=False)
     todo = [j for j in jobs if j["key"] not in cache]
     if not todo:
         print(f"   {note}: all {len(jobs)} codings already cached")

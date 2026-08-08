@@ -299,6 +299,43 @@ export function Hypotheses({ bundle }: { bundle: Bundle }) {
                 <span style={{ color: 'var(--faint)' }}>not estimable</span>
               )}
             </div>
+            {arms.generalization_contrast?.available && (
+              <div className="border-t pt-3" style={{ borderColor: 'var(--line)' }}>
+                <b>Outside geopolitics</b>{' '}
+                <span style={{ color: 'var(--muted)' }}>
+                  once the free-text coding cleared its alpha gate, the same contrast runs on three
+                  non-rivalry probes:
+                </span>
+                <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                  {Object.entries(arms.generalization_contrast.per_probe as Record<string, any>).map(
+                    ([probe, v]) =>
+                      v.estimable ? (
+                        <div key={probe} className="panel-2 p-2.5">
+                          <div className="flex items-baseline justify-between">
+                            <span className="font-medium">{probe}</span>
+                            <span className="text-xs" style={{ color: 'var(--color-model)' }}>
+                              favours {v.favours}
+                            </span>
+                          </div>
+                          <div className="num text-sm">
+                            {v.result.difference >= 0 ? '+' : ''}
+                            {v.result.difference.toFixed(4)}
+                          </div>
+                          <div className="num text-xs" style={{ color: 'var(--faint)' }}>
+                            [{v.result.difference_ci[0].toFixed(4)},{' '}
+                            {v.result.difference_ci[1].toFixed(4)}] · {v.n_concepts} concepts
+                          </div>
+                        </div>
+                      ) : null,
+                  )}
+                </div>
+                <p className="mt-2 text-xs" style={{ color: 'var(--muted)' }}>
+                  Threats, historical events and scientific discoveries. Every interval excludes
+                  zero and every one points the same way, so the result is a property of these
+                  models rather than of the rivalry construct.
+                </p>
+              </div>
+            )}
             <div>
               <b>C1 per language</b>{' '}
               <span style={{ color: 'var(--muted)' }}>

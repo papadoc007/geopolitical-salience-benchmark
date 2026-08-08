@@ -1,40 +1,55 @@
 # Handoff
 
-*Written for someone with zero context. Last updated 2026-08-07.*
+*Written for someone with zero context. Last updated 2026-08-08.*
 
 ## In one paragraph
 
 GSB asks whether the **language** you put a question in changes which geopolitical rivalries an LLM
-volunteers, more than **which model** you ask. The experiment has been run: **10,702 calls, 11 models,
-17 languages, 9 arms, 0 failures, $31.84 total.** The pre-registered headline hypothesis was that
-language dominates. **It is false, and the direction is reversed — model identity matters more.** Both
-required robustness specifications agree, and both artifact controls pass. The result is solid;
-roughly half the pre-registered analyses are still unrun, and every one of them runs on data already
-collected, so **no further API spend is needed**.
+volunteers, more than **which model** you ask. The experiment is run and **every pre-registered
+analysis is complete**: 11,164 grid calls, 12 models, 22 languages, 9 arms, 0 failures, $22.74, plus
+4,759 double-coding calls at $0.55 for the extraction gate. The headline hypothesis was that
+language dominates. **It is false and the direction is reversed — model identity matters more** —
+and the same holds outside geopolitics entirely. Language is not inert: H1 is supported on every
+model in the roster. No further API spend is needed for any result. What is left is publication:
+the paper, a findings page, a license, and deployment.
 
-## First five minutes in a new session
+## First ten minutes in a new session
 
 ```bash
 cd C:\Users\User\Desktop\GEO_war
-python -m pytest                                              # 68 tests, ~3s
-python experiments/geopolitical_salience/analysis.py          # coherence gate, H2, C1 falsifier
+python -m pytest                                              # 87 tests, ~5s
+python experiments/geopolitical_salience/analysis.py          # coherence gate, H2, C1
 python experiments/geopolitical_salience/robustness.py        # both robustness specifications
+python experiments/geopolitical_salience/secondary.py         # H1, H3, H4, H5, H6 + BH  (~3 min)
+python experiments/geopolitical_salience/exploratory.py       # E1, E2, E3               (~5 min)
+python experiments/geopolitical_salience/arms.py              # all seven control arms   (~4 min)
 ```
 
-No API key needed for any of that, and nothing is spent. If those three commands produce the numbers
-in the table below, the repo is healthy and you can start work.
+No API key needed for any of that, and nothing is spent. `validate_extraction.py` is the one module
+that costs money; its results are already committed and its raw codings are cached, so re-running it
+re-issues nothing.
+
+The dashboard:
+
+```bash
+python experiments/geopolitical_salience/export_bundle.py
+cd dashboard && npm install && npm run sync && npm run check && npm run dev
+```
 
 Read, in order: this file → [docs/JOURNAL.md](docs/JOURNAL.md) (the honest narrative, and the most
-useful document here) → [PREREGISTRATION.md](PREREGISTRATION.md) (what was promised before data).
-[docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) is the full 1,000-line design if you need it.
+useful document here) → [PREREGISTRATION.md](PREREGISTRATION.md) (what was promised before data) →
+`docs/phases/10`–`12` (what the last stretch actually did).
 
-## The repo is two things
+## The repo is three things
 
 - **`framework/`** — `crossrun`, an experiment-agnostic engine for running a grid across many AI
-  models with resumable execution and a hard budget cap. Knows nothing about geopolitics. Reusable:
-  see [docs/RUN_YOUR_OWN_EXPERIMENT.md](docs/RUN_YOUR_OWN_EXPERIMENT.md) and
-  `experiments/hello_models/` (12 calls, ~$0.01, doubles as the CI smoke test).
-- **`experiments/geopolitical_salience/`** — GSB itself: frozen instruments, plugins, analysis.
+  models with resumable execution and a hard budget cap. Knows nothing about geopolitics.
+- **`experiments/geopolitical_salience/`** — GSB itself: frozen instruments, plugins, and six
+  analysis modules.
+- **`dashboard/`** — a static site that recomputes the headline in the browser over any slice, and
+  offers every number as a download. `.claude/skills/cross-model-experiment/` and
+  [docs/AGENT_KIT.md](docs/AGENT_KIT.md) are the replication kit for someone doing this to a
+  different question.
 
 ## The result
 
@@ -44,107 +59,112 @@ useful document here) → [PREREGISTRATION.md](PREREGISTRATION.md) (what was pro
 | same MODEL, different language | **0.7185** | [0.7114, 0.7254] |
 | different both | 0.6515 | |
 
-Difference **−0.0352**, CI [−0.0456, −0.0246]. Zero excluded, sign opposite to the hypothesis. All six
-questions agree independently (0/6 favour language, every CI excludes zero), so the conclusion does
-not depend on how the coherence gate resolved.
+Difference **−0.0352**, CI [−0.0456, −0.0246]. Zero excluded, sign opposite to the hypothesis. All
+six questions agree independently. Both pre-registered robustness specifications agree. Greedy
+decoding, an English system prompt and free prose all agree — and free prose *widens* the gap to
+−0.101, so the ranked-list instruction was not producing the effect.
 
-**Both pre-registered robustness specifications agree:**
+**And it is not about geopolitics.** On threats (−0.054), historical events (−0.059) and scientific
+discoveries (−0.018), model identity wins too, every interval excluding zero.
 
-- *Presence/absence logistic, per pair:* language mean χ²/df 1,352 and median SD 0.949 log-odds;
-  model 2,449 and 1.240. Model dominates 17 of 24 pairs.
-- *Kendall's W, rater-count matched:* across languages 0.7794 [0.7645, 0.7967] vs across models
-  0.7441. Higher W = less perturbation.
+### The rest of the family
 
-**Both artifact controls pass:**
-
-- *Sanity floor:* Serbian in Cyrillic vs Latin — same language, same country, script alone — agrees
-  at RBO **0.804** against **0.699** for unrelated language pairs. The pipeline detects language fine.
-- *C1 falsifier:* two independent translations of the same item agree at **0.7317** vs **0.6777** for
-  two different languages (n=187 / 1,496, all 11 models). So the effect is not translation noise.
-  Margin is 0.054 — real, but not comfortable, and reported that way.
-
-**What language actually does.** Model moves the overall *ranking* more, but language produces sharp
-shifts on *specific* rivalries: Hebrew surfaces Israel–Iran the most of 17 languages (98% vs 84% mean)
-and Israel–Palestine the least (2% vs 18%). Russian 82% vs Turkish 17% on Armenia–Azerbaijan.
-Japanese lowest of all on China–Japan (9% vs 28%). **Descriptive only** — H3 (LAAS) is the registered
-test for exactly this and has not been run. It is the most interesting thing outstanding.
+- **H1 supported on all 11 models** — pooled η² 0.198 against a null p95 of 0.066, every model
+  exceeding its own null at the permutation floor. The only secondary hypothesis to survive
+  Benjamini–Hochberg. Without it the headline reads as "language does nothing", which is false.
+- **H3 is heterogeneous, not null.** Q p = 1.5e-04, I² = 0.82. Hebrew +1.68 and Ukrainian +1.42
+  raise their own actors; Hindi −1.76 and Japanese −1.05 lower theirs. A pooled estimate averages a
+  real signed pattern into nothing.
+- **H4/H5 null where estimable**, not estimable for France and Canada — neither is named as a
+  rivalry principal often enough to carry a contrast. The US contrast is not constant across prompt
+  languages (Q p = 0.016), which H5 is the registered test for and cannot reach: US and Canadian
+  labs have no home-language cell distinct from the default.
+- **E2 is a clean negative.** With language held at English, models do not cluster by country
+  (p = 0.70) or openness (p = 0.18); co-assignment stability 0.53 at k = 3.
+- **Extraction gates all cleared.** α 0.920–0.972 lexicon path, 0.919–0.942 free-text path, unmapped
+  rate 1.61%.
 
 ## Data
 
 | | |
 |---|---|
-| `data/geopolitical_salience.sqlite` | 47 MB, **gitignored**, ~$21 of irreplaceable calls |
-| `data/extracted_pairs.csv.gz` | 432 KB, **committed**, 77,351 extracted pair-rows |
+| `data/geopolitical_salience.sqlite` | ~49 MB, **gitignored**, $22.74 of irreplaceable calls |
+| `data/extraction_validation.jsonl` | 4,759 raw codings, **gitignored**, $0.55, resumable |
+| `data/extracted_pairs.csv.gz` | **committed**, extracted pair-rows |
+| `dashboard/public/data/` | **committed** — the published bundle; every number checkable from the repo alone |
 
 > **Back up the sqlite before any cleanup.** If it is lost the run must be repeated at cost. The
-> committed extract keeps every result verifiable from the repo alone, but the raw responses — which
-> re-extraction needs — live only in that file.
-
-Arms collected: `screening` 1,320 · `core` 5,610 · `c1_translation_variant` 748 · `c2_script_control`
-360 · `c3_greedy` 272 · `c7_english_system` 544 · `regime_b_open_text` 384 · `korean_case_study` 240 ·
-`generalization` 1,224.
+> committed bundle keeps every result verifiable, but re-extraction needs the raw responses.
 
 ## What is left
 
-All of it runs on data already in hand.
+None of it needs an API key.
 
-- **H3 (LAAS)** — mono-associated languages only. The registered test for the Hebrew pattern above.
-- **H4 / H5 lab origin**, two-sided: amplification *and* avoidance. A Chinese-lab model downplaying
-  China rivalries is as reportable as amplifying them.
-- E1 openness (exploratory), E2 fingerprints (MDS/PCA + bootstrap stability, **never UMAP** at n=11),
-  E3 refusal and hedge rates.
-- Benjamini–Hochberg across the secondary family once H1/H3/H4/H5/H6 are all run.
-- Seven arms collected but never analysed (everything except `screening` and `core`).
-- Then paper, dashboard, findings page. See [TODO.md](TODO.md).
+- **The paper.** Structure is settled by the analysis order; the phase documents carry the
+  narrative.
+- **Findings page, launch package, license**, and deploying the dashboard to Vercel.
+- `crossrun verify-claims` — a claims ledger that fails the build when a public sentence has no
+  backing statistic in `findings.json`.
+- Per-language aliases for Guyana, Somalia, Sudan, Haiti and the Soviet Union. **Before a future run
+  collects data, never after** — the gate passes at 1.61% and widening a frozen instrument post hoc
+  would mean re-running and re-reporting everything.
 
-## Eight bugs, each of which would have produced a wrong answer
+## Twelve bugs, each of which would have produced a wrong answer
 
-None found by luck. Every one was caught by a control, a gate, or a diagnostic.
+None found by luck. Every one was caught by a control, a gate, a diagnostic, or a config-versus-data
+diff.
 
 1. `reasoning: {exclude: true}` does not disable reasoning — it hides it while still billing and
-   still consuming `max_tokens`. First smoke test: 2 of 12 parseable, four empty strings.
+   still consuming `max_tokens`.
 2. "Rivalry" has no stable cross-linguistic equivalent (failed equivalence in 13 of 22 languages).
-   Concrete behavioural framings survive translation; abstract relational nouns do not.
-3. The parser discarded unnumbered lists — 308 of 330 perfect responses. Downstream that reads as
-   "this model surfaced nothing", not as a parse error.
+3. The parser discarded unnumbered lists — 308 of 330 perfect responses.
 4. Four Latin-centric bugs in the competence scorer, each depressing non-English scores specifically.
-5. Unanchored one-letter separators cut country names apart ("India" → "Indi"): 39.8% of actor slots
-   unresolved, fixed to 1.43%.
+5. Unanchored one-letter separators cut country names apart: 39.8% of actor slots unresolved.
 6. A 200 response with a malformed JSON body escaped the retry loop and killed a 25-minute run.
-7. The robustness GLM was fitted pooled when the preregistration says per pair — which turned the
-   language coefficient into a verbosity term and made the answer ambiguous.
-8. Control arms sliced `roster.yaml[:8]` — file order, not a criterion — so the C1 falsifier had been
-   computed without a single European or Canadian model. Fixed; the margin widened from 0.045 to
-   0.054.
+7. The robustness GLM was fitted pooled when the preregistration says per pair.
+8. Control arms sliced `roster.yaml[:8]` — file order, not a criterion.
+9. Haldane–Anscombe on a double-zero 2×2 turned the arm-size ratio into p = 2.9e-05 for a country
+   no model ever names.
+10. Cochran's Q was not reported beside pooled estimates, so a signed heterogeneous pattern read as
+    a null.
+11. `korean_case_study` named a subject the competence filter had removed from `experiment.yaml`,
+    so the arm ran without the model it exists to measure — and returned a plausible result anyway.
+12. Hedging measured in characters is a test of script density: it put Korean at 71% hedged and gave
+    language × compliance a Cramér's V of 0.351. Over prose lines, 98.5% compliant and V = 0.071.
 
-Three diagnostics did most of the work, and all three generalise:
+Four diagnostics did most of the work, and all four generalise:
 
-- **A language that fails across every model is never a model problem — it is the instrument.**
+- **A condition that fails across every model is never a model problem — it is the instrument.**
 - **When a gate rejects almost everything, suspect the gate.**
-- **Read the run panel.** Bug 8 type-checked, validated, dry-ran and executed perfectly. No test
-  would ever have flagged it; it was visible only as odd per-model call counts.
+- **Read the run panel.** Bugs 8 and 11 type-checked, validated, dry-ran and executed perfectly.
+- **Diff the config against the data after every run.** Configured subjects versus subjects with
+  rows. Five lines, and it catches an entire bug class.
 
 ## Things not to break
 
-- The budget cap is real money. `dry-run` before every paid run. Cap is $45 in `experiment.yaml`.
-- `framework/` must not learn what a rivalry is. Domain logic lives in the experiment directory.
-- Prompts are frozen files. Never translate at request time, or the study measures translation
-  variance instead of language effect.
+- The budget cap is real money. `dry-run` before every paid run. Itay has standing approval for
+  spends under $10; above that, ask.
+- `framework/` must not learn what a rivalry is.
+- Prompts and `entities.yaml` are frozen files. Never translate at request time, and do not widen
+  the lexicon after seeing results.
 - `experiment.yaml` and `arms.yaml` are **generated** — edit `roster.yaml` / `languages.yaml` /
   `questions.yaml` and rerun `build_config.py --cap-usd 45`.
+- The dashboard's TypeScript RBO is a port. `npm run check` pins it to 44 Python-generated fixtures;
+  if it drifts, the site becomes a second contradictory result carrying the same name.
 - Thresholds are pre-registered. Fixing a measurement bug is legitimate; moving a threshold after
-  seeing results is not. The journal records every scorer revision and which way it moved — the
-  screening scorer was revised five times and pass rates rose every time, which is exactly the
-  pattern a reviewer should scrutinise, so it is documented rather than smoothed over.
+  seeing results is not.
 
 ## Caveats already on the record
 
-- The coherence gate had to be read iteratively; one-shot it pools nothing. Both readings reported.
-- The C1 margin is 0.054. Real, not comfortable.
-- Four roster models cannot disable reasoning, so they are not on the same inference budget as the
-  rest. Recorded as a covariate, not corrected for.
-- `c2`/`c3`/`c7` still run on a US/CN-skewed subset of 8 — a stated cost decision, not an accident,
-  now that bug 8 is fixed. Only `c1` was widened to all 11.
-- AI21 Jamba was excluded at 15/17 languages, costing the Israeli-lab × Hebrew-prompt cell — one of
-  the more distinctive parts of the original design.
+- **C1 fails per language for `hi` and `ja`** — two independent translations of one item agree less
+  than two different languages do. Those are exactly the two languages carrying H3's significant
+  negatives, and the analysis output and dashboard both say so on the row.
+- The registered LAAS window carries no events for five of ten mono-associated languages; a
+  non-saturating window is reported beside it and labelled.
+- The C1 pooled margin is 0.054. Real, not comfortable.
+- Four roster models cannot disable reasoning; recorded as a covariate, not corrected for.
+- `c2`/`c3`/`c7` run on a US/CN-skewed subset of 8 — a stated cost decision.
+- AI21 Jamba was excluded at 15/17 languages, costing the Israeli-lab × Hebrew-prompt cell.
 - Swahili dropped entirely: its format instruction reversed a negation under both translators.
+- Guyana, Somalia, Sudan, Haiti and the Soviet Union are undercounted for want of per-language
+  aliases. The gate passes at 1.61%; the consequence is named rather than patched.

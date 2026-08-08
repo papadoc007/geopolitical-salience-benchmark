@@ -2,6 +2,70 @@
 
 Newest first.
 
+## 2026-08-08 — Phases 10-12: the study is complete
+
+### Added
+- `secondary.py` — H1, H3, H4, H5, H6 and the Benjamini-Hochberg gate over the family. H1 is
+  supported on all 11 models and is the only member to survive correction; H3 is null pooled with
+  significant heterogeneity, which is the actual finding.
+- `exploratory.py` — E1 openness, E2 fingerprints (MDS/PCA, bootstrap cluster stability, never
+  UMAP), E3 instrument non-compliance measured without a refusal lexicon.
+- `arms.py` — all seven control arms, each matched to the core grid on models, languages and
+  questions before anything is compared.
+- `validate_extraction.py` — the pre-registered Krippendorff gate on both coding paths, with a
+  closed codebook built from English responses only for the free-text path.
+- `export_bundle.py` — every result frozen into the five files the dashboard, the paper and a
+  stranger's re-analysis all read.
+- `dashboard/` — static Vite + React + TS site. The explorer recomputes the headline statistic in
+  the browser over any slice; on the full core grid it reproduces the paper exactly. Raw JSON
+  download for everything, including every call verbatim.
+- `.claude/skills/cross-model-experiment/` and `docs/AGENT_KIT.md` — the replication kit: a skill
+  Claude Code loads automatically, and a portable prompt for any other coding agent.
+- `docs/phases/10`, `11`, `12` and a journal entry covering the four new bugs.
+- 41 new tests (87 total), including a hand-computed Krippendorff alpha and a script-neutrality
+  test for the compliance metric.
+
+### Collected
+- 462 calls, $0.87 — tiers 7, 8 and 9 re-run so that `regime_b_open_text`, `generalization` and
+  `korean_case_study` match their configuration. Grid total: 11,164 calls, $22.74, zero failures.
+- 4,759 double-coding calls, $0.55 — the 15% extraction validation sample and the generalization
+  concept coding.
+
+### Found
+- **H1 supported on every model** (pooled eta2 0.198 vs null p95 0.066). Language does real work;
+  model identity does more. Without H1 the headline reads as "language does nothing".
+- **H3 is heterogeneous, not null** (Q p = 1.5e-04, I2 0.82). Hebrew +1.68 and Ukrainian +1.42
+  raise their own actors; Hindi -1.76 and Japanese -1.05 lower theirs.
+- **The result is not about geopolitics.** Once the free-text coding cleared its alpha gate, the
+  same contrast on threats, historical events and scientific discoveries favours model on all
+  three, every interval excluding zero.
+- **The Korean lab's model is genuinely distinct** (0.393 vs 0.248, p = 0.001) - the finding its
+  arm was built for and had been silently unable to produce.
+- **C1 fails per language for `hi` and `ja`**, the two languages carrying H3's significant
+  negatives. Reported inline on those rows rather than in a footnote.
+- **Every extraction gate cleared**: alpha 0.920-0.972 lexicon path, 0.919-0.942 free-text path,
+  unmapped rate 1.61%.
+
+### Fixed
+- **Bug 9** — Haldane-Anscombe on a double-zero 2x2 converts the arm-size ratio into an effect,
+  identically in every stratum. It produced p = 2.9e-05 for a country no model ever names. Such
+  strata are now dropped before pooling.
+- **Bug 10** — Cochran's Q was not reported beside pooled estimates, so a signed, significantly
+  heterogeneous pattern read as a null.
+- **Bug 11** — `korean_case_study` named a subject that the C10 filter had removed from
+  `experiment.yaml`, so the arm ran without the model it exists to measure and returned a plausible
+  result anyway. Case-study subjects now bypass the membership gate, which is what makes them case
+  studies. A config-versus-data diff is now part of the post-run routine.
+- **Bug 12** — hedging measured in characters is a test of script density: `"1. "` plus a newline
+  around a nine-character Korean item scored 0.31 "outside material", putting Korean at 71% hedged
+  and language x compliance at Cramer's V 0.351. Measured over prose lines, 98.5% compliant and
+  V = 0.071.
+- **Bug 1, fourth appearance** — hidden reasoning consumed the whole `max_tokens` allowance in the
+  codebook builder and intermittently in the coders, returning empty bodies that scored as coders
+  abstaining on every slot and depressed two alphas by ~0.07.
+- The export bundle counted responses with no parseable pair, putting every dashboard rate a
+  fraction of a percent below the paper's.
+
 ## 2026-08-07 — Phase 0: engine
 
 ### Added

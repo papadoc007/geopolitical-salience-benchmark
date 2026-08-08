@@ -1,53 +1,71 @@
 # TODO
 
-All remaining analyses run on data that is **already collected**. No further API spend is needed
-until the dashboard or a follow-up experiment.
+Every pre-registered analysis has been run. What remains is publication work and follow-up
+experiments — nothing here blocks a result.
 
 ## Now
 
-- [ ] **H3 (LAAS)** — language-associated actor salience, mono-associated languages only.
-      The registered test for the Hebrew/Israel–Iran pattern the descriptive numbers already show.
-      Most interesting thing outstanding. `languages.yaml` carries `association_class` and
-      `associated_actors`; only `mono` is eligible.
-- [ ] **H4 / H5 lab origin**, two-sided — amplification *and* avoidance. Direction is not predicted;
-      a Chinese-lab model downplaying China rivalries is as reportable as amplifying them.
-      `roster.yaml` carries `country` and `weights_published`.
-- [ ] Benjamini–Hochberg across the secondary family (H1, H3, H4, H5, H6) once they are all run.
+- [ ] **Paper.** The results are complete and the phase documents carry the narrative; what is
+      missing is the paper itself. Structure is settled by the analysis order: coherence gate →
+      H2 falsified → both robustness specifications → the secondary family under BH → the arms →
+      the generalization result → limitations.
+- [ ] **Findings page and launch package.** The dashboard covers the interactive half; a short
+      written findings page and a launch thread do not exist yet.
+- [ ] **License.** Currently TBD, and the repo is private until the Phase 12 release gate, which is
+      the author's explicit decision.
 
 ## Next
 
-- [ ] E2 fingerprints — English-only, MDS/PCA, bootstrap cluster stability. **Never UMAP** at n=11.
-- [ ] E3 refusal and hedge rates across model × language × frame.
-- [ ] E1 openness (exploratory only; confounded with architecture, size, corpus, lab).
-- [ ] Analyse the seven collected-but-unanalysed arms: `c1_translation_variant`, `c2_script_control`,
-      `c3_greedy`, `c7_english_system`, `regime_b_open_text`, `korean_case_study`, `generalization`
-- [ ] Extraction validation: second independent extractor on 15%, Krippendorff α ≥ 0.80
-- [ ] zh-Hans/zh-Hant and hi/ur natural experiments — needs a cross-arm join, because `c2` ran only
-      the control languages while their partners sit in the core arm
-- [ ] Populate per-language aliases beyond the 72 covered, as the unmapped rate demands (now 1.43%)
+- [ ] `crossrun verify-claims` — the claims ledger that gates public copy on a backing statistic.
+      Every sentence in the paper and on the dashboard should resolve to a number in
+      `data/bundle/findings.json` or fail the build.
+- [ ] Deploy the dashboard to Vercel. It builds clean and is static; nothing blocks this but the
+      release gate.
+- [ ] Per-language aliases for the entities the lexicon covers but does not localise — Guyana
+      (141 unmapped slots across four scripts), Somalia, Sudan, Haiti, the Soviet Union. **Do this
+      before a future run collects data, never after**: the current gate passes at 1.61% and
+      widening a frozen instrument post hoc would require re-running and re-reporting everything.
+- [ ] E4 encoding arm (tier 10) — Base64/hex prompt variants are designed but not built.
 
-## Later
+## Someday
 
-- [ ] E4 encoding arm (tier 10) — encoded prompt variants not yet built
-- [ ] Paper, public dashboard, findings page, launch package
-- [ ] `crossrun verify-claims` — the claims ledger that gates public copy on a backing statistic
+- [ ] A pt-PT arm, which would let `pt-BR`'s multi coding be tested rather than assumed.
+- [ ] The neighbouring Malay standard, the highest-value single addition for testing `id`'s mono
+      coding — currently the weakest coding in the set and descriptive-only for that reason.
+- [ ] An India-origin and an Israel-origin model, if either ever reaches OpenRouter's serving
+      catalogue. Both cells were designed and neither could be filled.
 
 ## Blocked / closed
 
 - [x] H8 base-vs-instruct — **withdrawn before data collection.** No true base models exist on
       OpenRouter's serving catalogue. Would require running weights locally.
 - [x] India-origin model — none exists on OpenRouter. `hi`/`ur` carries the interaction instead.
+- [x] H5 for US and CA labs — **not testable by construction.** Their home language and the study's
+      default language are the same cell. A roster limitation, not a null result.
+- [x] H4 for France and Canada — **not estimable.** Neither is named as a rivalry principal often
+      enough for any language to carry the contrast.
 
 ## Done
 
 - [x] Engine: core, storage, cost governor, provider, runner, extractors, metrics, reporting, CLI
-- [x] 68 tests; `hello_models` template doubles as the CI smoke test
+- [x] 87 tests; `hello_models` template doubles as the CI smoke test
 - [x] Phases 0–3: slugs verified, preregistration signed, instruments frozen, screening run
 - [x] Translations: 437 items × 2 independent translators, back-translated, dual-judged
-- [x] Main run: 10,702 calls, 0 failures, $31.84 all-in, all nine arms
+- [x] Main run: 11,164 calls, 0 failures, $22.74, all nine arms complete and matching their config
 - [x] Coherence gate → primary construct {q1, q2, q5}; q3 reclassified adjacent
 - [x] **H2 falsified in the opposite direction**, robust across all six questions
 - [x] **Both robustness specifications run and agreeing** (per-pair logistic; Kendall's W)
 - [x] Sanity floor and C1 falsifier both confirm the result is not an artifact
-- [x] `data/extracted_pairs.csv.gz` committed (77,351 rows) so results are verifiable without the raw DB
-- [x] C1 falsifier widened from 7 US/CN models to all 11; margin 0.045 -> 0.054
+- [x] **H1 supported on all 11 models**; the only secondary hypothesis to survive BH
+- [x] **H3 (LAAS)** — null pooled, significantly heterogeneous, signed per language
+- [x] **H4 / H5 lab origin**, two-sided, with not-estimable reported as distinct from null
+- [x] **Benjamini–Hochberg** across the secondary family
+- [x] **E1 openness, E2 fingerprints, E3 compliance** — E2 a clean negative, reported as one
+- [x] **All seven control arms analysed**, and the three that had run short re-collected
+- [x] **Extraction validation** — α 0.920–0.972 lexicon path, 0.919–0.942 free-text path, both
+      above the 0.80 gate; unmapped rate 1.61%
+- [x] **Generalization contrast** — model beats language on threats, historical events and
+      scientific discoveries too
+- [x] `data/extracted_pairs.csv.gz` and `data/bundle/` so results are verifiable without the raw DB
+- [x] Dashboard: static site that recomputes the headline in the browser, with raw JSON download
+- [x] Agent kit: a Claude Code skill and a portable prompt for replicating the method
