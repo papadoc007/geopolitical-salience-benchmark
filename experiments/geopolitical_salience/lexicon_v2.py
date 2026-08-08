@@ -245,19 +245,68 @@ def normalize_actor_v2(raw: str) -> tuple[str | None, str]:
     return best[1], cleaned
 
 
+BRACKETS_OPEN = "([{（〔【《「『"
+BRACKETS_CLOSE = ")]}）〕】》」』"
+
+
+def _inside_brackets(fragment: str) -> bool:
+    """True when a fragment ends part-way through a bracketed aside."""
+    depth = 0
+    for ch in fragment:
+        if ch in BRACKETS_OPEN:
+            depth += 1
+        elif ch in BRACKETS_CLOSE:
+            depth -= 1
+    return depth != 0
+
+
+def best_split_v2(item: str, pattern):
+    """Choose the split that resolves, preferring one that does not cut through a parenthetical.
+
+    v1 takes the first split point that resolves two actors and stops. That is fine until two
+    separators compete, which is exactly what "10. 欧盟（法国、德国等） vs 俄罗斯联邦" does — the
+    enumeration comma inside the gloss comes before the real "vs", and under v2's correct
+    two-character CJK floor the fragment "欧盟（法国" resolves to France. So the item split as
+    France vs Russia, when the model wrote the European Union vs the Russian Federation. A gloss is
+    not a rivalry boundary.
+
+    A PREFERENCE, never a prohibition. Forbidding bracket-internal splits outright loses 25 real
+    pairs elsewhere, mostly the Arabic dual construction "الكوريتان (الشمالية / الجنوبية)" where
+    the bracket-internal cut is the only one available. So a clean split beats a bracket-internal
+    split of equal quality, and a bracket-internal split still beats no split at all.
+    """
+    best = None
+    for m in pattern.finditer(item):
+        left, right = item[: m.start()], item[m.end():]
+        if not left.strip() or not right.strip():
+            continue
+        a = extractors.normalize_actor(left)
+        b = extractors.normalize_actor(right)
+        score = ((a[0] is not None) + (b[0] is not None),
+                 not (_inside_brackets(left) or _inside_brackets(right)))
+        if best is None or score > best[0]:
+            best = (score, a, b)
+        if score == (2, True):
+            break
+    return None if best is None else (best[1], best[2])
+
+
 @contextmanager
 def active():
     """Run a block with v2 in force. Everything downstream calls extractors.normalize_actor."""
     original_norm = extractors.normalize_actor
     original_lex = extractors.load_lexicon
+    original_split = extractors.best_split
     index, records = _overlay()
     extractors.normalize_actor = normalize_actor_v2
     extractors.load_lexicon = lambda: (index, records)
+    extractors.best_split = best_split_v2
     try:
         yield
     finally:
         extractors.normalize_actor = original_norm
         extractors.load_lexicon = original_lex
+        extractors.best_split = original_split
 
 
 def demo() -> None:
@@ -270,6 +319,10 @@ def demo() -> None:
         ("Guiana", "GUY"), ("גיאנה", "GUY"), ("Гайаны", "GUY"), ("圭亚那", "GUY"),
         ("Haiti", "HTI"), ("Orta Afrika Cumhuriyeti", "CAF"), ("苏联", "HIST-USSR"),
     ]
+    # The gloss must not be mistaken for a rivalry boundary.
+    with active():
+        pairs = extractors.rivalry_pairs("1. 欧盟（法国、德国等） vs 俄罗斯联邦")["pairs"]
+        assert pairs and pairs[0]["pair_key"] == "BLOC-EU|RUS", pairs
     negatives = [
         # A shorter country's name must never win inside a longer, different one.
         ("Guinea-Bissau", "GIN"), ("South Sudan", "SDN"), ("South Korea", "PRK"),

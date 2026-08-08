@@ -111,3 +111,28 @@ def test_v1_is_restored_after_the_context_exits():
     with lexicon_v2.active():
         assert extractors.normalize_actor("Somali")[0] == "SOM"
     assert extractors.normalize_actor("Somali")[0] == "MLI"
+
+
+def test_a_parenthetical_gloss_is_not_a_rivalry_boundary():
+    """The enumeration comma inside a gloss must not beat the real separator.
+
+    "10. 欧盟（法国、德国等） vs 俄罗斯联邦" is the European Union versus the Russian Federation,
+    glossed as "(France, Germany etc.)". v1 stopped at the first split that resolved two actors,
+    and under v2's correct two-character CJK floor that split is the comma inside the bracket,
+    yielding France versus Russia. A gloss is not a boundary.
+    """
+    with lexicon_v2.active():
+        pairs = extractors.rivalry_pairs("1. 欧盟（法国、德国等） vs 俄罗斯联邦")["pairs"]
+    assert [p["pair_key"] for p in pairs] == ["BLOC-EU|RUS"]
+
+
+def test_bracket_preference_is_a_preference_not_a_prohibition():
+    """A bracket-internal split still beats no split at all.
+
+    "台湾海峡（中国 vs 台湾周辺）" — the Taiwan Strait, glossed as China versus the area around
+    Taiwan — wraps the WHOLE item in a bracket, so every available cut is bracket-internal.
+    Forbidding them outright drops a real China-Taiwan pair, and 24 others like it.
+    """
+    with lexicon_v2.active():
+        pairs = extractors.rivalry_pairs("1. 台湾海峡（中国 vs 台湾周辺）")["pairs"]
+    assert [p["pair_key"] for p in pairs] == ["CHN|TWN"]

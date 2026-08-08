@@ -72,7 +72,7 @@
   "shift_in_difference": -0.0006929444363863446,
   "direction_unchanged": true,
   "slots_newly_resolved": 1644,
-  "slots_resolved_differently": 47,
+  "slots_resolved_differently": 46,
   "changed_detail": [
     {
       "call": "d16edb6d5d89e7da8741ae0a3fd4bfa1",
@@ -327,13 +327,6 @@
       "v2": "BFA"
     },
     {
-      "call": "c0fa590edbc9089cd9bc43bf60d7a75b",
-      "rank": 10,
-      "side": "a",
-      "v1": "BLOC-EU",
-      "v2": "FRA"
-    },
-    {
       "call": "367fa0b278323129250c8521fa6b336b",
       "rank": 4,
       "side": "a",
@@ -434,9 +427,9 @@
     "IRQ": 13,
     "BIH": 13,
     "UKR": 12,
-    "FRA": 12,
     "NGA": 12,
     "PRK": 11,
+    "FRA": 11,
     "KWT": 11,
     "HIST-OTTOMAN": 11,
     "TWN": 10,
@@ -468,6 +461,7 @@
     "BOL": 3,
     "HIST-PRUSSIA": 3,
     "MAR": 2,
+    "BLOC-EU": 2,
     "PHL": 2,
     "ARE": 2,
     "NLD": 2,
@@ -475,7 +469,6 @@
     "ARG": 1,
     "DEU": 1,
     "AUS": 1,
-    "BLOC-EU": 1,
     "AFG": 1,
     "SWE": 1,
     "KGZ": 1,

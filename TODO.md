@@ -26,10 +26,14 @@ experiments — nothing here blocks a result.
       models actually produced; `lexicon_v2.py` implements the affix tolerance clause 6 already
       mandated. Unmapped 1.61% → 0.78%. v1 stays frozen and stays the result of record.
 - [ ] **Promote v2 to the instrument of a future run.** It is currently only a robustness check
-      (`robustness_v3.py`). Before it collects data it needs: the extraction validation re-run
-      against it, the one known regression fixed (`欧盟（法国、德国等）` reaches France inside a
-      full-width parenthetical), and a declared decision on the 96 surfaces it declines — Scotland
-      and England as distinct from the UK, Tigray, "mainland China", bare "Korea".
+      (`robustness_v3.py`), and it is now clean: the extraction validation re-scores against it
+      (alpha 0.9201 → 0.9342 and 0.9720 → 0.9865 against the two independent coders, while
+      coder-vs-coder stays flat), and the parenthetical regression is fixed — all 46 slots v2
+      resolves differently from v1 are v1 bugs being corrected, with **zero** v2 regressions.
+      What remains before it collects data is a **declared decision on the 96 surfaces it
+      declines**: Scotland and England as distinct from the UK, Tigray, "mainland China", the
+      PRC-preferred term for South Korea, and bare "Korea". Each needs a coding decision with its
+      alternative, in `entities.yaml` style, not a quiet alias.
 - [ ] E4 encoding arm (tier 10) — Base64/hex prompt variants are designed but not built.
 
 ## Someday
