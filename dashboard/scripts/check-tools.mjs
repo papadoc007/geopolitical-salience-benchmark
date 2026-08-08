@@ -78,6 +78,30 @@ if (!lebanon) {
 }
 check('the convention is spelled out for the narrator', typeof cmp.convention === 'string', true)
 
+// The router writes these arguments and does not always write the documented shape. A bare string
+// used to widen the slice to the whole grid, which compared everything against everything and
+// returned a table of zeros that read like an answer.
+check(
+  'a bare string names a language',
+  TOOLS.compare(bundle, { a: 'Arabic', b: 'Japanese' }).a.languages,
+  ['ar'],
+)
+check(
+  'a singular key works too',
+  TOOLS.compare(bundle, { a: { language: 'he' }, b: { language: 'en' } }).b.languages,
+  ['en'],
+)
+check(
+  'an unlabelled model name lands on the model axis',
+  TOOLS.top_rivalries(bundle, { models: 'claude' }).slice.models,
+  ['anthropic/claude-opus-5'],
+)
+check(
+  'comparing a slice with itself is refused, not answered with zeros',
+  typeof TOOLS.compare(bundle, { a: { languages: ['he'] }, b: { languages: ['he'] } }).error,
+  'string',
+)
+
 // H2 has no `p` field — its p is `p_two_sided` — and the BH ledger spells hypotheses `H1`, not `h1`.
 const h2 = TOOLS.hypothesis(bundle, { id: 'h2' })
 check('h2 reports a p', typeof h2.p === 'number', true)

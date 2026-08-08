@@ -80,21 +80,50 @@ function resolve(levels: string[], names: string[] | undefined, extra?: (i: numb
   return hit.size ? [...hit].sort((a, b) => a - b) : null
 }
 
-function sliceFilter(bundle: Bundle, slice: Slice | undefined): Filter {
+/**
+ * A language model writes the arguments, and it does not always write the shape asked for: `"Arabic"`
+ * and `{language: "ar"}` turn up as often as `{languages: ["ar"]}`. Taking those literally silently
+ * widened the slice to the whole grid, which is the worst possible failure — a comparison of
+ * everything against everything looks like a real answer. Normalise first, then resolve.
+ */
+function normalizeSlice(slice: unknown): { languages?: string[]; models?: string[]; loose?: string[] } {
+  if (slice == null) return {}
+  const list = (v: unknown): string[] | undefined =>
+    typeof v === 'string' ? [v] : Array.isArray(v) ? v.filter((x) => typeof x === 'string') : undefined
+  if (typeof slice === 'string') return { loose: [slice] }
+  if (Array.isArray(slice)) return { loose: list(slice) }
+  const s = slice as Record<string, unknown>
+  return {
+    languages: list(s.languages ?? s.language),
+    models: list(s.models ?? s.model ?? s.subject ?? s.subjects),
+    loose: list(s.name ?? s.value),
+  }
+}
+
+function sliceFilter(bundle: Bundle, slice: unknown): Filter {
   const base = baseFilter(bundle)
   const idx = bundle.salience.index
   const langNames = bundle.meta.languages
-  const languages = resolve(idx.languages, slice?.languages, (i) => {
-    const code = idx.languages[i]
-    return langNames.find((l) => l.code === code)?.name ?? ''
-  })
-  const models = resolve(idx.models, slice?.models)
+  const { languages: wantLang, models: wantModel, loose } = normalizeSlice(slice)
+  const asLanguage = (names: string[] | undefined) =>
+    resolve(idx.languages, names, (i) => langNames.find((l) => l.code === idx.languages[i])?.name ?? '')
+
+  let languages = asLanguage(wantLang)
+  let models = resolve(idx.models, wantModel)
+  // An unlabelled term is whichever dimension it actually names.
+  if (loose?.length) {
+    languages = languages ?? asLanguage(loose)
+    if (!languages) models = models ?? resolve(idx.models, loose)
+  }
   return {
     ...base,
     languages: languages ?? base.languages,
     models: models ?? base.models,
   }
 }
+
+const sameFilter = (a: Filter, b: Filter) =>
+  a.languages.join() === b.languages.join() && a.models.join() === b.models.join()
 
 const describe = (bundle: Bundle, f: Filter) => ({
   languages: f.languages.map((i) => bundle.salience.index.languages[i]),
@@ -131,9 +160,15 @@ export const TOOLS = {
     }
   },
 
-  compare(bundle: Bundle, args: { a?: Slice; b?: Slice; n?: number }) {
+  compare(bundle: Bundle, args: { a?: unknown; b?: unknown; n?: number }) {
     const a = sliceFilter(bundle, args.a)
     const b = sliceFilter(bundle, args.b)
+    if (sameFilter(a, b)) {
+      return {
+        error:
+          'both sides of the comparison resolved to the same slice, so every difference would be zero. Name two different languages or two different models.',
+      }
+    }
     const { rows, nA, nB } = deltas(bundle.salience, bundle.pairs, a, b)
     const describeSlice = (f: typeof a) => {
       const d = describe(bundle, f)
