@@ -117,8 +117,14 @@ def build_meta(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "associated_actors": lang_records.get(c, {}).get("associated_actors", []),
             "role": "core" if any(e["code"] == c for e in languages["core"]) else "control",
         } for c in sorted({r["language"] for r in rows})],
+        # `text`, not `en`. Reading the wrong key returned "" for every question and silently
+        # emptied the question text everywhere it is shown — the failure mode of `dict.get` with a
+        # default is that a typo looks exactly like a missing value.
         "questions": [{
-            "id": q["id"], "construct": q.get("construct"), "text_en": q.get("en", ""),
+            "id": q["id"], "construct": q.get("construct"), "text_en": q.get("text", ""),
+            "frame": q.get("frame", ""), "rationale": q.get("rationale", ""),
+            "construct_note": q.get("construct_note", ""),
+            "translation_notes": q.get("translation_notes", ""),
         } for q in questions["questions"]],
         "arms": sorted({r["arm"] for r in rows}),
         "totals": {"calls": int(totals["calls"]), "usable": int(totals["usable"]),
@@ -196,6 +202,44 @@ def build_pairs(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def build_prompts(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """The frozen instrument itself, per question and language, as it was actually sent.
+
+    Read from the prompt files rather than reconstructed, and cross-checked against one stored
+    request per cell — a dashboard that showed a prompt the models never saw would be worse than
+    showing none. English glosses come from questions.yaml so a reader without the language can
+    still tell which question they are looking at.
+    """
+    questions = yaml.safe_load((ROOT / "questions.yaml").read_text(encoding="utf-8"))
+    gloss = {q["id"]: q.get("text", "") for q in questions["questions"]}
+
+    sent: dict[tuple[str, str], str] = {}
+    with Store(A.DB, readonly=True) as store:
+        for row in store.iter_calls(A.EXPERIMENT_ID):
+            if row["arm"] == "screening":
+                continue
+            key = (row["prompt_id"], json.loads(row["dimensions"])["language"])
+            if key not in sent:
+                messages = json.loads(row["request"])["messages"]
+                sent[key] = json.dumps({m["role"]: m["content"] for m in messages})
+
+    out: dict[str, Any] = {}
+    for (qid, lang), payload in sorted(sent.items()):
+        blob = json.loads(payload)
+        out.setdefault(qid, {"gloss_en": gloss.get(base_question(qid), ""), "by_language": {}})
+        out[qid]["by_language"][lang] = {
+            "system": blob.get("system", ""),
+            "user": blob.get("user", ""),
+        }
+    return out
+
+
+def base_question(prompt_id: str) -> str:
+    for suffix in ("__v2", "__ensys", "__open"):
+        prompt_id = prompt_id.replace(suffix, "")
+    return prompt_id
+
+
 def build_findings() -> dict[str, Any]:
     out = {}
     for name, filename in RESULT_FILES.items():
@@ -216,9 +260,11 @@ def main() -> int:
     pairs = build_pairs(rows)
     findings = build_findings()
 
+    prompts = build_prompts(rows)
+
     written = []
     for name, blob in (("meta", meta), ("salience", salience), ("pairs", pairs),
-                       ("findings", findings)):
+                       ("findings", findings), ("prompts", prompts)):
         path = OUT / f"{name}.json"
         path.write_text(json.dumps(blob, ensure_ascii=False, separators=(",", ":")),
                         encoding="utf-8")

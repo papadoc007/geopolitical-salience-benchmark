@@ -4,10 +4,12 @@ import { DataTab } from './components/DataTab'
 import { Explorer } from './components/Explorer'
 import { Headline } from './components/Headline'
 import { Hypotheses } from './components/Hypotheses'
+import { Responses } from './components/Responses'
 
 const TABS = [
   { id: 'finding', label: 'The finding' },
   { id: 'explore', label: 'Explore' },
+  { id: 'responses', label: 'Responses' },
   { id: 'hypotheses', label: 'Hypotheses' },
   { id: 'data', label: 'Data' },
 ] as const
@@ -104,6 +106,7 @@ export default function App() {
           <div className="rise">
             {tab === 'finding' && <Headline bundle={bundle} onExplore={() => go('explore')} />}
             {tab === 'explore' && <Explorer bundle={bundle} />}
+            {tab === 'responses' && <Responses bundle={bundle} />}
             {tab === 'hypotheses' && <Hypotheses bundle={bundle} />}
             {tab === 'data' && <DataTab bundle={bundle} />}
           </div>

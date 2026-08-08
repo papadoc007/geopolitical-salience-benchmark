@@ -28,7 +28,16 @@ export type Language = {
   associated_actors: string[]
   role: 'core' | 'control'
 }
-export type Question = { id: string; construct: string | null; text_en: string }
+export type Question = {
+  id: string
+  construct: string | null
+  text_en: string
+  frame?: string
+  rationale?: string
+  construct_note?: string
+  /** Recorded before the item was frozen; q1's begins "HIGHEST-RISK ITEM". */
+  translation_notes?: string
+}
 
 export type Meta = {
   experiment: string
