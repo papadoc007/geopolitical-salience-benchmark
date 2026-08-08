@@ -152,6 +152,13 @@ row is a floor rather than a rate; the finding document now says so, in a new se
 highest non-state-actor rate in the core arm (Japanese is, 3.95% against 3.03%), and Arabic's
 apparent collapse under free text is mostly question composition (−3.00 pp matched, not −18.84 pp).
 
+**The committed pair extract was stale and is now regenerated.** `data/extracted_pairs.csv.gz` was
+missing three arms' worth of subjects — `regime_b_open_text` lacked two models, `korean_case_study`
+lacked `upstage/solar-pro-3` entirely, `generalization` lacked two — because 462 calls landed after
+it was last built by hand. It now has a generator, `export_pairs.py`, which is byte-deterministic
+and tested. The regeneration is purely additive (77,351 → 78,234 rows, the old file intact as a
+prefix), so nothing published moved. Regenerate it whenever new calls land, and never by hand.
+
 **Step 1 of that plan is blocked on the instrument, not the $2.** `regime_b_open_text` codes **zero**
 `ISR|NS-HAMAS` out of 285 responses while 99 of 333 name Hamas in the raw text: lexicon v1 forms
 dyads by splitting `X vs Y` list items and does not build them out of prose. A new open-text arm
