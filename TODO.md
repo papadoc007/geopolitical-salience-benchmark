@@ -11,8 +11,9 @@ experiments — nothing here blocks a result.
       the generalization result → limitations.
 - [ ] **Findings page and launch package.** The dashboard covers the interactive half; a short
       written findings page and a launch thread do not exist yet.
-- [ ] **Appendix: three open coding questions, declared.** Five minutes of writing, and it is the
-      difference between a reported limitation and a hole a reviewer finds. See the v2 item below.
+- [x] **Appendix: three open coding questions, declared.** `appendix/C_entity_coding.md` — the
+      decisions taken with their alternatives and sensitivity re-analyses, then the three open
+      questions with counts and options. 86 slots, 0.079%, all unmapped under the lexicon of record.
 - [ ] **License.** Currently TBD, and the repo is private until the Phase 12 release gate, which is
       the author's explicit decision.
 
@@ -32,8 +33,13 @@ experiments — nothing here blocks a result.
       **zero** regressions. The one remaining item is a **declared coding decision on three
       topics**, worth 93 slots = 0.085% of all actor slots:
       Scotland/England as distinct from the UK (39), Tigray as region vs armed movement (36), and
-      the two framing-loaded terms `中国大陆` / `南朝鲜` (11). Bare "Korea" needs nothing — the
-      unmapped-with-review rule in `entities.yaml` is working as written.
+      the two framing-loaded terms `中国大陆` / `南朝鲜` (11) — 86 slots, now declared in
+      `appendix/C_entity_coding.md`. Bare "Korea" needs nothing — the unmapped-with-review rule in
+      `entities.yaml` is working as written.
+      **Defect found 2026-08-08:** v2 declines the framing terms in `declined` but its affix
+      tolerance resolves them anyway — `中国大陆`→`CHN` and `南朝鲜`→`PRK`, the latter simply wrong
+      (the term names South Korea). Declined surfaces must be exempt from affix stripping, not just
+      absent from the alias table. Nothing published is affected; v2 has never collected data.
       **Measured as NOT blocking** (2026-08-08): v2 affects nothing published, since v1 is the
       result of record. Decide these when scoping the next run, in the same session as languages
       and models — or sooner if that run's question touches the UK, the Horn of Africa, or China
