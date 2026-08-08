@@ -120,6 +120,14 @@ Lifting the format multiplies non-state actors by one to two orders of magnitude
 Regime B column is itself a **lower bound** twice over: the extractor caps at the first ten ranked
 items, and it only emits a pair when both sides resolve.
 
+> Reproduce this table from `dashboard/public/data/raw.json.gz`, which is committed and carries
+> every response including the ones that yielded no pair. `data/extracted_pairs.csv.gz` cannot
+> reproduce it: a response with no resolvable pair leaves no row there, so the denominator is
+> "responses that produced a pair" rather than "responses". Also note that `regime_b_open_text`
+> truncates at **29.4%** (141 of 480 calls) against ≤2.8% in every other arm — that arm discards
+> nearly a third of itself before analysis begins, which is a further reason not to read its
+> absolute rates as precise.
+
 Three things follow, and two of them correct the plan that asked for this.
 
 1. **The floor is real, and it is the dominant fact about that row.** `Israel–Hamas 5.5%` in Hebrew

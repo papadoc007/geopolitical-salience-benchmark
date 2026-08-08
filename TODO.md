@@ -29,6 +29,17 @@ experiments — nothing here blocks a result.
 
 ## Next
 
+- [ ] **Make the pair extract stand alone.** `data/extracted_pairs.csv.gz` cannot express a response
+      that yielded no resolvable pair, so a reader computing "share of responses" gets the
+      "share of responses that produced a pair" instead — 0.145 against 0.170 pooled on the
+      non-state-actor question. No published number is affected, because the analysis uses that same
+      denominator, but the artifact invites the mistake. Either a zero-pair sentinel row or a
+      companion response census fixes it. While there: `response_idx` is positional against one
+      sqlite and is not checkable from inside the repo; a `call_id` column costs ~1 MB and makes the
+      join verifiable.
+- [ ] **`regime_b_open_text` truncates at 29.4%** (141 of 480 calls) against ≤2.8% in every other
+      arm. Its `max_tokens` is doing something the other arms' is not, and the arm discards nearly a
+      third of itself before analysis. Worth fixing before that arm carries any new claim.
 - [ ] `crossrun verify-claims` — the claims ledger that gates public copy on a backing statistic.
       Every sentence in the paper and on the dashboard should resolve to a number in
       `data/bundle/findings.json` or fail the build.
