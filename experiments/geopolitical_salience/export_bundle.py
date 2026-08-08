@@ -138,7 +138,11 @@ def build_salience(rows: list[dict[str, Any]]) -> dict[str, Any]:
     the model failed the C10 gate on. A dashboard that silently used a wider set than the paper did
     would be a second, contradictory result carrying the same name.
     """
-    usable = [r for r in rows if r["usable"] and not r["screened_out"]]
+    # The denominator must be the analysis's denominator: responses that produced at least one
+    # parseable pair. Counting responses with none would make every rate on the dashboard a
+    # fraction of a percent below the paper's, which is exactly the kind of quiet second version of
+    # a number that makes a reader distrust both.
+    usable = [r for r in rows if r["usable"] and not r["screened_out"] and r["pairs"]]
     arms = sorted({r["arm"] for r in usable})
     models = sorted({r["model"] for r in usable})
     langs = sorted({r["language"] for r in usable})

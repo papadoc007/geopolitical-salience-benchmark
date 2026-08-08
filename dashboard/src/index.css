@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+/*
+ * Two colours carry the whole argument and are never used for anything else:
+ * LANGUAGE is cyan, MODEL is amber. Every chart, chip, legend and table cell on the site obeys it,
+ * so a reader who learns it once at the top can read any figure below without a legend.
+ */
+@theme {
+  --color-ink-950: #07090c;
+  --color-ink-900: #0b0e13;
+  --color-ink-850: #10141b;
+  --color-ink-800: #161b24;
+  --color-ink-700: #222936;
+  --color-ink-600: #333c4d;
+  --color-ink-400: #6b7688;
+  --color-ink-300: #98a3b5;
+  --color-ink-200: #c3cbd8;
+  --color-ink-100: #e6eaf1;
+
+  --color-language: #35c4bd;
+  --color-language-soft: #35c4bd26;
+  --color-model: #e0a33c;
+  --color-model-soft: #e0a33c26;
+  --color-warn: #e8705a;
+  --color-good: #6fc27a;
+
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+}
+
+:root {
+  --page: var(--color-ink-950);
+  --panel: var(--color-ink-900);
+  --panel-2: var(--color-ink-850);
+  --line: var(--color-ink-700);
+  --text: var(--color-ink-100);
+  --muted: var(--color-ink-300);
+  --faint: var(--color-ink-400);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --page: #f7f5f1;
+  --panel: #ffffff;
+  --panel-2: #f1efe9;
+  --line: #ded9d0;
+  --text: #14171d;
+  --muted: #4d5666;
+  --faint: #6f7889;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+::selection {
+  background: var(--color-language);
+  color: #04100f;
+}
+
+/* A hairline that survives both themes without a Tailwind opacity dance. */
+.rule {
+  border-color: var(--line);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.panel-2 {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.scrollbox {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.scrollbox::-webkit-scrollbar {
+  height: 9px;
+  width: 9px;
+}
+.scrollbox::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
