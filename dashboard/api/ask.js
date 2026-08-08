@@ -38,6 +38,7 @@ function rateLimited(ip) {
 const SYSTEM_ROUTE = `You route a reader's question about the GSB benchmark to exactly one tool.
 Reply with JSON only: {"tool": "<name>", "args": {...}} — or {"tool": null, "why": "<one short sentence>"} if no tool fits.
 Language names and model names may be written any way; pass them through as the reader wrote them.
+If the question sets two languages or two models against each other — "X or Y", "more in X than in Y", "what changes between X and Y" — use compare, with X in a and Y in b. Putting both into one slice answers a different question than the one asked.
 Tools:
 %CATALOGUE%`
 
