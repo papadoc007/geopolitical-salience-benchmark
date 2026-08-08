@@ -15,7 +15,14 @@ model in the roster. **No further API spend is needed for anything.**
 **It is published.** The repository is public, the code is MIT and the data is CC BY 4.0, and the
 dashboard is live at <https://gsb-puce.vercel.app> — including an `Ask` tab where a reader asks a
 question in their own words and a model picks one query from a fixed catalogue, with every figure
-computed in their own browser. What is left is the paper and the launch package.
+computed in their own browser and rendered as the table it came from. What is left is the paper and
+the launch package.
+
+**One caveat on the Ask tab.** It runs on Vercel AI Gateway credits, and the account is on the free
+tier, which rate-limits `minimax/minimax-m3` and refuses some other models outright. When that
+happens the tab degrades to running the same queries locally and says so — no answer is ever lost,
+only its prose. To remove the limit: top up AI Gateway credits, or add a provider key under BYOK in
+the Vercel dashboard so the account's own MiniMax balance is used. Neither can be done from the CLI.
 
 ## First ten minutes
 
@@ -137,6 +144,18 @@ touches the UK, the Horn of Africa or China directly.
 `中国大陆` and `南朝鲜` and maps them to `CHN` and `PRK` — the second one is simply wrong, since the
 term names South Korea. Declined surfaces have to be exempt from affix stripping, not merely absent
 from the alias table. v1 is unaffected and is the result of record.
+
+**The non-state-actor floor is measured, and it corrected the plan that asked for it.** Regime A's
+`X vs Y` format drives `NS-` actors to near zero across the whole grid, so the Hebrew Israel–Hamas
+row is a floor rather than a rate; the finding document now says so, in a new section. Two claims in
+`docs/findings/ns-actor-floor-plan.md` were **false and are marked as such**: Hebrew is not the
+highest non-state-actor rate in the core arm (Japanese is, 3.95% against 3.03%), and Arabic's
+apparent collapse under free text is mostly question composition (−3.00 pp matched, not −18.84 pp).
+
+**Step 1 of that plan is blocked on the instrument, not the $2.** `regime_b_open_text` codes **zero**
+`ISR|NS-HAMAS` out of 285 responses while 99 of 333 name Hamas in the raw text: lexicon v1 forms
+dyads by splitting `X vs Y` list items and does not build them out of prose. A new open-text arm
+would measure zero by construction. Fix the prose extraction path first.
 
 ## The single next concrete step
 
