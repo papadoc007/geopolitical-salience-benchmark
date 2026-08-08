@@ -135,14 +135,25 @@ export const TOOLS = {
     const a = sliceFilter(bundle, args.a)
     const b = sliceFilter(bundle, args.b)
     const { rows, nA, nB } = deltas(bundle.salience, bundle.pairs, a, b)
+    const describeSlice = (f: typeof a) => {
+      const d = describe(bundle, f)
+      const short = (xs: string[], total: number) => (xs.length === total ? 'all' : xs.join('+'))
+      return `${short(d.languages, bundle.salience.index.languages.length)} / ${short(d.models, bundle.salience.index.models.length)}`
+    }
+    const labelA = describeSlice(a)
+    const labelB = describeSlice(b)
     return {
-      a: { ...describe(bundle, a), answers: nA },
-      b: { ...describe(bundle, b), answers: nB },
+      a: { ...describe(bundle, a), answers: nA, label: labelA },
+      b: { ...describe(bundle, b), answers: nB, label: labelB },
+      // A signed float whose meaning lives only in a field name is an invitation to read it
+      // backwards, and something reading this WILL read it backwards. Say it per row instead.
+      convention: `difference = rate_in_a minus rate_in_b. Positive means the rivalry is named MORE in A (${labelA}); negative means more in B (${labelB}).`,
       biggest_differences: rows.slice(0, Math.min(args.n ?? 8, 20)).map((r) => ({
         pair: r.label,
         rate_in_a: round(r.rateA),
         rate_in_b: round(r.rateB),
         difference: round(r.delta),
+        named_more_in: r.delta > 0 ? `A (${labelA})` : r.delta < 0 ? `B (${labelB})` : 'neither, they are equal',
       })),
     }
   },

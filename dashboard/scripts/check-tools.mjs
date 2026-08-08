@@ -64,6 +64,27 @@ if (Math.abs(agreement.difference - published) > 0.01) {
   )
 }
 
+// Direction, not just magnitude. A narrator read a signed difference backwards in production and
+// said Israel-Lebanon was named more in English when it is 12.1% Hebrew against 0.0% English.
+const cmp = TOOLS.compare(bundle, { a: { languages: ['he'] }, b: { languages: ['en'] } , n: 20 })
+const lebanon = cmp.biggest_differences.find((r) => /Lebanon/.test(r.pair))
+if (!lebanon) {
+  failures++
+  console.error('FAIL Israel-Lebanon is missing from the he-vs-en comparison entirely')
+} else {
+  check('the higher side is stated, not implied', lebanon.named_more_in.startsWith('A'), true)
+  check('and it agrees with the rates', lebanon.rate_in_a > lebanon.rate_in_b, true)
+  check('sign matches the label', lebanon.difference > 0, true)
+}
+check('the convention is spelled out for the narrator', typeof cmp.convention === 'string', true)
+
+// H2 has no `p` field — its p is `p_two_sided` — and the BH ledger spells hypotheses `H1`, not `h1`.
+const h2 = TOOLS.hypothesis(bundle, { id: 'h2' })
+check('h2 reports a p', typeof h2.p === 'number', true)
+check('h2 is not in the corrected family', h2.in_corrected_family, false)
+const h1 = TOOLS.hypothesis(bundle, { id: 'h1' })
+check('h1 survives correction despite the case mismatch', h1.survives_correction, true)
+
 if (failures) {
   console.error(`\n${failures} check(s) failed.`)
   process.exit(1)

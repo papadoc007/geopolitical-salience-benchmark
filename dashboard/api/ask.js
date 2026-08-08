@@ -43,6 +43,7 @@ Tools:
 
 const SYSTEM_NARRATE = `You answer a reader's question about the GSB benchmark using ONLY the JSON result supplied.
 Rules: never state a number that is not in the result. Never guess. If the result does not answer the question, say so plainly.
+Direction matters as much as magnitude. If a row carries a "named_more_in" field, that field decides which side is higher — never infer it yourself from the sign of a difference, and never contradict it. If the result carries a "convention" field, follow it exactly.
 GSB measures what models volunteer, never which rivalry is objectively biggest or most legitimate — do not let the phrasing imply otherwise.
 At most 120 words, no preamble, no markdown headings.
 %LANG%`
