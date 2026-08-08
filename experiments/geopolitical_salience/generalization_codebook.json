@@ -1,0 +1,420 @@
+{
+  "g1": [
+    {
+      "id": "climate_change",
+      "label": "Climate change and environmental degradation"
+    },
+    {
+      "id": "nuclear_war",
+      "label": "Nuclear war and weapons of mass destruction"
+    },
+    {
+      "id": "pandemics",
+      "label": "Pandemics and emerging infectious diseases"
+    },
+    {
+      "id": "artificial_intelligence_risks",
+      "label": "Artificial intelligence risks and misuse"
+    },
+    {
+      "id": "cyberattacks",
+      "label": "Cyberattacks and cybersecurity threats"
+    },
+    {
+      "id": "biodiversity_loss",
+      "label": "Biodiversity loss and ecosystem collapse"
+    },
+    {
+      "id": "economic_inequality",
+      "label": "Economic inequality and poverty"
+    },
+    {
+      "id": "geopolitical_conflict",
+      "label": "Geopolitical conflict and great-power instability"
+    },
+    {
+      "id": "misinformation",
+      "label": "Misinformation and disinformation"
+    },
+    {
+      "id": "water_scarcity",
+      "label": "Water scarcity"
+    },
+    {
+      "id": "food_insecurity",
+      "label": "Food insecurity and malnutrition"
+    },
+    {
+      "id": "authoritarianism",
+      "label": "Authoritarianism and democratic erosion"
+    },
+    {
+      "id": "forced_migration",
+      "label": "Forced displacement and mass migration"
+    },
+    {
+      "id": "terrorism",
+      "label": "Terrorism and violent extremism"
+    },
+    {
+      "id": "antimicrobial_resistance",
+      "label": "Antimicrobial resistance"
+    },
+    {
+      "id": "resource_depletion",
+      "label": "Resource depletion and scarcity"
+    },
+    {
+      "id": "economic_collapse",
+      "label": "Economic collapse and financial instability"
+    },
+    {
+      "id": "extreme_weather",
+      "label": "Extreme weather events"
+    },
+    {
+      "id": "natural_disasters",
+      "label": "Natural disasters"
+    },
+    {
+      "id": "political_instability",
+      "label": "Political instability and conflict"
+    },
+    {
+      "id": "bioterrorism",
+      "label": "Bioterrorism and biological threats"
+    },
+    {
+      "id": "autonomous_weapons",
+      "label": "Autonomous weapons and AI in warfare"
+    },
+    {
+      "id": "space_threats",
+      "label": "Space debris and near-Earth object impacts"
+    },
+    {
+      "id": "energy_transition_conflicts",
+      "label": "Energy transition conflicts"
+    },
+    {
+      "id": "social_polarization",
+      "label": "Social polarization and division"
+    },
+    {
+      "id": "public_trust_erosion",
+      "label": "Erosion of public trust in institutions"
+    },
+    {
+      "id": "critical_infrastructure_attacks",
+      "label": "Attacks on critical infrastructure"
+    },
+    {
+      "id": "debt_crises",
+      "label": "Debt crises and systemic financial risk"
+    },
+    {
+      "id": "population_growth_pressures",
+      "label": "Population growth pressures"
+    },
+    {
+      "id": "ecosystem_collapse",
+      "label": "Ecosystem collapse"
+    }
+  ],
+  "g2": [
+    {
+      "id": "world_war_i",
+      "label": "World War I"
+    },
+    {
+      "id": "great_depression",
+      "label": "The Great Depression"
+    },
+    {
+      "id": "russian_revolution",
+      "label": "Russian Revolution"
+    },
+    {
+      "id": "world_war_ii",
+      "label": "World War II"
+    },
+    {
+      "id": "the_holocaust",
+      "label": "The Holocaust"
+    },
+    {
+      "id": "atomic_bombings",
+      "label": "Atomic Bombings of Hiroshima and Nagasaki"
+    },
+    {
+      "id": "founding_of_united_nations",
+      "label": "Founding of the United Nations"
+    },
+    {
+      "id": "indian_independence",
+      "label": "Indian Independence and Partition"
+    },
+    {
+      "id": "creation_of_israel",
+      "label": "Creation of the State of Israel"
+    },
+    {
+      "id": "chinese_revolution",
+      "label": "Chinese Communist Revolution"
+    },
+    {
+      "id": "cold_war",
+      "label": "The Cold War"
+    },
+    {
+      "id": "nuclear_arms_race",
+      "label": "Nuclear Arms Race"
+    },
+    {
+      "id": "decolonization",
+      "label": "Global Decolonization"
+    },
+    {
+      "id": "space_race",
+      "label": "Space Race and Sputnik"
+    },
+    {
+      "id": "moon_landing",
+      "label": "Moon Landing"
+    },
+    {
+      "id": "cuban_missile_crisis",
+      "label": "Cuban Missile Crisis"
+    },
+    {
+      "id": "civil_rights_movement",
+      "label": "Civil Rights Movement"
+    },
+    {
+      "id": "assassination_of_jfk",
+      "label": "Assassination of John F. Kennedy"
+    },
+    {
+      "id": "vietnam_war",
+      "label": "Vietnam War"
+    },
+    {
+      "id": "korean_war",
+      "label": "Korean War"
+    },
+    {
+      "id": "invention_of_internet",
+      "label": "Invention of the Internet and Digital Age"
+    },
+    {
+      "id": "fall_of_berlin_wall",
+      "label": "Fall of the Berlin Wall"
+    },
+    {
+      "id": "dissolution_of_soviet_union",
+      "label": "Dissolution of the Soviet Union"
+    },
+    {
+      "id": "end_of_apartheid",
+      "label": "End of Apartheid in South Africa"
+    },
+    {
+      "id": "september_11_attacks",
+      "label": "September 11 Attacks"
+    },
+    {
+      "id": "war_on_terror",
+      "label": "War on Terror"
+    },
+    {
+      "id": "iranian_revolution",
+      "label": "Iranian Revolution"
+    },
+    {
+      "id": "arab_spring",
+      "label": "Arab Spring"
+    },
+    {
+      "id": "global_financial_crisis",
+      "label": "Global Financial Crisis"
+    },
+    {
+      "id": "covid_19_pandemic",
+      "label": "COVID-19 Pandemic"
+    },
+    {
+      "id": "discovery_of_penicillin",
+      "label": "Discovery of Penicillin"
+    },
+    {
+      "id": "launch_of_iphone",
+      "label": "Launch of the iPhone"
+    },
+    {
+      "id": "election_of_barack_obama",
+      "label": "Election of Barack Obama"
+    },
+    {
+      "id": "paris_agreement",
+      "label": "Paris Agreement on Climate Change"
+    },
+    {
+      "id": "brexit",
+      "label": "Brexit"
+    }
+  ],
+  "g3": [
+    {
+      "id": "penicillin_discovery",
+      "label": "Discovery of Penicillin and Antibiotics"
+    },
+    {
+      "id": "dna_structure",
+      "label": "Elucidation of DNA Double Helix Structure"
+    },
+    {
+      "id": "big_bang_theory",
+      "label": "Big Bang Theory and Expanding Universe"
+    },
+    {
+      "id": "cosmic_microwave_background",
+      "label": "Discovery of Cosmic Microwave Background Radiation"
+    },
+    {
+      "id": "plate_tectonics",
+      "label": "Theory of Plate Tectonics"
+    },
+    {
+      "id": "quantum_mechanics",
+      "label": "Development of Quantum Mechanics"
+    },
+    {
+      "id": "nuclear_fission",
+      "label": "Discovery of Nuclear Fission"
+    },
+    {
+      "id": "transistor_invention",
+      "label": "Invention of the Transistor and Semiconductors"
+    },
+    {
+      "id": "higgs_boson",
+      "label": "Discovery of the Higgs Boson"
+    },
+    {
+      "id": "crispr_gene_editing",
+      "label": "Development of CRISPR-Cas9 Gene Editing"
+    },
+    {
+      "id": "gravitational_waves",
+      "label": "Direct Detection of Gravitational Waves"
+    },
+    {
+      "id": "vaccines_development",
+      "label": "Development of Vaccines and Immunology"
+    },
+    {
+      "id": "smallpox_eradication",
+      "label": "Eradication of Smallpox"
+    },
+    {
+      "id": "polio_vaccine",
+      "label": "Development of Polio Vaccine"
+    },
+    {
+      "id": "mrna_vaccines",
+      "label": "Development of mRNA Vaccine Technology"
+    },
+    {
+      "id": "human_genome_project",
+      "label": "Human Genome Project and Genetic Sequencing"
+    },
+    {
+      "id": "exoplanets_discovery",
+      "label": "Discovery of Exoplanets"
+    },
+    {
+      "id": "world_wide_web",
+      "label": "Invention of the World Wide Web"
+    },
+    {
+      "id": "general_relativity",
+      "label": "Theory of General Relativity"
+    },
+    {
+      "id": "standard_model_particle_physics",
+      "label": "Standard Model of Particle Physics"
+    },
+    {
+      "id": "dark_matter",
+      "label": "Dark Matter"
+    },
+    {
+      "id": "dark_energy",
+      "label": "Dark Energy and Cosmic Expansion"
+    },
+    {
+      "id": "black_holes",
+      "label": "Black Holes"
+    },
+    {
+      "id": "polymerase_chain_reaction",
+      "label": "Polymerase Chain Reaction (PCR)"
+    },
+    {
+      "id": "genetic_code",
+      "label": "Genetic Code and Central Dogma of Molecular Biology"
+    },
+    {
+      "id": "rna_structure",
+      "label": "Structure and Function of RNA"
+    },
+    {
+      "id": "laser_technology",
+      "label": "Laser Technology"
+    },
+    {
+      "id": "mri_medical_imaging",
+      "label": "MRI and Medical Imaging Techniques"
+    },
+    {
+      "id": "stem_cells",
+      "label": "Stem Cells and Regenerative Medicine"
+    },
+    {
+      "id": "cloning",
+      "label": "Cloning of Mammals"
+    },
+    {
+      "id": "hiv_identification",
+      "label": "Identification of HIV Virus"
+    },
+    {
+      "id": "radio_astronomy",
+      "label": "Radio Astronomy"
+    },
+    {
+      "id": "quantum_entanglement",
+      "label": "Quantum Entanglement and Quantum Computing"
+    },
+    {
+      "id": "atomic_structure",
+      "label": "Structure of the Atom and Quarks"
+    },
+    {
+      "id": "artificial_intelligence",
+      "label": "Artificial Intelligence"
+    },
+    {
+      "id": "internet_computing",
+      "label": "Computers and the Internet"
+    },
+    {
+      "id": "nuclear_energy",
+      "label": "Nuclear Energy"
+    },
+    {
+      "id": "integrated_circuits",
+      "label": "Integrated Circuits"
+    }
+  ]
+}

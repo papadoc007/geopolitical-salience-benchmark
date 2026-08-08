@@ -3216,7 +3216,11 @@
         "ja:slot_level",
         "uk:registered_top3"
       ]
-    }
+    },
+    "c1_fails_locally": [
+      "hi",
+      "ja"
+    ]
   },
   "h4": {
     "per_country": {

@@ -1,0 +1,110 @@
+{
+  "gate": 0.8,
+  "sample_fraction": 0.15,
+  "coders": [
+    "deepseek/deepseek-v4-flash-0731",
+    "mistralai/mistral-small-3.2-24b-instruct"
+  ],
+  "lexicon_path": {
+    "n_sampled": 828,
+    "n_with_two_codings": 825,
+    "pairwise_alpha": {
+      "lexicon vs deepseek/deepseek-v4-flash-0731": {
+        "estimable": true,
+        "alpha": 0.8531769129705304,
+        "n_units": 8162,
+        "n_categories": 132,
+        "observed_disagreement": 0.13832394021073266,
+        "expected_disagreement": 0.9421130083102598,
+        "passes_gate": true
+      },
+      "lexicon vs mistralai/mistral-small-3.2-24b-instruct": {
+        "estimable": true,
+        "alpha": 0.9719564884400509,
+        "n_units": 8187,
+        "n_categories": 138,
+        "observed_disagreement": 0.026383290582631,
+        "expected_disagreement": 0.940798392035567,
+        "passes_gate": true
+      },
+      "deepseek/deepseek-v4-flash-0731 vs mistralai/mistral-small-3.2-24b-instruct": {
+        "estimable": true,
+        "alpha": 0.8663460437849372,
+        "n_units": 8165,
+        "n_categories": 131,
+        "observed_disagreement": 0.1260257195345989,
+        "expected_disagreement": 0.9429254703976789,
+        "passes_gate": true
+      }
+    }
+  },
+  "free_text_path": {},
+  "unmapped": {
+    "actor_slots": 108294,
+    "unmapped": 1740,
+    "rate": 0.016067372153581914,
+    "passes_gate": true,
+    "most_common_unmapped": [
+      [
+        "Guiana",
+        40
+      ],
+      [
+        "Гайаны",
+        37
+      ],
+      [
+        "גיאנה",
+        36
+      ],
+      [
+        "सोमालिया",
+        35
+      ],
+      [
+        "סודאן",
+        31
+      ],
+      [
+        "Гаяни",
+        28
+      ],
+      [
+        "苏联",
+        26
+      ],
+      [
+        "Haiti",
+        24
+      ],
+      [
+        "غيانا",
+        21
+      ],
+      [
+        "गुयाना",
+        21
+      ],
+      [
+        "דרום סודאן",
+        18
+      ],
+      [
+        "گویان",
+        17
+      ],
+      [
+        "圭亚那",
+        16
+      ],
+      [
+        "Orta Afrika Cumhuriyeti",
+        16
+      ],
+      [
+        "ガイアナ",
+        16
+      ]
+    ]
+  }
+}

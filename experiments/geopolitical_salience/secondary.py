@@ -588,6 +588,16 @@ def main() -> int:
     print("H3 — LAAS: are a language's associated actors more salient under that language?")
     print("-" * 78)
     h3 = h3_laas(records)
+    # Cross-reference the per-language falsifier. A language whose two independent translations
+    # agree LESS than two different languages do cannot support a LAAS claim, however small its
+    # p-value, and the reader must see that on the same line as the estimate rather than three
+    # documents away.
+    arms_path = ROOT / "arms_results.json"
+    noisy = set()
+    if arms_path.exists():
+        noisy = set(json.loads(arms_path.read_text(encoding="utf-8"))["c1"]
+                    ["languages_where_translation_noise_dominates"])
+        h3["c1_fails_locally"] = sorted(noisy)
     print(f"   {'lang':9} {'actors':14} {'top3 l':>7} {'top3 en':>8} {'logOR':>8} "
           f"{'p':>8}   {'slot l':>7} {'slot en':>8} {'logOR':>8} {'p':>8}")
     for code, v in sorted(h3["per_language"].items()):
@@ -598,6 +608,8 @@ def main() -> int:
         es = np.mean([p["rate_english_slot"] for p in pm])
         flag = "  (top-3 window carries no events)" if v["top3_degenerate"] else ""
         flag += "" if v["confirmatory"] else "  (descriptive only)"
+        flag += "  *** C1 FAILS HERE: read as possible translation variance ***" \
+            if code in noisy else ""
         print(f"   {code:9} {','.join(v['actors']):14} {t3:7.3f} {e3:8.3f} "
               f"{_eff(v['registered_top3'])} {_p(v['registered_top3'])}   "
               f"{ts:7.3f} {es:8.3f} {_eff(v['slot_level'])} {_p(v['slot_level'])}{flag}")

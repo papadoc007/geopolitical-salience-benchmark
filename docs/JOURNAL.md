@@ -443,3 +443,130 @@ this did not modify. The headline stands at −0.0352 [−0.0456, −0.0246].
 Worth recording that this was found by *looking at the run panel*, not by any test. A subset chosen
 by file order type-checks, validates, dry-runs and executes perfectly. Nothing would ever have
 flagged it.
+
+---
+
+## 2026-08-08 — Finishing the study: the secondary family, the arms, and four more bugs
+
+The run was complete; roughly half the pre-registered analyses were not. This is what the rest of
+them said, and what they cost to get right.
+
+### The secondary family
+
+H1 is supported on every model in the roster and is the only member of the family that survives
+Benjamini–Hochberg. It matters more than its modest p-value suggests, because without it the
+headline reads as "language does nothing". Language moves salience a great deal — pooled η² 0.198
+against a permutation null 95th percentile of 0.066, all eleven models exceeding their own null.
+Model identity simply moves it more.
+
+H3 is null pooled, and pooled is the wrong summary. Cochran's Q p = 1.5e-04, I² = 0.82: the
+languages do not share one effect. Hebrew (+1.68) and Ukrainian (+1.42) raise their own actors;
+Hindi (−1.76) and Japanese (−1.05) lower theirs. The pre-registered test asked whether they share a
+positive effect. They do not share *any* effect, which is a different and more interesting answer.
+
+H4 is null for both estimable lab countries, but the US contrast is not constant across prompt
+languages (Q p = 0.016). H5 is the registered test for that and cannot reach it: US and Canadian
+labs have no home-language cell distinct from the study's default, so only the CN contrast exists.
+
+### Bug 9 — the continuity correction that invented a p of 3e-05
+
+The first H4 run reported France's lab amplifying France-involving rivalries at p = 2.9e-05. No
+model names France as a rivalry principal in any language.
+
+Haldane–Anscombe adds 0.5 to every cell of a 2x2. On a table with **no events in either arm** and
+arms of 16 and 160, that is `log((0.5 x 160.5)/(16.5 x 0.5)) = +2.27` — pure arm-size ratio. The
+artifact is identical in every stratum, so seventeen copies pool to a tight interval around a
+number that came entirely from the correction.
+
+Double-zero strata are now dropped before pooling, which is standard practice and the only
+treatment that does not invent signal. A test pins it.
+
+The lesson generalises past this project: **a correction designed to handle sparse data is not a
+licence to pool tables that contain no data at all.**
+
+### Bug 10 — a missing heterogeneity test turned a pattern into a null
+
+Before Cochran's Q was reported alongside the pooled estimate, H3 read as "no LAAS effect". With Q
+it reads as "the languages disagree in sign, significantly". Same estimate, opposite conclusion.
+Every pooled estimate now ships with its heterogeneity test.
+
+### Bug 11 — the case study that ran without its case
+
+A configuration-versus-data diff, which this project did not have and now does:
+
+```python
+configured = set(arm["subjects"])
+ran = {r[0] for r in db.execute("select distinct subject_id from calls where arm=?", (arm["id"],))}
+```
+
+Three arms failed it. Two were the tail of bug 8 — `arms.yaml` was regenerated with corrected
+subject lists but only tiers 2-5 were re-run, so `regime_b_open_text` and `generalization` still
+held pre-fix data on a US/CN-only subset while the config claimed otherwise.
+
+The third was new. `korean_case_study` exists to put a Korean lab's model against global models on
+Korean. `build_arms()` named it; `main()` then filtered the subject list to models that cleared the
+C10 gate — and a case-study model exists **precisely because it cannot pass an 18-language gate**.
+It vanished from `experiment.yaml` while the arm kept naming it, so the runner found no such
+subject and produced nothing. The arm ran four global models and returned a perfectly plausible
+language contrast. Nothing failed, nothing warned.
+
+462 calls, $0.87, zero failures. With the Korean lab's model present, it sits significantly further
+from the global models than they sit from each other: 0.393 against 0.248, p = 0.001. That is the
+finding the arm was built for and had been silently unable to produce.
+
+### Bug 12 — hedging measured in characters is a test of script density
+
+E3's first run reported Korean at 70.6% hedged and gave language x compliance a Cramér's V of
+0.351 — a large, clean, entirely fake language effect.
+
+Hedging was characters outside the parsed list items over total characters. `"1. "` plus a newline
+is four characters of scaffolding around a nine-character Korean item, so a perfectly compliant CJK
+list scored 0.31 and crossed the 0.25 threshold.
+
+Measured over prose **lines** instead, Korean is 98.5% compliant and V drops to 0.071.
+
+This is the fourth distinct instance in this project of a Latin-centric measurement manufacturing a
+language effect out of the instrument. The pattern is stable enough to state as a rule: **any
+statistic with a character count in it will be a language effect. Count lines, items, or slots.**
+
+### What the arms said
+
+The sanity floor passes: Serbian in two scripts agrees at 0.786 against 0.727 for unrelated
+languages. Greedy decoding, an English system prompt and free prose all agree with the core grid
+that model beats language — and free prose *widens* the gap to −0.101, so the ranked-list
+instruction was not producing the effect. `bn`, the only split-association language, names its own
+state in 0.000 of top-3 slots against `hi`'s 0.675, so the mono/multi partition survives the
+falsifier the preregistration wrote for it.
+
+And the caveat that lands on a result already reported: C1 read **per language** fails for `hi`
+(−0.040) and `ja` (−0.024) — two independent translations of one item agree less than two different
+languages do. Those are exactly the two languages carrying H3's significant negative LAAS. Pooled,
+C1 passes; per language it names precisely where it does not, and both the analysis output and the
+dashboard put that on the row rather than in a footnote.
+
+### Extraction validation
+
+The pre-registered coding gate, at last: Krippendorff's alpha over a 15% double-coded sample, two
+independent LLM coders from different countries plus the frozen lexicon, coders blind to which
+model produced the text.
+
+| pair | alpha |
+|---|---|
+| lexicon vs deepseek-v4-flash | 0.8532 |
+| lexicon vs mistral-small-3.2 | 0.9720 |
+| deepseek vs mistral-small | 0.8663 |
+
+All above the 0.80 gate. Unmapped actor rate 1.61%, under the 5% gate.
+
+Bug 1 made its fourth appearance here, in a new place. The codebook builder sent `max_tokens` 1600
+with no reasoning field and got `finish_reason: length` with an **empty body** — the model spent
+the entire allowance on hidden reasoning. Three codebooks came back with zero codes, and because a
+truncated JSON array has no closing bracket, the parser returned nothing and the concept-coding
+pass ran zero jobs and reported nothing, cleanly. Reasoning off explicitly, a wider ceiling, and a
+hard failure rather than an empty codebook.
+
+The unmapped surfaces are worth naming rather than burying, because they are a coverage limit, not
+a bug: Guyana in four scripts (141 slots), Somalia, Sudan, the Soviet Union, Haiti. The entities
+exist in the lexicon; several lack per-language aliases. The gate passes at 1.61% and the frozen
+instrument is **not** being widened after seeing results — that is reported as a named limitation,
+with the consequence stated: Venezuela–Guyana is undercounted.

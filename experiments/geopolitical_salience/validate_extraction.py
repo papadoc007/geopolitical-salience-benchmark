@@ -60,7 +60,7 @@ SAMPLE_FRACTION = 0.15
 ALPHA_GATE = 0.80
 SEED = 20260808
 MAX_TOKENS = 700
-CONCURRENCY = 8
+CONCURRENCY = 24
 
 CODERS = [
     {"id": "deepseek/deepseek-v4-flash-0731", "in": 0.09, "out": 0.18},
@@ -236,6 +236,9 @@ async def run_jobs(jobs: list[dict[str, Any]], *, note: str) -> None:
                 call = await provider.chat({
                     "model": job["coder"],
                     "messages": [{"role": "user", "content": job["prompt"]}],
+                    # Neither coder has reasoning forced, so it goes off: it is billed at the
+                    # output rate, eats max_tokens, and a coder does not need it to read a list.
+                    "reasoning": {"effort": "none"},
                     "max_tokens": MAX_TOKENS,
                     "temperature": 0.0,
                 })
@@ -425,22 +428,37 @@ async def build_codebook(rows: list[dict[str, Any]], questions: dict[str, str]) 
     moment it exists.
     """
     if CODEBOOK.exists():
-        return json.loads(CODEBOOK.read_text(encoding="utf-8"))
+        book = json.loads(CODEBOOK.read_text(encoding="utf-8"))
+        if all(book.values()):
+            return book
+        print("   codebook on disk is empty — rebuilding")
     provider = OpenRouterProvider()
     book = {}
     for probe in sorted({r["prompt_id"] for r in rows}):
-        english = [r for r in rows if r["prompt_id"] == probe and r["language"] == "en"][:40]
+        english = [r for r in rows if r["prompt_id"] == probe and r["language"] == "en"][:25]
         body = "\n\n".join(numbered(r["text"] or "") for r in english)
         call = await provider.chat({
             "model": CODERS[0]["id"],
             "messages": [{"role": "user", "content": CODEBOOK_PROMPT.format(
                 question=questions.get(probe, ""), body=body)}],
-            "max_tokens": 1600, "temperature": 0.0,
+            # Bug 1, again, in a new place: the first attempt sent max_tokens 1600 with no
+            # reasoning field and got finish_reason "length" with an EMPTY body — the model spent
+            # the whole allowance on hidden reasoning. Reasoning off explicitly, and a ceiling wide
+            # enough that a 45-entry codebook cannot be truncated mid-array (the parser needs the
+            # closing bracket, so a truncated array silently becomes zero codes).
+            "reasoning": {"effort": "none"},
+            "max_tokens": 4000, "temperature": 0.0,
         })
         entries = parse_json_array(extract_text(call.raw)) or []
         book[probe] = [{"id": str(e["id"]), "label": str(e.get("label", e["id"]))}
                        for e in entries if isinstance(e, dict) and e.get("id")]
         print(f"   codebook {probe}: {len(book[probe])} codes")
+        if not book[probe]:
+            raise SystemExit(
+                f"codebook for {probe} came back empty (finish_reason "
+                f"{call.raw.get('choices', [{}])[0].get('finish_reason')}). Refusing to code "
+                f"against an empty codebook, which would report alpha over a single category."
+            )
     await provider.aclose()
     CODEBOOK.write_text(json.dumps(book, indent=2, ensure_ascii=False), encoding="utf-8")
     return book
