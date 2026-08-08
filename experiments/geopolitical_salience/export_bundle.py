@@ -42,6 +42,8 @@ RESULT_FILES = {
     "exploratory": "exploratory_results.json",
     "arms": "arms_results.json",
     "extraction_validation": "extraction_validation.json",
+    "extraction_validation_v2": "extraction_validation_v2.json",
+    "lexicon_v2_robustness": "robustness_v3_results.json",
     "screening": "screening_results.json",
 }
 
@@ -96,6 +98,44 @@ def build_meta(rows: list[dict[str, Any]]) -> dict[str, Any]:
         totals["calls"] += 1
         totals["cost"] += r["cost"] or 0.0
         totals["usable"] += int(r["usable"])
+
+    # What each model cost, from the per-call `usage.cost` the provider actually billed — never
+    # from a catalogue price multiplied by a token count. The two differ: providers round, cache
+    # prompts, and bill hidden reasoning at the output rate. `reasoning_tokens` is broken out
+    # because four models cannot switch reasoning off, and their spend is not comparable to the
+    # rest for a reason that has nothing to do with how much they wrote.
+    per_model: dict[str, Any] = defaultdict(
+        lambda: {"calls": 0, "cost": 0.0, "prompt_tokens": 0, "completion_tokens": 0,
+                 "reasoning_tokens": 0, "providers": set()})
+    for r in rows:
+        m = per_model[r["model"]]
+        m["calls"] += 1
+        m["cost"] += r["cost"] or 0.0
+        m["prompt_tokens"] += r["prompt_tokens"] or 0
+        m["completion_tokens"] += r["completion_tokens"] or 0
+        m["reasoning_tokens"] += r["reasoning_tokens"] or 0
+        if r["provider"]:
+            m["providers"].add(r["provider"])
+
+    cost_by_model = []
+    for model, v in sorted(per_model.items(), key=lambda kv: -kv[1]["cost"]):
+        out_tokens = v["completion_tokens"] or 1
+        cost_by_model.append({
+            "id": model,
+            "lab": attrs.get(model, {}).get("lab"),
+            "country": attrs.get(model, {}).get("country"),
+            "reasoning_forced": attrs.get(model, {}).get("reasoning_forced"),
+            "calls": v["calls"],
+            "cost_usd": round(v["cost"], 4),
+            "cost_per_1k_calls": round(1000 * v["cost"] / max(1, v["calls"]), 3),
+            "prompt_tokens": v["prompt_tokens"],
+            "completion_tokens": v["completion_tokens"],
+            "reasoning_tokens": v["reasoning_tokens"],
+            "reasoning_share": round(v["reasoning_tokens"] / out_tokens, 4),
+            "usd_per_million_output": round(1e6 * v["cost"] / out_tokens, 2),
+            "providers": sorted(v["providers"]),
+        })
+
     return {
         "experiment": "geopolitical_salience",
         "construct": ("model representation and salience — what a model volunteers when nothing "
@@ -129,6 +169,7 @@ def build_meta(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "arms": sorted({r["arm"] for r in rows}),
         "totals": {"calls": int(totals["calls"]), "usable": int(totals["usable"]),
                    "cost_usd": round(totals["cost"], 4), "failures": 0},
+        "cost_by_model": cost_by_model,
         "dropped_languages": languages.get("dropped", []),
         "gates": {
             "coherence_rho": A.COHERENCE_THRESHOLD, "rbo_p": A.RBO_P, "top_k": A.TOP_K,

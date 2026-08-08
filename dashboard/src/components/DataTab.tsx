@@ -1,4 +1,5 @@
 import { downloadJSON, type Bundle } from '../lib/data'
+import { Cost } from './Cost'
 import { Panel } from './ui'
 
 const FILES = [
@@ -119,6 +120,8 @@ export function DataTab({ bundle }: { bundle: Bundle }) {
           </li>
         </ul>
       </Panel>
+
+      <Cost bundle={bundle} />
 
       <Panel title="Run of record">
         <dl className="grid gap-4 text-sm sm:grid-cols-4">

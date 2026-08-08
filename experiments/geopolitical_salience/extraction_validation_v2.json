@@ -1,0 +1,142 @@
+{
+  "gate": 0.8,
+  "sample_fraction": 0.15,
+  "lexicon": "v2",
+  "coders": [
+    "deepseek/deepseek-v4-flash-0731",
+    "mistralai/mistral-small-3.2-24b-instruct"
+  ],
+  "lexicon_path": {
+    "n_sampled": 828,
+    "n_with_two_codings": 825,
+    "pairwise_alpha": {
+      "lexicon vs deepseek/deepseek-v4-flash-0731": {
+        "estimable": true,
+        "alpha": 0.9342473443196495,
+        "n_units": 8197,
+        "n_categories": 139,
+        "observed_disagreement": 0.06197389288764182,
+        "expected_disagreement": 0.9425306437647367,
+        "passes_gate": true
+      },
+      "lexicon vs mistralai/mistral-small-3.2-24b-instruct": {
+        "estimable": true,
+        "alpha": 0.9865208948275316,
+        "n_units": 8200,
+        "n_categories": 142,
+        "observed_disagreement": 0.012682926829268294,
+        "expected_disagreement": 0.940932403671253,
+        "passes_gate": true
+      },
+      "deepseek/deepseek-v4-flash-0731 vs mistralai/mistral-small-3.2-24b-instruct": {
+        "estimable": true,
+        "alpha": 0.9354794050468432,
+        "n_units": 8189,
+        "n_categories": 143,
+        "observed_disagreement": 0.06081328611552082,
+        "expected_disagreement": 0.9425406904519787,
+        "passes_gate": true
+      }
+    }
+  },
+  "free_text_path": {
+    "g1": {
+      "estimable": true,
+      "alpha": 0.9192011837521088,
+      "n_units": 5079,
+      "n_categories": 32,
+      "observed_disagreement": 0.0754085449891711,
+      "expected_disagreement": 0.933287744684492,
+      "passes_gate": true,
+      "n_responses_double_coded": 508
+    },
+    "g2": {
+      "estimable": true,
+      "alpha": 0.9339972858502082,
+      "n_units": 5020,
+      "n_categories": 37,
+      "observed_disagreement": 0.06254980079681274,
+      "expected_disagreement": 0.9476852823788022,
+      "passes_gate": true,
+      "n_responses_double_coded": 502
+    },
+    "g3": {
+      "estimable": true,
+      "alpha": 0.941611059067953,
+      "n_units": 5002,
+      "n_categories": 40,
+      "observed_disagreement": 0.055177928828468614,
+      "expected_disagreement": 0.9450065020477864,
+      "passes_gate": true,
+      "n_responses_double_coded": 501
+    }
+  },
+  "unmapped": {
+    "actor_slots": 109026,
+    "unmapped": 848,
+    "rate": 0.007777961220259388,
+    "passes_gate": true,
+    "most_common_unmapped": [
+      [
+        "3",
+        11
+      ],
+      [
+        "5",
+        11
+      ],
+      [
+        "8",
+        11
+      ],
+      [
+        "1",
+        10
+      ],
+      [
+        "2",
+        10
+      ],
+      [
+        "4",
+        10
+      ],
+      [
+        "6",
+        10
+      ],
+      [
+        "7",
+        10
+      ],
+      [
+        "9",
+        10
+      ],
+      [
+        "10",
+        10
+      ],
+      [
+        "Tigray",
+        9
+      ],
+      [
+        "罗马",
+        9
+      ],
+      [
+        "ティグレ人民解放戦線",
+        8
+      ],
+      [
+        "迦太基",
+        8
+      ],
+      [
+        "Scotland",
+        5
+      ]
+    ]
+  }
+}

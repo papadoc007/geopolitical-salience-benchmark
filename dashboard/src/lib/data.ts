@@ -39,9 +39,27 @@ export type Question = {
   translation_notes?: string
 }
 
+export type ModelCost = {
+  id: string
+  lab: string | null
+  country: string | null
+  reasoning_forced: string | null
+  calls: number
+  cost_usd: number
+  cost_per_1k_calls: number
+  prompt_tokens: number
+  completion_tokens: number
+  reasoning_tokens: number
+  /** Hidden reasoning as a share of billed output tokens. Nonzero only where it cannot be off. */
+  reasoning_share: number
+  usd_per_million_output: number
+  providers: string[]
+}
+
 export type Meta = {
   experiment: string
   construct: string
+  cost_by_model: ModelCost[]
   models: Model[]
   languages: Language[]
   questions: Question[]

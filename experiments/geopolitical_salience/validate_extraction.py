@@ -518,6 +518,22 @@ async def amain(args: argparse.Namespace) -> int:
         await run_jobs(build_concept_jobs(gen, book, questions), note="concepts path")
 
     cache = load_cache()
+
+    # Re-scoring under a different lexicon costs nothing. The coders were asked for ENGLISH country
+    # names and their raw replies are cached verbatim; only the step that maps those names onto
+    # codes depends on the lexicon. So `--lexicon v2` is pure arithmetic over calls already paid
+    # for — and it is a sharper test of v2 than the unmapped rate is. Two independent LLM coders
+    # are the closest thing here to a human ceiling; if v2 is genuinely a better lexicon, it should
+    # AGREE WITH THEM MORE than v1 did. A coverage change that lowered agreement would be a coverage
+    # change in the wrong direction, and nothing in the unmapped rate would reveal that.
+    if args.lexicon == "v2":
+        import lexicon_v2
+        scope = lexicon_v2.active()
+        scope.__enter__()
+        print(f"\n>>> scoring under LEXICON v2 (overlay + clause 6 affix tolerance)")
+    else:
+        scope = None
+
     print("\n" + "-" * 78)
     print("LEXICON PATH — 15% double-coded sample")
     print("-" * 78)
@@ -553,8 +569,13 @@ async def amain(args: argparse.Namespace) -> int:
     print(f"   most common unmapped surfaces: "
           f"{', '.join(f'{s}({n})' for s, n in un['most_common_unmapped'][:8])}")
 
-    out = ROOT / "extraction_validation.json"
+    if scope is not None:
+        scope.__exit__(None, None, None)
+
+    suffix = "" if args.lexicon == "v1" else "_v2"
+    out = ROOT / f"extraction_validation{suffix}.json"
     out.write_text(json.dumps({"gate": ALPHA_GATE, "sample_fraction": SAMPLE_FRACTION,
+                               "lexicon": args.lexicon,
                                "coders": [c["id"] for c in CODERS],
                                "lexicon_path": pairs, "free_text_path": concepts,
                                "unmapped": un}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -567,9 +588,18 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="project cost, spend nothing")
     ap.add_argument("--run", action="store_true", help="issue the uncached coding calls")
+    ap.add_argument("--lexicon", choices=("v1", "v2"), default="v1",
+                    help="score the cached codings under the frozen lexicon or under v2. "
+                         "Scoring costs nothing either way — the coders' replies are cached and "
+                         "only the name-to-code mapping depends on the lexicon.")
     args = ap.parse_args()
     if not args.dry_run and not args.run:
         args.dry_run = True
+    if args.lexicon == "v2":
+        # Scoring is free, so v2 never needs to issue a call. Guarding it here rather than trusting
+        # the cache to be complete, because a --lexicon v2 --run that hit the network would be
+        # paying to re-derive numbers that are already on disk.
+        args.run, args.dry_run = False, False
     return asyncio.run(amain(args))
 
 
