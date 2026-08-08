@@ -41,6 +41,12 @@ Newest first.
   that spells it `H1`, so nothing ever survived correction.
 
 ### Changed
+- **The Ask endpoint takes a provider chain, not a gateway.** `MINIMAX_API_KEY` calls
+  `api.minimax.io` directly as `MiniMax-M3`, billing the account the owner topped up themselves; the
+  Vercel AI Gateway sits behind it as the fallback and as the zero-configuration path. The gateway's
+  free tier rate-limits that model and refuses others with a 403, which was the only reason the
+  assistant was ever unavailable. `check-ask-chain.mjs` exercises the ordering, the fall-through and
+  both off states against a stub fetch — no network, no key, no spend.
 - The Hebrew toggle is gone, at the author's request; the plain-language layer stays in English.
 - The repository is linked from the header, the hero and the footer, alongside the preregistration,
   the journal and the entity-coding appendix.

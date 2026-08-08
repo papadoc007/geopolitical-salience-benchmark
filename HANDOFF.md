@@ -18,11 +18,28 @@ question in their own words and a model picks one query from a fixed catalogue, 
 computed in their own browser and rendered as the table it came from. What is left is the paper and
 the launch package.
 
-**One caveat on the Ask tab.** It runs on Vercel AI Gateway credits, and the account is on the free
-tier, which rate-limits `minimax/minimax-m3` and refuses some other models outright. When that
-happens the tab degrades to running the same queries locally and says so — no answer is ever lost,
-only its prose. To remove the limit: top up AI Gateway credits, or add a provider key under BYOK in
-the Vercel dashboard so the account's own MiniMax balance is used. Neither can be done from the CLI.
+**Which account pays for the Ask tab.** `api/ask.js` tries providers in order and both speak the
+OpenAI chat-completions shape:
+
+| env var | effect |
+|---|---|
+| `MINIMAX_API_KEY` | calls `https://api.minimax.io/v1` directly as `MiniMax-M3` — the owner's own topped-up account, no gateway limits. Tried first when set. |
+| `MINIMAX_BASE_URL` · `MINIMAX_MODEL` | override the host (the China region is `api.minimaxi.com/v1`) or the model |
+| `AI_GATEWAY_API_KEY`, else `VERCEL_OIDC_TOKEN` | Vercel AI Gateway, the fallback and the zero-configuration path — OIDC is provisioned automatically on Vercel, so a fresh deploy works with no secret at all |
+| `ASK_DISABLED=1` | off, without touching the site |
+
+The gateway account is currently on the **free tier**, which rate-limits `minimax/minimax-m3` and
+refuses others with a 403 — that is the only reason the assistant has ever been unavailable. Set
+`MINIMAX_API_KEY` and that disappears. Set it from `dashboard/`, never by pasting the key into a
+chat:
+
+```bash
+npx vercel env add MINIMAX_API_KEY production
+```
+
+Then redeploy. When every provider is exhausted the tab degrades to running the same queries locally
+and says so — no answer is ever lost, only its prose. `npm run check` exercises the whole chain
+against a stub fetch, so the ordering is testable without a key.
 
 ## First ten minutes
 
