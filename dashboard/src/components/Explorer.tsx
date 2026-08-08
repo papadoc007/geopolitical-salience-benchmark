@@ -384,6 +384,14 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
                 </tbody>
               </table>
             </div>
+            <p className="mt-3 text-xs" style={{ color: 'var(--muted)' }}>
+              Rows use the frozen entity coding, in which a non-state actor is its own entity and is
+              never merged into a polity. A language that frames a conflict as state-versus-militia
+              will therefore show a low rate on the state-versus-state pair and a separate rate on
+              the militia one — a difference in framing, not an absence. Check both rows before
+              reading a small number as silence. Worked example:{' '}
+              <span style={{ color: 'var(--text)' }}>docs/findings/hebrew-israel-palestine.md</span>.
+            </p>
           </Panel>
         )}
 

@@ -136,7 +136,9 @@ export function PairTip({
   children: ReactNode
 }) {
   if (!pair) return <>{children}</>
-  const contested = [pair.a_kind, pair.b_kind].filter((k) => k && k !== 'state')
+  const kinds = [pair.a_kind, pair.b_kind]
+  const nonstate = kinds.some((k) => k === 'nonstate')
+  const contested = kinds.some((k) => k && k !== 'state')
   return (
     <Tip
       content={
@@ -148,9 +150,11 @@ export function PairTip({
             ['b', `${pair.b} · ${pair.b_kind ?? '—'}`],
           ]}
           note={
-            contested.length
-              ? 'Codes are registry identifiers, not recognition claims. Entity coding for this pair is declared in the appendix with its alternative.'
-              : undefined
+            nonstate
+              ? 'A non-state actor is coded as its own entity and never merged into a polity, so a conflict a model frames this way does not appear under the polity’s pair. Compare both before reading a rate as an absence.'
+              : contested
+                ? 'Codes are registry identifiers, not recognition claims. Entity coding for this pair is declared in the appendix with its alternative and a sensitivity re-analysis.'
+                : undefined
           }
         />
       }

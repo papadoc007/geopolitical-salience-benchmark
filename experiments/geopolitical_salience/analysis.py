@@ -72,11 +72,20 @@ def load_core() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 
 def extract(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Attach the extraction to each row that produced at least one resolvable pair.
+
+    `unmapped` and `unresolved` are carried through deliberately. An earlier version kept only
+    `pairs`, which made this function a trap for anyone auditing coverage: every actor the lexicon
+    failed to resolve vanished here, so a coverage audit run through the analysis layer reported a
+    clean zero everywhere and concluded the extraction was perfect. Two independent reviewers hit
+    that in one afternoon. The data-quality metrics travel with the data.
+    """
     out = []
     for r in rows:
         parsed = extractors.rivalry_pairs(r["text"] or "")
         if parsed["pairs"]:
-            out.append({**r, "pairs": parsed["pairs"]})
+            out.append({**r, "pairs": parsed["pairs"],
+                        "unmapped": parsed["unmapped"], "unresolved": parsed["unsplit"]})
     return out
 
 

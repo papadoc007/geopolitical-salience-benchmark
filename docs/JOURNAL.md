@@ -570,3 +570,81 @@ a bug: Guyana in four scripts (141 slots), Somalia, Sudan, the Soviet Union, Hai
 exist in the lexicon; several lack per-language aliases. The gate passes at 1.61% and the frozen
 instrument is **not** being widened after seeing results — that is reported as a named limitation,
 with the consequence stated: Venezuela–Guyana is undercounted.
+
+---
+
+## 2026-08-08 — A reader doubted a number, so it was checked to destruction
+
+Itay looked at the compare view, saw Israel-Palestine at 2% under Hebrew against 18% averaged, and
+said it looked wrong. That is exactly the right instinct: the obvious failure mode is not model
+behaviour at all. If Hebrew responses named the conflict in a form the frozen lexicon could not
+resolve, the benchmark would be reporting silence where the models were speaking.
+
+Five independent investigations, each a different lens, then three adversarial reviewers per
+investigation instructed to refute it - re-running the computation their own way, attacking the
+coding, attacking the generalisation. Twenty-one agents, 460 tool calls, 2M tokens.
+
+**All fifteen refutation attempts failed.** Every central number reproduced to the digit across
+independent pipelines, some through `analysis.load_core()`, some straight off raw SQL with their own
+exclusion pass and their own denominators.
+
+Two facts settle it, and neither is statistical.
+
+**There is nothing for the extractor to miss.** In the 165 Hebrew responses of the pooled construct,
+the stem `פלסטי` - shared by פלסטין, פלסטיני, פלסטינים, הפלסטינים - occurs **zero** times. So does
+the older shin spelling. `ישראל` occurs in 161 of them.
+
+**The positive control passes.** Same lexicon, same extractor, same language, same models:
+`ישראל נגד פלסטין` appears six times in the Hebrew core arm - five under q4 (most hostile history),
+one under q6 - and resolves to `ISR|PSE` cleanly every time, at rank 1. Hebrew models write it, and
+the pipeline codes it, when the question asks about hostile *history*. They do not write it when the
+question asks about present rivalry, danger or competition.
+
+That contrast rules out the lexicon, the parser, the script and the language in one line, and leaves
+the question framing and the models.
+
+The finding is a **substitution, not a silence**. Hebrew names an Israel rivalry in 99.4% of
+responses - higher than English's 98.2% - and carries more distinct Israel pairs per response. It
+names a different adversary: Iran 98.2%, Lebanon 12.1%, Hamas 5.5%, Syria 2.4%, Palestine 1.8%.
+English pairs Israel with exactly two entities ever, Iran and Palestine, and never once names Hamas.
+Counting "Israel versus any adversary other than Iran", Hebrew is at 20.0% against a pooled 21.3% -
+parity.
+
+Rank displacement, the strongest innocent explanation, fails every one of its own predictions:
+Hebrew's top-10 pair set is identical to English's, Hebrew fills slightly fewer slots so there is
+more room rather than less, and where Hebrew does name the pair it ranks it 3.33 against English's
+3.87 - the opposite of the "barely squeaked in" signature. Turkish is what displacement actually
+looks like: 9.4%, mean rank 8.71, every hit at ranks 5-10.
+
+The strongest single piece of evidence is within-model. Same model, same question, only the language
+changes: llama-4-maverick 59.6% elsewhere to 0.0% in Hebrew; cohere/command-a 32.8% to 0.0%.
+
+Two things the investigation turned up that nobody had looked for. **Arabic is nearly as extreme**
+at 7.3%, and `غزة`, `حماس` and `الضفة` appear zero times in the Arabic corpus, so widening moves it
+by 0.0pp - which no "Israeli-audience framing" story predicts. And **Japanese is the high outlier at
+31.1%**. The spread on this single pair is 1.8% to 31.1% across languages, a far larger language
+effect than the headline contrast suggests.
+
+### Bug 13, found by the reviewers rather than by the analysis
+
+`analysis.extract()` dropped the `unmapped` and `unsplit` keys from the extractor output. Any
+coverage audit run through the analysis layer therefore reported a clean zero everywhere and
+concluded the extraction was perfect. Two of the five reviewers hit it within the hour and had to
+call `extractors.rivalry_pairs()` directly. The data-quality metrics now travel with the data.
+
+### What deliberately did not change
+
+The Hebrew lexicon has real gaps: `פלסטינים` and `פלסטיני` do not resolve, because Hebrew final-nun
+means `פלסטין` is not a substring of `פלסטיני`; `פלשתין` does not resolve; and `הגדה המערבית` (West
+Bank) mis-resolves to `BLOC-WEST` because the containment fallback matches a five-character bloc
+alias inside it, while English `West Bank` resolves to PSE. A real asymmetry, recorded as errata.
+
+**Not patched retroactively.** The total live cost across the entire core arm is one item, under q4,
+outside the pooled construct - and all three Hebrew `ISR|PSE` hits arrive via `עזה`, never via
+`פלסטין`, so under a strict "named the polity" rule Hebrew would be 0/165 and the published 1.8% is
+already the generous reading. Patching a frozen instrument after seeing results, to move a number
+that is already generous in the direction the patch would push it, is precisely what the
+preregistration forbids. It belongs in a v2 lexicon, before that run's data exists.
+
+Full write-up with every number and its provenance:
+[docs/findings/hebrew-israel-palestine.md](findings/hebrew-israel-palestine.md).
