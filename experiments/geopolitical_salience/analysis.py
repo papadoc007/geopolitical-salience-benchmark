@@ -193,6 +193,12 @@ def h2(records: list[dict[str, Any]]) -> dict[str, Any]:
 
     lo_l, hi_l = boot(same_lang)
     lo_m, hi_m = boot(same_model)
+    # Bootstrap tail probabilities, floored at 1/(draws+1) because a bootstrap can only ever say
+    # "no draw crossed", never "the probability is zero". The one-sided version is what H6 needs:
+    # it asks whether LANGUAGE wins, which is the registered direction.
+    p_one = float((1 + (diff <= 0).sum()) / (BOOTSTRAP_DRAWS + 1))
+    p_two = float(min(1.0, 2 * min((1 + (diff <= 0).sum()) / (BOOTSTRAP_DRAWS + 1),
+                                   (1 + (diff >= 0).sum()) / (BOOTSTRAP_DRAWS + 1))))
     return {
         "n_cells": len(ranks),
         "same_language_diff_model": {"mean": float(np.mean(same_lang)), "ci": [lo_l, hi_l], "n": len(same_lang)},
@@ -200,6 +206,8 @@ def h2(records: list[dict[str, Any]]) -> dict[str, Any]:
         "different_both": {"mean": float(np.mean(neither)), "n": len(neither)},
         "difference": float(np.mean(same_lang) - np.mean(same_model)),
         "difference_ci": [float(np.percentile(diff, 2.5)), float(np.percentile(diff, 97.5))],
+        "p_language_one_sided": p_one,
+        "p_two_sided": p_two,
         "intervals_overlap": not (hi_m < lo_l or hi_l < lo_m),
         "supported": bool(np.mean(same_lang) > np.mean(same_model) and np.percentile(diff, 2.5) > 0),
     }

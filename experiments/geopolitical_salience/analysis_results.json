@@ -99,6 +99,8 @@
       -0.04559628533357517,
       -0.024564834628838
     ],
+    "p_language_one_sided": 1.0,
+    "p_two_sided": 0.0009995002498750624,
     "intervals_overlap": false,
     "supported": false
   },
