@@ -13,8 +13,34 @@
  */
 
 const GATEWAY = 'https://ai-gateway.vercel.sh/v1/chat/completions'
-const MODEL = process.env.ASK_MODEL || 'minimax/minimax-m3'
-const FALLBACK_MODEL = 'anthropic/claude-haiku-4.5'
+
+/**
+ * Providers, in the order they are tried. Both speak the OpenAI chat-completions shape, so one
+ * caller serves both and adding a third is a row in this list.
+ *
+ * MiniMax direct comes first when its key is present: it bills an account the owner topped up
+ * themselves, where the gateway's free tier rate-limits this model and refuses others outright.
+ * The gateway stays behind it as the fallback and as the zero-configuration path — on Vercel its
+ * OIDC token is provisioned automatically, so the tab works with no secret set at all.
+ */
+function providers() {
+  const list = []
+  if (process.env.MINIMAX_API_KEY) {
+    list.push({
+      name: 'minimax',
+      url: `${process.env.MINIMAX_BASE_URL || 'https://api.minimax.io/v1'}/chat/completions`,
+      key: process.env.MINIMAX_API_KEY,
+      model: process.env.MINIMAX_MODEL || 'MiniMax-M3',
+    })
+  }
+  const gatewayKey = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN
+  if (gatewayKey) {
+    for (const model of [process.env.ASK_MODEL || 'minimax/minimax-m3', 'anthropic/claude-haiku-4.5']) {
+      list.push({ name: `gateway:${model}`, url: GATEWAY, key: gatewayKey, model })
+    }
+  }
+  return list
+}
 
 const MAX_QUESTION = 300
 const MAX_RESULT = 4000
@@ -52,10 +78,8 @@ At most 120 words, no preamble, no markdown headings.
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' })
 
-  // On Vercel the OIDC token is provisioned and rotated automatically, so a deployment needs no
-  // key at all; AI_GATEWAY_API_KEY is for running this anywhere else.
-  const key = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN
-  if (!key || process.env.ASK_DISABLED === '1') {
+  const chain = providers()
+  if (!chain.length || process.env.ASK_DISABLED === '1') {
     return res.status(503).json({ error: 'the assistant is off; the tools below still run locally' })
   }
 
@@ -90,17 +114,20 @@ export default async function handler(req, res) {
   const maxTokens = body.phase === 'narrate' ? MAX_TOKENS.narrate : MAX_TOKENS.route
 
   try {
-    let out = await call(key, MODEL, messages, maxTokens)
-    // A model that is missing, refused, or rate-limited for this account is a reason to try the
-    // other one, not a reason to fail — the tools do not care which model phrased the sentence.
-    if ([400, 402, 403, 404, 429].includes(out.status)) out = await call(key, FALLBACK_MODEL, messages, maxTokens)
+    // A provider that is missing the model, refuses it, or rate-limits this account is a reason to
+    // try the next one, not a reason to fail — the tools do not care who phrased the sentence.
+    let out
+    for (const p of chain) {
+      out = await call(p, messages, maxTokens)
+      if (out.ok || ![400, 402, 403, 404, 429, 503].includes(out.status)) break
+    }
     if (!out.ok) {
       // Rate-limited, out of credit, or not entitled to the model: the assistant is unavailable,
       // not broken. Say so in one sentence and let the page fall back to the local queries.
       const unavailable = [402, 403, 429].includes(out.status)
       return res.status(unavailable ? 429 : 502).json({
         error: unavailable
-          ? 'the assistant is unavailable right now (the gateway is rate-limited or out of credit) — the queries below still run locally, and every figure they produce is computed in your browser'
+          ? 'the assistant is unavailable right now (rate-limited or out of credit) — the queries below still run locally, and every figure they produce is computed in your browser'
           : out.error,
       })
     }
@@ -110,15 +137,21 @@ export default async function handler(req, res) {
   }
 }
 
-async function call(key, model, messages, max_tokens) {
-  const r = await fetch(GATEWAY, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ model, messages, max_tokens, temperature: 0 }),
-  })
-  if (!r.ok) return { ok: false, status: r.status, error: `gateway ${r.status}: ${(await r.text()).slice(0, 300)}` }
+async function call({ name, url, key, model }, messages, max_tokens) {
+  let r
+  try {
+    r = await fetch(url, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ model, messages, max_tokens, temperature: 0 }),
+    })
+  } catch (e) {
+    // An unreachable provider must not end the chain — treat it as this provider being down.
+    return { ok: false, status: 503, error: `${name} unreachable: ${String(e).slice(0, 200)}` }
+  }
+  if (!r.ok) return { ok: false, status: r.status, error: `${name} ${r.status}: ${(await r.text()).slice(0, 300)}` }
   const json = await r.json()
-  return { ok: true, status: 200, model, text: json.choices?.[0]?.message?.content ?? '' }
+  return { ok: true, status: 200, model: name, text: json.choices?.[0]?.message?.content ?? '' }
 }
 
 function safeParse(s) {
