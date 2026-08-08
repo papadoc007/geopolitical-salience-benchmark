@@ -72,19 +72,16 @@ export function Chip({
   onClick,
   children,
   tone,
-  title,
 }: {
   active: boolean
   onClick: () => void
   children: ReactNode
   tone?: 'language' | 'model'
-  title?: string
 }) {
   const accent = tone === 'model' ? 'var(--color-model)' : 'var(--color-language)'
   return (
     <button
       type="button"
-      title={title}
       onClick={onClick}
       className="rounded-full border px-2.5 py-1 text-xs transition-colors"
       style={{

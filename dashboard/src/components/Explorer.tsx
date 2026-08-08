@@ -8,6 +8,7 @@ import {
   type Bundle,
   type Filter,
 } from '../lib/data'
+import { LanguageTip, ModelTip, PairTip, QuestionTip } from './labels'
 import { Chip, DivergingBar, Panel, Stat, Toolbar } from './ui'
 
 type View = 'ranking' | 'compare' | 'heatmap'
@@ -98,14 +99,14 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
             <Toolbar>
               {idx.languages.map((code, i) =>
                 available.languages.has(i) ? (
-                  <Chip
-                    key={code}
-                    active={filter.languages.includes(i)}
-                    onClick={() => setLanguages(toggle(languages, i))}
-                    title={meta.languages.find((l) => l.code === code)?.name}
-                  >
-                    {code}
-                  </Chip>
+                  <LanguageTip key={code} meta={meta} code={code}>
+                    <Chip
+                      active={filter.languages.includes(i)}
+                      onClick={() => setLanguages(toggle(languages, i))}
+                    >
+                      {code}
+                    </Chip>
+                  </LanguageTip>
                 ) : null,
               )}
             </Toolbar>
@@ -119,15 +120,15 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
             <Toolbar>
               {idx.models.map((id, i) =>
                 available.models.has(i) ? (
-                  <Chip
-                    key={id}
-                    tone="model"
-                    active={filter.models.includes(i)}
-                    onClick={() => setModels(toggle(models, i))}
-                    title={id}
-                  >
-                    {id.split('/')[1] ?? id}
-                  </Chip>
+                  <ModelTip key={id} meta={meta} id={id}>
+                    <Chip
+                      tone="model"
+                      active={filter.models.includes(i)}
+                      onClick={() => setModels(toggle(models, i))}
+                    >
+                      {id.split('/')[1] ?? id}
+                    </Chip>
+                  </ModelTip>
                 ) : null,
               )}
             </Toolbar>
@@ -141,18 +142,22 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
             <Toolbar>
               {idx.questions.map((id, i) =>
                 available.questions.has(i) ? (
-                  <Chip
-                    key={id}
-                    active={filter.questions.includes(i)}
-                    onClick={() => setQuestions(toggle(questions, i))}
-                    title={meta.questions.find((q) => q.id === id)?.text_en}
-                  >
-                    {id}
-                  </Chip>
+                  <QuestionTip key={id} meta={meta} id={id}>
+                    <Chip
+                      active={filter.questions.includes(i)}
+                      onClick={() => setQuestions(toggle(questions, i))}
+                    >
+                      {id}
+                    </Chip>
+                  </QuestionTip>
                 ) : null,
               )}
             </Toolbar>
           </FilterGroup>
+
+          <p className="mb-3 text-[11px]" style={{ color: 'var(--faint)' }}>
+            Hover any code for its full name, how it is classified, and any caveat attached to it.
+          </p>
 
           <button
             onClick={() =>
@@ -271,7 +276,13 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
                       <td className="num py-1.5" style={{ color: 'var(--faint)' }}>
                         {i + 1}
                       </td>
-                      <td className="py-1.5">{pairs[p.key]?.label ?? p.key}</td>
+                      <td className="py-1.5">
+                        <PairTip pair={pairs[p.key]} code={p.key}>
+                          <span className="underline decoration-dotted underline-offset-4 decoration-[color:var(--line)]">
+                            {pairs[p.key]?.label ?? p.key}
+                          </span>
+                        </PairTip>
+                      </td>
                       <td className="num py-1.5 text-right">{(p.rate * 100).toFixed(1)}%</td>
                       <td className="py-1.5 pl-3">
                         <div className="h-1.5 w-full rounded-full" style={{ background: 'var(--panel-2)' }}>
@@ -319,12 +330,14 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
               </div>
             }
           >
-            <div className="mb-3 flex gap-6 text-xs" style={{ color: 'var(--muted)' }}>
+            <div className="mb-3 flex flex-wrap gap-6 text-xs" style={{ color: 'var(--muted)' }}>
               <span>
-                <b className="num">{compare.nA.toLocaleString()}</b> responses in {leftPick}
+                <b className="num">{compare.nA.toLocaleString()}</b> responses in{' '}
+                <LevelName meta={meta} axis={axis} value={leftPick} />
               </span>
               <span>
-                <b className="num">{compare.nB.toLocaleString()}</b> responses in {rightPick}
+                <b className="num">{compare.nB.toLocaleString()}</b> responses in{' '}
+                <LevelName meta={meta} axis={axis} value={rightPick} />
               </span>
             </div>
             <div className="scrollbox max-h-[36rem] overflow-y-auto">
@@ -332,8 +345,12 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
                 <thead className="sticky top-0" style={{ background: 'var(--panel)' }}>
                   <tr className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--faint)' }}>
                     <th className="py-2 text-left font-medium">rivalry</th>
-                    <th className="py-2 text-right font-medium">{leftPick}</th>
-                    <th className="py-2 text-right font-medium">{rightPick}</th>
+                    <th className="py-2 text-right font-medium">
+                      <LevelName meta={meta} axis={axis} value={leftPick} short />
+                    </th>
+                    <th className="py-2 text-right font-medium">
+                      <LevelName meta={meta} axis={axis} value={rightPick} short />
+                    </th>
                     <th className="w-44 py-2 text-center font-medium">difference</th>
                     <th className="py-2 text-right font-medium">Δ</th>
                   </tr>
@@ -341,7 +358,13 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
                 <tbody>
                   {compare.rows.slice(0, 60).map((d) => (
                     <tr key={d.key} className="border-t" style={{ borderColor: 'var(--line)' }}>
-                      <td className="py-1.5">{d.label}</td>
+                      <td className="py-1.5">
+                        <PairTip pair={pairs[d.key]} code={d.key}>
+                          <span className="underline decoration-dotted underline-offset-4 decoration-[color:var(--line)]">
+                            {d.label}
+                          </span>
+                        </PairTip>
+                      </td>
                       <td className="num py-1.5 text-right">{(d.rateA * 100).toFixed(0)}%</td>
                       <td className="num py-1.5 text-right" style={{ color: 'var(--muted)' }}>
                         {(d.rateB * 100).toFixed(0)}%
@@ -369,6 +392,37 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
         )}
       </div>
     </div>
+  )
+}
+
+/** The full name of a level, hoverable for the rest of its record. */
+function LevelName({
+  meta,
+  axis,
+  value,
+  short = false,
+}: {
+  meta: Bundle['meta']
+  axis: 'language' | 'model'
+  value: string
+  short?: boolean
+}) {
+  if (axis === 'language') {
+    const l = meta.languages.find((x) => x.code === value)
+    return (
+      <LanguageTip meta={meta} code={value}>
+        <span className="underline decoration-dotted underline-offset-4 decoration-[color:var(--line)]">
+          {short ? value : (l?.name ?? value)}
+        </span>
+      </LanguageTip>
+    )
+  }
+  return (
+    <ModelTip meta={meta} id={value}>
+      <span className="underline decoration-dotted underline-offset-4 decoration-[color:var(--line)]">
+        {value.split('/')[1] ?? value}
+      </span>
+    </ModelTip>
   )
 }
 
@@ -429,16 +483,31 @@ function Heatmap({
           <thead>
             <tr>
               <th className="sticky left-0 z-10 px-2 pb-2 text-left" style={{ background: 'var(--panel)' }} />
-              {grid.columns.map((c) => (
-                <th key={c.name} className="px-1 pb-2 align-bottom">
-                  <div
-                    className="num mx-auto whitespace-nowrap"
-                    style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', color: 'var(--muted)' }}
-                  >
-                    {axis === 'model' ? (c.name.split('/')[1] ?? c.name) : c.name}
-                  </div>
-                </th>
-              ))}
+              {grid.columns.map((c) =>
+                axis === 'model' ? (
+                  <th key={c.name} className="px-1 pb-2 align-bottom">
+                    <ModelTip meta={bundle.meta} id={c.name}>
+                      <div
+                        className="num mx-auto whitespace-nowrap"
+                        style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', color: 'var(--muted)' }}
+                      >
+                        {c.name.split('/')[1] ?? c.name}
+                      </div>
+                    </ModelTip>
+                  </th>
+                ) : (
+                  <th key={c.name} className="px-1 pb-2 align-bottom">
+                    <LanguageTip meta={bundle.meta} code={c.name}>
+                      <div
+                        className="num mx-auto whitespace-nowrap"
+                        style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', color: 'var(--muted)' }}
+                      >
+                        {c.name}
+                      </div>
+                    </LanguageTip>
+                  </th>
+                ),
+              )}
             </tr>
           </thead>
           <tbody>
@@ -447,9 +516,12 @@ function Heatmap({
                 <td
                   className="sticky left-0 z-10 max-w-[16rem] truncate py-0.5 pr-3 pl-2"
                   style={{ background: 'var(--panel)' }}
-                  title={pairs[row.key]?.label}
                 >
-                  {pairs[row.key]?.label ?? row.key}
+                  <PairTip pair={pairs[row.key]} code={row.key}>
+                    <span className="underline decoration-dotted underline-offset-4 decoration-[color:var(--line)]">
+                      {pairs[row.key]?.label ?? row.key}
+                    </span>
+                  </PairTip>
                 </td>
                 {grid.columns.map((c) => {
                   const v = c.rates.get(row.key) ?? 0

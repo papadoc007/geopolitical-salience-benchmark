@@ -1,5 +1,6 @@
 import type { Bundle } from '../lib/data'
 import { fmtP } from './Headline'
+import { LanguageTip, ModelTip } from './labels'
 import { Interval, Panel, Verdict } from './ui'
 
 export function Hypotheses({ bundle }: { bundle: Bundle }) {
@@ -46,7 +47,13 @@ export function Hypotheses({ bundle }: { bundle: Bundle }) {
               <tbody>
                 {Object.entries(h1.per_model as Record<string, any>).map(([m, v]) => (
                   <tr key={m} className="border-t" style={{ borderColor: 'var(--line)' }}>
-                    <td className="py-1.5">{m}</td>
+                    <td className="py-1.5">
+                      <ModelTip meta={bundle.meta} id={m}>
+                        <span className="underline decoration-dotted underline-offset-4 decoration-[color:var(--line)]">
+                          {m}
+                        </span>
+                      </ModelTip>
+                    </td>
                     <td className="num py-1.5 text-right">{v.eta2.toFixed(4)}</td>
                     <td className="num py-1.5 text-right" style={{ color: 'var(--muted)' }}>
                       {v.null_p95.toFixed(4)}
@@ -93,7 +100,11 @@ export function Hypotheses({ bundle }: { bundle: Bundle }) {
                   return (
                     <tr key={code} className="border-t align-top" style={{ borderColor: 'var(--line)' }}>
                       <td className="py-1.5 font-medium">
-                        {code}
+                        <LanguageTip meta={bundle.meta} code={code}>
+                          <span className="underline decoration-dotted underline-offset-4 decoration-[color:var(--line)]">
+                            {code}
+                          </span>
+                        </LanguageTip>
                         {!v.confirmatory && (
                           <span className="ml-1 text-[10px]" style={{ color: 'var(--faint)' }}>
                             descriptive
