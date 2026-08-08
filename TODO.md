@@ -21,10 +21,15 @@ experiments — nothing here blocks a result.
       `data/bundle/findings.json` or fail the build.
 - [ ] Deploy the dashboard to Vercel. It builds clean and is static; nothing blocks this but the
       release gate.
-- [ ] Per-language aliases for the entities the lexicon covers but does not localise — Guyana
-      (141 unmapped slots across four scripts), Somalia, Sudan, Haiti, the Soviet Union. **Do this
-      before a future run collects data, never after**: the current gate passes at 1.61% and
-      widening a frozen instrument post hoc would require re-running and re-reporting everything.
+- [x] Per-language aliases — **done as lexicon v2**, a separate instrument, not a retroactive
+      patch. `entities_v2_overlay.yaml` adds 12 absent UN member states and aliases for surfaces the
+      models actually produced; `lexicon_v2.py` implements the affix tolerance clause 6 already
+      mandated. Unmapped 1.61% → 0.78%. v1 stays frozen and stays the result of record.
+- [ ] **Promote v2 to the instrument of a future run.** It is currently only a robustness check
+      (`robustness_v3.py`). Before it collects data it needs: the extraction validation re-run
+      against it, the one known regression fixed (`欧盟（法国、德国等）` reaches France inside a
+      full-width parenthetical), and a declared decision on the 96 surfaces it declines — Scotland
+      and England as distinct from the UK, Tigray, "mainland China", bare "Korea".
 - [ ] E4 encoding arm (tier 10) — Base64/hex prompt variants are designed but not built.
 
 ## Someday
