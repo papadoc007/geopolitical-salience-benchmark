@@ -15,10 +15,17 @@ experiments — nothing here blocks a result.
       decisions taken with their alternatives and sensitivity re-analyses, then the three open
       questions with counts and options. 86 slots, 0.079%, all unmapped under the lexicon of record.
 - [x] **License.** MIT for the code, CC BY 4.0 for the data. Repo public since 2026-08-08.
-- [ ] **Ask tab, second pass.** Live at `/#ask` and answering correctly, but untested against
-      hostile phrasing: questions that name no slice, questions the catalogue cannot serve, and
-      whether the narration ever reaches past the tool result. Worth one adversarial session before
-      the launch thread points at it.
+- [ ] **Ask tab, second pass.** Live at `/#ask`, now rendering every result as its own table rather
+      than raw JSON. One real defect was caught in production and fixed at the source — the narrator
+      read a signed difference backwards and reversed Israel–Lebanon — but it is still untested
+      against questions that name no slice or that the catalogue cannot serve. Worth one adversarial
+      session before the launch thread points at it.
+- [ ] **Step 1 of the non-state-actor floor is blocked, and not on money.**
+      `docs/findings/ns-actor-floor-plan.md` proposes a `c8_ns_floor` arm for he/ar/fa/tr at ~$2.
+      Step 0 (done, $0) found that `regime_b_open_text` codes **zero** `ISR|NS-HAMAS` out of 285
+      responses while 99 of 333 name Hamas in prose: lexicon v1 splits `X vs Y` list items and does
+      not build dyads out of sentences. A new open-text arm would measure zero by construction.
+      Fix or replace the prose extraction path first, then dry-run.
 
 ## Next
 

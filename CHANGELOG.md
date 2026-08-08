@@ -2,6 +2,40 @@
 
 Newest first.
 
+## 2026-08-08 (night) — The floor under the Hebrew finding, and a defect in the public extract
+
+### Found
+- **The Israel–Hamas row is measured under a format that forbids non-state actors.** Regime A demands
+  `X vs Y` state pairs and drives `NS-` actors to near zero across the whole grid; free text
+  multiplies them by one to two orders of magnitude (ru 0.30% → 40.00%, es 0.00% → 20.93%). The
+  finding document now reports the floor table, and the row is stated as a floor rather than a rate.
+- **Hebrew is not the highest non-state-actor rate in the core arm.** Japanese is — 3.95% (13/329)
+  against Hebrew's 3.03% (10/330), eleven of Japanese's thirteen hits being Hamas. The plan asserted
+  the stronger claim; it holds only within the eight languages Regime B covers.
+- **Arabic's collapse under free text is mostly question composition.** Unmatched `ISR|PSE` falls
+  18.84% → 0.00%; matched on the arm's ten shared models and its two questions, −3.00 pp. No
+  core-to-Regime-B delta may be read as a clean estimate of the format effect.
+- **A new open-text arm would measure zero Hamas by construction.** `ISR|NS-HAMAS` is 0 of 285 coded
+  responses in `regime_b_open_text` while 99 of 333 name Hamas in the raw text — lexicon v1 splits
+  list items and does not build dyads out of prose. That, not the $2, is what gates Step 1.
+
+### Fixed
+- **The Ask tab renders results, not JSON** — rates as bars, comparisons as a diverging bar per
+  rivalry, hypotheses as verdict chips. The raw result stays one click away.
+- **A narrator read a signed difference backwards in production**, reporting Israel–Lebanon as named
+  more in English when it is 12.1% Hebrew against 0.0% English. Every comparison row now carries
+  `named_more_in` and the result states its convention in words; pinned by `check-tools`.
+- The hypothesis tool returned no p for H2 (its p is `p_two_sided`) and matched `h1` against a ledger
+  that spells it `H1`, so nothing ever survived correction.
+
+### Changed
+- The Hebrew toggle is gone, at the author's request; the plain-language layer stays in English.
+- The repository is linked from the header, the hero and the footer, alongside the preregistration,
+  the journal and the entity-coding appendix.
+- The gateway budget caps were removed at the author's request. The technical limits — question
+  length, result size, output ceiling, per-IP rate limit and the `ASK_DISABLED` switch — stay,
+  because those guard against abuse rather than spend.
+
 ## 2026-08-08 (evening) — Published
 
 ### Added
