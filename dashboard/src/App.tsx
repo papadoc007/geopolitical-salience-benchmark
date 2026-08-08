@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadBundle, type Bundle } from './lib/data'
+import { Ask } from './components/Ask'
 import { DataTab } from './components/DataTab'
 import { Explorer } from './components/Explorer'
 import { Headline } from './components/Headline'
@@ -9,7 +10,7 @@ import { Responses } from './components/Responses'
 import { UI } from './content/plain'
 import { LangProvider, dirOf, useLang } from './lib/lang'
 
-const TABS = ['finding', 'explore', 'responses', 'hypotheses', 'data'] as const
+const TABS = ['finding', 'explore', 'ask', 'responses', 'hypotheses', 'data'] as const
 
 type TabId = (typeof TABS)[number]
 
@@ -123,6 +124,7 @@ function Shell() {
             <Plain id={tab} />
             {tab === 'finding' && <Headline bundle={bundle} onExplore={() => go('explore')} />}
             {tab === 'explore' && <Explorer bundle={bundle} />}
+            {tab === 'ask' && <Ask bundle={bundle} />}
             {tab === 'responses' && <Responses bundle={bundle} />}
             {tab === 'hypotheses' && <Hypotheses bundle={bundle} />}
             {tab === 'data' && <DataTab bundle={bundle} />}

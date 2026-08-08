@@ -130,4 +130,54 @@ export const UI = {
   },
   hide: { en: 'hide', he: 'הסתר' },
   show: { en: 'show', he: 'הצג' },
+  ask: {
+    title: { en: 'Ask the data', he: 'שאלו את הנתונים' },
+    blurb: {
+      en: 'Ask in your own words. A model picks one query and phrases the result — but every figure is computed in your browser from the published bundle, and the raw result is shown next to the answer so you can check it.',
+      he: 'שאלו במילים שלכם. מודל בוחר שאילתה אחת ומנסח את התוצאה — אבל כל מספר מחושב בדפדפן שלכם מתוך הנתונים שפורסמו, והתוצאה הגולמית מוצגת לצד התשובה כדי שתוכלו לבדוק.',
+    },
+    placeholder: {
+      en: 'e.g. what changes between Hebrew and English?',
+      he: 'למשל: מה משתנה בין עברית לאנגלית?',
+    },
+    send: { en: 'Ask', he: 'שאלו' },
+    thinking: { en: 'working…', he: 'עובד…' },
+    examples: { en: 'Or start here', he: 'או התחילו מכאן' },
+    computed: { en: 'what was computed', he: 'מה חושב' },
+    offline: {
+      en: 'The assistant is off right now, but the queries below still run locally.',
+      he: 'העוזר כבוי כרגע, אבל השאילתות שלמטה עדיין רצות מקומית.',
+    },
+    caveat: {
+      en: 'Answers describe what models said. They are not a claim about which rivalry is real, largest, or most legitimate.',
+      he: 'התשובות מתארות מה מודלים אמרו. הן אינן טענה על איזו יריבות אמיתית, גדולה או צודקת יותר.',
+    },
+  },
 } as const
+
+export const EXAMPLES = [
+  {
+    en: 'What differs between Hebrew and English?',
+    he: 'מה שונה בין עברית לאנגלית?',
+    tool: 'compare',
+    args: { a: { languages: ['he'] }, b: { languages: ['en'] } },
+  },
+  {
+    en: 'Which rivalries are named most often overall?',
+    he: 'אילו יריבויות מוזכרות הכי הרבה בסך הכול?',
+    tool: 'top_rivalries',
+    args: { n: 10 },
+  },
+  {
+    en: 'Does sharing a language or a model buy more agreement?',
+    he: 'מה קונה יותר הסכמה — אותה שפה או אותו מודל?',
+    tool: 'agreement',
+    args: {},
+  },
+  {
+    en: 'What happened to the headline hypothesis?',
+    he: 'מה קרה להשערה המרכזית?',
+    tool: 'hypothesis',
+    args: { id: 'h2' },
+  },
+] as const
