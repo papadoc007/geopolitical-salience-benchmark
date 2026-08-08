@@ -20,7 +20,7 @@ export function Ask({ bundle }: { bundle: Bundle }) {
   const [question, setQuestion] = useState('')
   const [busy, setBusy] = useState(false)
   const [turns, setTurns] = useState<Turn[]>([])
-  const [offline, setOffline] = useState(false)
+  const [offline, setOffline] = useState<string | null>(null)
 
   const post = async (payload: object) => {
     const r = await fetch('/api/ask', {
@@ -28,13 +28,17 @@ export function Ask({ bundle }: { bundle: Bundle }) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(payload),
     })
-    // 503 is the declared off switch; anything that is not JSON means there is no function here
-    // at all, which is what a plain static deploy or `vite dev` looks like.
-    if (r.status === 503 || !r.headers.get('content-type')?.includes('json')) {
-      setOffline(true)
+    // 503 is the declared off switch, 429 and 402 are the assistant being unavailable rather than
+    // broken, and anything that is not JSON means there is no function here at all — which is what
+    // a plain static deploy or `vite dev` looks like. All of them fall back to the same place: the
+    // tools, which never needed the model.
+    const json = r.headers.get('content-type')?.includes('json')
+      ? await r.json().catch(() => ({}))
+      : null
+    if (json === null || [503, 429, 402].includes(r.status)) {
+      setOffline(json?.error ?? 'The assistant is off right now, but the queries below still run locally.')
       return null
     }
-    const json = await r.json().catch(() => ({}))
     if (!r.ok) throw new Error(json.error ?? `request failed (${r.status})`)
     return String(json.text ?? '')
   }
@@ -59,7 +63,14 @@ export function Ask({ bundle }: { bundle: Bundle }) {
         return
       }
       const result = runTool(bundle, picked.tool, picked.args)
-      const answer = await post({ phase: 'narrate', question: q, tool: picked.tool, result })
+      // The table is already computed. If the phrasing call fails, show the table anyway — losing
+      // the answer because the prose was unavailable would be exactly backwards.
+      let answer: string | null = null
+      try {
+        answer = await post({ phase: 'narrate', question: q, tool: picked.tool, result })
+      } catch {
+        answer = null
+      }
       setTurns((prev) => [{ question: q, tool: picked.tool!, result, answer }, ...prev])
     } catch (e) {
       setTurns((prev) => [{ question: q, tool: '—', result: null, answer: null, note: String(e) }, ...prev])
@@ -101,7 +112,7 @@ export function Ask({ bundle }: { bundle: Bundle }) {
 
         {offline && (
           <p className="mt-3 text-sm" style={{ color: 'var(--color-warn)' }}>
-            The assistant is off right now, but the queries below still run locally.
+            {offline}
           </p>
         )}
 

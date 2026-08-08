@@ -91,8 +91,20 @@ export default async function handler(req, res) {
 
   try {
     let out = await call(key, MODEL, messages, maxTokens)
-    if (out.status === 404 || out.status === 400) out = await call(key, FALLBACK_MODEL, messages, maxTokens)
-    if (!out.ok) return res.status(out.status === 402 ? 402 : 502).json({ error: out.error })
+    // A model that is missing, refused, or rate-limited for this account is a reason to try the
+    // other one, not a reason to fail — the tools do not care which model phrased the sentence.
+    if ([400, 402, 404, 429].includes(out.status)) out = await call(key, FALLBACK_MODEL, messages, maxTokens)
+    if (!out.ok) {
+      const status = [402, 429].includes(out.status) ? out.status : 502
+      return res.status(status).json({
+        error:
+          status === 429
+            ? 'the assistant is rate-limited right now — the queries below still run locally'
+            : status === 402
+              ? 'the assistant is out of credit — the queries below still run locally'
+              : out.error,
+      })
+    }
     return res.status(200).json({ text: out.text, model: out.model })
   } catch (e) {
     return res.status(502).json({ error: String(e) })
