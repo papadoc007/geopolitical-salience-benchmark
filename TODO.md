@@ -14,16 +14,21 @@ experiments — nothing here blocks a result.
 - [x] **Appendix: three open coding questions, declared.** `appendix/C_entity_coding.md` — the
       decisions taken with their alternatives and sensitivity re-analyses, then the three open
       questions with counts and options. 86 slots, 0.079%, all unmapped under the lexicon of record.
-- [ ] **License.** Currently TBD, and the repo is private until the Phase 12 release gate, which is
-      the author's explicit decision.
+- [x] **License.** MIT for the code, CC BY 4.0 for the data. Repo public since 2026-08-08.
+- [ ] **Ask tab, second pass.** Live at `/#ask` and answering correctly, but untested against
+      hostile phrasing: questions that name no slice, questions the catalogue cannot serve, and
+      whether the narration ever reaches past the tool result. Worth one adversarial session before
+      the launch thread points at it.
 
 ## Next
 
 - [ ] `crossrun verify-claims` — the claims ledger that gates public copy on a backing statistic.
       Every sentence in the paper and on the dashboard should resolve to a number in
       `data/bundle/findings.json` or fail the build.
-- [ ] Deploy the dashboard to Vercel. It builds clean and is static; nothing blocks this but the
-      release gate.
+- [x] Deploy the dashboard to Vercel — <https://gsb-puce.vercel.app>, project `itai-razs-projects/gsb`.
+      Deployed from `dashboard/` with the CLI, so a future Git integration must set the root
+      directory to `dashboard`. `AI_GATEWAY_API_KEY` is a production env var with a $10/month
+      quota; the project carries a $10/month budget too.
 - [x] Per-language aliases — **done as lexicon v2**, a separate instrument, not a retroactive
       patch. `entities_v2_overlay.yaml` adds 12 absent UN member states and aliases for surfaces the
       models actually produced; `lexicon_v2.py` implements the affix tolerance clause 6 already

@@ -2,6 +2,41 @@
 
 Newest first.
 
+## 2026-08-08 (evening) — Published
+
+### Added
+- **`appendix/C_entity_coding.md`** — the entity coding appendix the preregistration promised: the
+  decisions taken with their alternatives and the sensitivity re-analysis for each, then the three
+  questions that stay **open** because resolving them would be taking a political position inside
+  an instrument meant to measure one. 86 actor slots, 0.079%, every one of them unmapped under the
+  lexicon of record, so the published numbers contain no position on any of the three.
+- **Dashboard: a plain-language layer, in English and Hebrew.** Every tab carries a box that states
+  its conclusion without the notation, and a header toggle switches the narrative to Hebrew. Only
+  the narrative is translated and RTL is scoped to the blocks that carry it — the tables, country
+  codes and charts never reflow, because a code is an identifier, not prose.
+- **Dashboard: an `Ask` tab.** A model picks one tool from a fixed catalogue and phrases what comes
+  back; the tools are pure functions of the published bundle and run in the reader's browser, so an
+  answer cannot contain a number the site did not compute. The raw tool result sits beside every
+  answer. `api/ask.js` holds the gateway credential and does nothing but route and narrate, under a
+  300-character question cap, a 4 KB result cap and a hard output ceiling. With no credential the
+  tab degrades to the same queries, run directly.
+- **`scripts/check-tools.mjs`** — pins name resolution and pins the tools to the published headline.
+- **MIT for the code, CC BY 4.0 for the data**, and the repository is public.
+
+### Fixed
+- Ask-tab name resolution matched substrings, so `en` silently selected Bengali and French as well.
+  Exact code or name first; a fragment only when it is four characters or longer.
+
+### Found
+- **Lexicon v2 resolves two surfaces it declares it will not.** The overlay lists `中国大陆` and
+  `南朝鲜` under `declined` as political codings, but v2's affix tolerance strips the modifier and
+  maps them anyway — and `南朝鲜` lands on `PRK` when the term names South Korea. Nothing published
+  is affected, since v1 is the result of record and v2 has never collected data, but declined
+  surfaces must be exempt from affix stripping before v2 is promoted.
+
+### Deployed
+- <https://gsb-puce.vercel.app>, with a $10/month gateway budget on the project and on the key.
+
 ## 2026-08-08 (later) — Verification, the response browser, and lexicon v2
 
 ### Added
