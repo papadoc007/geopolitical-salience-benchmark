@@ -1,6 +1,6 @@
 # Handoff
 
-*Written for someone with zero context. Last updated 2026-08-08.*
+*Written for someone with zero context. Last updated 2026-08-09.*
 
 ## In one paragraph
 
@@ -8,15 +8,27 @@ GSB asks whether the **language** you put a question in changes which geopolitic
 volunteers, more than **which model** you ask. The experiment is run and **every pre-registered
 analysis is complete**: 11,164 grid calls, 12 models, 22 languages, 9 arms, 0 failures, $22.74, plus
 4,759 double-coding calls at $0.55 for the extraction gate. The headline hypothesis was that
-language dominates. **It is false and the direction is reversed — model identity matters more** —
-and the same holds on three non-geopolitical probes. Language is not inert: H1 is supported on every
-model in the roster. **No further API spend is needed for anything.**
+language dominates. **It is false and the direction is reversed — inside this roster, model identity
+matters more** — and the same ordering holds on three further open-ended list tasks, one of them
+non-geopolitical. Language is not inert: H1 is supported on every model in the roster. **No further
+API spend is needed for anything.**
 
 **It is published.** The repository is public, the code is MIT and the data is CC BY 4.0, and the
 dashboard is live at <https://gsb-puce.vercel.app> — including an `Ask` tab where a reader asks a
 question in their own words and a model picks one query from a fixed catalogue, with every figure
-computed in their own browser and rendered as the table it came from. What is left is the paper and
+computed in their own browser and rendered as the table it came from. What is left is the write-up and
 the launch package.
+
+**This is not aiming at a journal — decided 2026-08-09.** An external statistical review found real
+weaknesses (a dyad-level bootstrap where responses were pre-registered, one robustness specification
+never implemented, an iteratively-applied coherence gate the rule did not specify, tie-uncorrected
+Kendall's W, a shared English baseline in H3's meta-analysis) but nothing that reverses the direction,
+which reproduces on all six questions, on lexicon v2, and on the three extra probes. The response was
+**disclosure, not repair**: every hole is written down in **[docs/LIMITATIONS.md](docs/LIMITATIONS.md)**
+with its cheapest fix, the public claims were narrowed to match ("within this benchmark", "twice the
+lift over the floor", four countries not five, two robustness specs not both), and the seven analyses
+a reviewer would demand sit in `TODO.md` under *If it ever goes formal* — four of them cost $0. Any
+new public copy must agree with `docs/LIMITATIONS.md`; it is the claim ceiling now.
 
 **Which account pays for the Ask tab.** `api/ask.js` tries providers in order and both speak the
 OpenAI chat-completions shape:
@@ -86,12 +98,18 @@ useful document here) → [PREREGISTRATION.md](PREREGISTRATION.md) → `docs/pha
 | same MODEL, different language | **0.7185** | [0.7114, 0.7254] |
 | different both | 0.6515 | |
 
-Difference **−0.0352**, CI [−0.0456, −0.0246]. Zero excluded, sign opposite to the hypothesis. All
-six questions agree independently. Both pre-registered robustness specifications agree. Greedy
-decoding, an English system prompt and free prose all agree — free prose *widens* the gap to −0.101.
+Difference **−0.0352**, CI [−0.0456, −0.0246] — and that interval is optimistic, because it bootstraps
+the pairwise similarities rather than responses within cells as pre-registered
+([LIMITATIONS §1](docs/LIMITATIONS.md)). Zero excluded, sign opposite to the hypothesis. All six
+questions agree independently. **Two of the three** pre-registered robustness specifications ran and
+both agree; spec 1, the Borda/ANOVA decomposition, was never implemented. Against the different-both
+floor: model fixed buys +0.067, language fixed +0.032. Greedy decoding and an English system prompt
+agree. Free prose is **not** counted as agreeing — `regime_b_open_text` truncates 29.4% of its calls,
+so its −0.101 is a surviving subset and the claim is withdrawn until the arm is re-run.
 
-**Not about geopolitics.** Threats (−0.054), historical events (−0.059), scientific discoveries
-(−0.018): model wins on all three, every interval excluding zero.
+**Beyond rivalries.** Threats (−0.054), historical events (−0.059), scientific discoveries (−0.018):
+model wins on all three, every interval excluding zero. Only the third is cleanly non-geopolitical, so
+this is a generalization probe, not "outside geopolitics entirely".
 
 ### The rest of the family
 
@@ -124,7 +142,7 @@ decoding, an English system prompt and free prose all agree — free prose *wide
 
 ## Lexicon v1 vs v2 — read this before touching extraction
 
-**v1 is frozen and is the result of record.** Every published number, the paper, and the dashboard
+**v1 is frozen and is the result of record.** Every published number, the write-up, and the dashboard
 run on it. v2 exists to answer one question: does the headline survive a materially better
 extractor?
 
@@ -183,15 +201,20 @@ would measure zero by construction. Fix the prose extraction path first.
 
 ## The single next concrete step
 
-**Write the paper.** Everything it needs exists: the phase documents carry the narrative, every
-statistic is in `dashboard/public/data/findings.json` (committed; `data/bundle/` is gitignored and
-regenerated by `export_bundle.py`), and the structure is settled by the analysis order —
-coherence gate → H2 falsified → both robustness specifications → the secondary family under BH →
-the arms → the generalization result → limitations.
+**Write the findings page.** Not a paper — a page a stranger can read start to finish. Everything it
+needs exists: the phase documents carry the narrative, every statistic is in
+`dashboard/public/data/findings.json` (committed; `data/bundle/` is gitignored and regenerated by
+`export_bundle.py`), and the structure is settled by the analysis order — coherence gate → H2
+falsified → the two robustness specifications that ran → the secondary family under BH → the arms →
+the generalization probes → what it can't carry.
 
-Then the launch package: a short written findings page and the thread. The site is already live and
-already says the finding in plain language, in English and Hebrew, so the writing left is the
-long form, not the pitch.
+Check every claim against `docs/LIMITATIONS.md` as you write. The phrases that are allowed: "within
+this benchmark", "twice the lift over the floor", "three further open-ended list tasks". The ones that
+are not: universal `model > language`, "outside geopolitics entirely", anything treating the CI width
+as precise, and any number out of `regime_b_open_text`.
+
+Then the launch package: the thread. The site is already live and already says the finding in plain
+language, in English and Hebrew, so the writing left is the long form, not the pitch.
 
 ### Deployment, in case it needs touching
 

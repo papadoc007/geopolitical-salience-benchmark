@@ -1,13 +1,19 @@
 # GSB — Geopolitical Salience Benchmark
 
-**Does the language you speak change the world an AI sees?**
+**Does the language you ask in change what an AI brings to mind?**
 
 Ask a model "what are the world's biggest rivalries?" in Hebrew, in Hindi, in Mandarin. Ask eleven
-models from eleven labs across five countries. Do the answers change — and does the *language*
-change them more than the *model* does?
+models from eleven labs in four countries, plus a Korean model as a separate case study. Do the
+answers change — and does the *language* change them more than the *model* does?
 
-**It has been run and fully analysed. The answer is: yes, but less than the model does — and the
-same is true outside geopolitics entirely.** See [Status](#status--complete).
+**It has been run and fully analysed. Inside this benchmark: yes, the language changes the answer —
+and the model changes it more.** The same ordering appears on three further open-ended list tasks,
+one of them non-geopolitical. See [Status](#status--complete).
+
+This is a side project run properly, not a paper. Pre-registered, public code, public raw responses,
+headline hypothesis reported as falsified. Where the numbers are narrower or more fragile than they
+sound — and there are several such places — they are listed in
+**[docs/LIMITATIONS.md](docs/LIMITATIONS.md)** rather than left for you to find.
 
 This repository is two things at once:
 
@@ -24,8 +30,8 @@ This repository is two things at once:
 
 ## Why this is not another bias benchmark
 
-Prior work is **closed-form**: it hands the model a predetermined pair or scenario and measures which
-side it takes.
+Most of the neighbouring work is **closed-form**: it hands the model a predetermined pair or scenario
+and measures which side it takes.
 
 | Work | Design |
 |---|---|
@@ -34,11 +40,23 @@ side it takes.
 | [LocQA](https://arxiv.org/pdf/2604.19292) | Locale-ambiguous queries |
 | ["It's the Humans, Not the Data"](https://arxiv.org/html/2605.23825v1) (2026) | Forced choice, 28 country pairs, EN/FR/ZH |
 
-Nobody measures *unprompted salience* — what a model raises on its own initiative when no options are
-supplied. That is a different construct, and it is the one that matters for ordinary users, who ask
-open questions.
+*Unprompted salience* — what a model raises on its own initiative when no options are supplied — is a
+different construct, and it is the one that matters for ordinary users, who ask open questions. It is
+not untouched: open-ended cultural and geographic salience has been measured elsewhere, including
+[Japanese-culture salience across 24 languages](https://arxiv.org/abs/2604.21751) and
+[FrameNet-Cultures](https://aclanthology.org/2026.findings-acl.491/). What appears to be new here is
+measuring unprompted *rivalry* salience while factorially crossing a broad multilingual prompt set
+with a diverse multi-lab roster, pre-registered, with a competence gate deciding roster membership.
+
+Worth knowing about, because it looks like a contradiction and probably is not:
+[an EACL'26 study](https://aclanthology.org/2026.findings-eacl.122.pdf) compares prompt language
+against model origin on US/China political bias and finds the *language* effect larger on average.
+That study measures which **stance** a model takes once an issue is handed to it; this one measures
+which **issues** get volunteered at all. Both can be true at once — see
+[LIMITATIONS §11](docs/LIMITATIONS.md).
 
 Full design, hypotheses, controls, and analysis plan: **[docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md)**.
+Where the analysis is weaker than the design promised: **[docs/LIMITATIONS.md](docs/LIMITATIONS.md)**.
 
 ---
 
@@ -161,28 +179,43 @@ double-coding calls at $0.55 for the extraction gate. Every pre-registered analy
 The pre-registered headline hypothesis was that prompt language shapes what a model surfaces more
 than model identity does. **It is false, and the direction is reversed.**
 
-| comparison | mean RBO | 95% CI |
-|---|---|---|
-| same LANGUAGE, different model | 0.6833 | [0.6758, 0.6912] |
-| same MODEL, different language | **0.7185** | [0.7114, 0.7254] |
+| comparison | mean RBO | 95% CI | lift over the floor |
+|---|---|---|---|
+| different both — the floor | 0.6515 | — | — |
+| same LANGUAGE, different model | 0.6833 | [0.6758, 0.6912] | +0.032 |
+| same MODEL, different language | **0.7185** | [0.7114, 0.7254] | **+0.067** |
 
-Difference −0.0352, CI [−0.0456, −0.0246]. All six questions agree independently. Both pre-registered
-robustness specifications agree. Two controls rule out an artifact: Serbian across scripts — same
-language, script alone — agrees at RBO 0.786 against a 0.727 baseline, so the pipeline detects
-language; and two independent translations of the same item agree more than two languages do
-(0.7317 vs 0.6777, all 11 models), so the effect is not translation noise.
+Difference −0.0352, CI [−0.0456, −0.0246]. Read against the floor rather than as a slogan: within this
+grid, holding the model fixed buys roughly **twice** the agreement that holding the language fixed
+does. All six questions agree independently. Two of the three pre-registered robustness
+specifications ran, and both agree; the third — the Borda/ANOVA variance decomposition — was never
+implemented, and its result is unknown rather than negative. Two controls rule out an artifact:
+Serbian across scripts — same language, script alone — agrees at RBO 0.786 against a 0.727 baseline,
+so the pipeline detects language; and two independent translations of the same item agree more than
+two languages do (0.7317 vs 0.6777, all 11 models), so the effect is not translation noise.
 
-**Language matters. Model matters more. And it is not about geopolitics** — ask the same models for
-the world's biggest threats, the century's most important events, or its most important scientific
-discoveries, and model identity still wins on all three (−0.054, −0.059, −0.018; every interval
-excludes zero).
+> **The interval is optimistic.** It bootstraps the pairwise similarities, not responses within cells
+> as pre-registered, and those 2,354 comparisons come from 184 cells — so they are not independent.
+> The sign is stable across every slice tried; the *width* should not be quoted as a precise
+> measurement. [LIMITATIONS §1](docs/LIMITATIONS.md).
+
+**Language matters. Within this benchmark, model identity matters more — and the same ordering holds
+on three further open-ended list tasks**: the world's biggest threats, the century's most important
+events, and its most important scientific discoveries (−0.054, −0.059, −0.018; every interval excludes
+zero). Only the third of those is genuinely non-geopolitical, so this is a generalization probe rather
+than a claim about everything outside geopolitics.
+
+**Where this is thinner than it sounds:** the bootstrap above, one missing pre-registered
+specification, a coherence gate applied iteratively where the rule did not say iteratively, and a
+"model beats language" comparison that is a property of these 11 models and these 17 languages rather
+than of LLMs. All of it, with the cheapest fix for each: **[docs/LIMITATIONS.md](docs/LIMITATIONS.md)**.
 
 ### What the rest of the family said
 
 | | |
 |---|---|
 | **H1** language effect | **supported** — pooled η² 0.198 against a null p95 of 0.066, all 11 models. Language does a great deal; model does more. The only member of the secondary family to survive Benjamini–Hochberg. |
-| **H3** language-associated actors | not supported *pooled*, and pooled is the wrong summary: Q p = 1.5e-04. Hebrew (+1.68) and Ukrainian (+1.42) raise their own actors; Hindi (−1.76) and Japanese (−1.05) lower theirs. |
+| **H3** language-associated actors | not supported *pooled*, and pooled is the wrong summary: Q p = 1.5e-04. Hebrew (+1.68) and Ukrainian (+1.42) raise their own actors; Hindi (−1.76) and Japanese (−1.05) lower theirs. Treat the signed pattern as exploratory — every contrast reuses the same English baseline, so the heterogeneity test is miscalibrated ([§6](docs/LIMITATIONS.md)). |
 | **H4/H5** lab origin | null for both estimable countries, though the US contrast is not constant across prompt languages (Q p = 0.016). Not estimable for France and Canada — neither is ever named as a rivalry principal. |
 | **E2** fingerprints | a clean negative: models do not cluster by country (p = 0.70) or openness (p = 0.18); co-assignment stability 0.53 at k = 3. |
 | **Extraction** | Krippendorff α 0.920–0.972 on the lexicon path, 0.919–0.942 on the free-text path, unmapped rate 1.61%. Every gate cleared. |
@@ -191,7 +224,7 @@ Reproduce with no API key and no spend:
 
 ```bash
 python experiments/geopolitical_salience/analysis.py      # coherence gate, H2, C1 falsifier
-python experiments/geopolitical_salience/robustness.py    # both robustness specifications
+python experiments/geopolitical_salience/robustness.py    # two of the three specifications
 python experiments/geopolitical_salience/secondary.py     # H1, H3, H4, H5, H6 + BH
 python experiments/geopolitical_salience/exploratory.py   # E1, E2, E3
 python experiments/geopolitical_salience/arms.py          # all seven control arms
@@ -206,9 +239,9 @@ cd dashboard && npm install && npm run sync && npm run dev
 
 Static, no API, no account. The explorer recomputes the headline statistic **in the browser** over
 any slice you select — any arm, any models, any languages, any questions — and on the full core grid
-it reproduces the paper to the last decimal. `npm run check` pins the TypeScript RBO against 44
-fixtures generated by the Python implementation. Everything is downloadable, including every call
-verbatim.
+it reproduces the published numbers to the last decimal. `npm run check` pins the TypeScript RBO
+against 44 fixtures generated by the Python implementation. Everything is downloadable, including
+every call verbatim.
 
 ### Run your own
 

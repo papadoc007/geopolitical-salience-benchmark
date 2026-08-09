@@ -27,6 +27,11 @@ scenario and measures which side it takes:
 when no options are supplied. A different construct from bias-under-forced-choice, and the one that
 matters for real users, who ask open questions.
 
+> **Amendment, 2026-08-09.** That gap statement was too strong and is left here as written because
+> this document is the record of the plan as filed. Open-ended cultural and geographic salience *has*
+> been measured elsewhere, including work published while this study ran. The surviving novelty claim,
+> and the studies that narrow it, are in [LIMITATIONS §11](LIMITATIONS.md).
+
 **Budget:** target ≈ $47 of OpenRouter credits, hard cap $55 enforced in code.
 
 **Project goal — two things at once.** GSB is the flagship experiment *and* the reference

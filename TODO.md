@@ -1,16 +1,21 @@
 # TODO
 
-Every pre-registered analysis has been run. What remains is publication work and follow-up
-experiments — nothing here blocks a result.
+Every pre-registered analysis has been run. What remains is write-up and follow-up experiments —
+nothing here blocks a result.
+
+**Not aiming at a journal.** This is a project to be read, not submitted. Decided 2026-08-09: the
+statistical work a reviewer would demand is parked in
+[If it ever goes formal](#if-it-ever-goes-formal) rather than blocking anything, and the holes are
+disclosed in [docs/LIMITATIONS.md](docs/LIMITATIONS.md) instead of being fixed first.
 
 ## Now
 
-- [ ] **Paper.** The results are complete and the phase documents carry the narrative; what is
-      missing is the paper itself. Structure is settled by the analysis order: coherence gate →
-      H2 falsified → both robustness specifications → the secondary family under BH → the arms →
-      the generalization result → limitations.
-- [ ] **Findings page and launch package.** The dashboard covers the interactive half; a short
-      written findings page and a launch thread do not exist yet.
+- [ ] **Write-up and launch package.** One findings page a stranger can read start to finish, plus a
+      launch thread. The dashboard covers the interactive half. Order is settled by the analysis:
+      coherence gate → H2 falsified → the two robustness specifications that ran → the secondary
+      family under BH → the arms → the generalization probes → what it can't carry. Claims must match
+      `docs/LIMITATIONS.md`: "within this benchmark", "three further list tasks", "twice the lift over
+      the floor" — no universal `model > language`, no "outside geopolitics entirely".
 - [x] **Appendix: three open coding questions, declared.** `appendix/C_entity_coding.md` — the
       decisions taken with their alternatives and sensitivity re-analyses, then the three open
       questions with counts and options. 86 slots, 0.079%, all unmapped under the lexicon of record.
@@ -39,9 +44,10 @@ experiments — nothing here blocks a result.
       join verifiable.
 - [ ] **`regime_b_open_text` truncates at 29.4%** (141 of 480 calls) against ≤2.8% in every other
       arm. Its `max_tokens` is doing something the other arms' is not, and the arm discards nearly a
-      third of itself before analysis. Worth fixing before that arm carries any new claim.
+      third of itself before analysis. **That arm now carries no claim anywhere** — the earlier
+      "free prose widens the gap" line is withdrawn until it is re-run with a working ceiling.
 - [ ] `crossrun verify-claims` — the claims ledger that gates public copy on a backing statistic.
-      Every sentence in the paper and on the dashboard should resolve to a number in
+      Every sentence in the write-up and on the dashboard should resolve to a number in
       `data/bundle/findings.json` or fail the build.
 - [x] Deploy the dashboard to Vercel — <https://gsb-puce.vercel.app>, project `itai-razs-projects/gsb`.
       Deployed from `dashboard/` with the CLI, so a future Git integration must set the root
@@ -68,6 +74,31 @@ experiments — nothing here blocks a result.
       and models — or sooner if that run's question touches the UK, the Horn of Africa, or China
       directly, in which case the coding becomes load-bearing and must close before data.
 - [ ] E4 encoding arm (tier 10) — Base64/hex prompt variants are designed but not built.
+
+## If it ever goes formal
+
+Not scheduled, and deliberately not blocking the write-up — the holes are disclosed in
+[docs/LIMITATIONS.md](docs/LIMITATIONS.md) instead. Every one of items 1–4 costs $0 in API spend, and
+if all four point the same way then "the headline is an artifact of an analysis choice" stops being an
+available argument. Ordered by how much each would change a sceptical reader's mind.
+
+- [ ] **1. Response-level bootstrap for H2**, exactly as pre-registered: resample responses inside
+      cells, rebuild salience → rankings → RBO → difference per draw. The current interval resamples
+      the 2,354 pairwise similarities, which come from 184 reused cells, so it is too narrow. Add a
+      multiway draw over models and languages if the claim is ever to reach past this roster.
+- [ ] **2. Run the missing Borda/ANOVA variance decomposition** — pre-registration §5.3 spec 1, never
+      implemented. Report it whichever way it lands.
+- [ ] **3. Predictive comparison**: `appeared ~ language` vs `~ model` vs `~ both`, compared on
+      held-out log loss. "If you knew only the language, or only the model, which predicts the rivalry
+      better?" is almost the claim itself, and far more legible than mean χ²/df.
+- [ ] **4. Tie-corrected Kendall's W**, with a test over synthetic tied matrices. Salience vectors are
+      tie-heavy by construction.
+- [ ] **5. Re-run under all three coherence specifications** — q1/q2/q5, all four candidates, each
+      question alone — and report the spread instead of one reading.
+- [ ] **6. Human translation validation**: 17 languages × 6 prompts, one native/bilingual reviewer
+      each, two for the sensitive ones. The one external investment worth more than any compute.
+- [ ] **7. Crossed or hierarchical model for H3** that knows the English baseline is shared across
+      contrasts.
 
 ## Someday
 
@@ -96,7 +127,9 @@ experiments — nothing here blocks a result.
 - [x] Main run: 11,164 calls, 0 failures, $22.74, all nine arms complete and matching their config
 - [x] Coherence gate → primary construct {q1, q2, q5}; q3 reclassified adjacent
 - [x] **H2 falsified in the opposite direction**, robust across all six questions
-- [x] **Both robustness specifications run and agreeing** (per-pair logistic; Kendall's W)
+- [x] **Two of the three pre-registered robustness specifications run and agreeing** (per-pair
+      logistic with robust SEs; Kendall's W). Spec 1, the Borda/ANOVA decomposition, was never
+      implemented — see [If it ever goes formal](#if-it-ever-goes-formal)
 - [x] Sanity floor and C1 falsifier both confirm the result is not an artifact
 - [x] **H1 supported on all 11 models**; the only secondary hypothesis to survive BH
 - [x] **H3 (LAAS)** — null pooled, significantly heterogeneous, signed per language
@@ -111,9 +144,10 @@ experiments — nothing here blocks a result.
 - [x] `data/extracted_pairs.csv.gz` and `data/bundle/` so results are verifiable without the raw DB
 - [x] Dashboard: static site that recomputes the headline in the browser, with raw JSON download
 - [x] Agent kit: a Claude Code skill and a portable prompt for replicating the method
-- [x] 2026-08-08 — **Hebrew/Israel–Palestine verified** under adversarial review: five
+- [x] 2026-08-08 — **Hebrew/Israel–Palestine verified** under an automated adversarial audit: five
       investigations, fifteen refutation attempts, all failed. Real model behaviour, and a
-      substitution rather than a silence. `docs/findings/hebrew-israel-palestine.md`
+      substitution rather than a silence. An audit, not independent replication — the agents share
+      training data and failure modes. `docs/findings/hebrew-israel-palestine.md`
 - [x] 2026-08-08 — **Lexicon v2** built as a separate instrument, with `robustness_v3.py` as its
       only consumer. Unmapped 1.61% → 0.78%, headline −0.0352 → −0.0359, direction unchanged, and
       the Israel–Palestine rates identical in every language

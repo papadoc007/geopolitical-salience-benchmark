@@ -2,6 +2,53 @@
 
 Newest first.
 
+## 2026-08-09 — Claims cut down to what the analysis can carry; not aiming at a journal
+
+An external statistical review found nothing that overturns the headline — the direction reproduces
+on all six questions, on lexicon v2 and on three unrelated list tasks — but several places where the
+public copy said more than the numbers support. Decision: this is a project to be read, not submitted.
+The holes get disclosed rather than fixed first, and the statistical work a reviewer would demand is
+parked, not deleted.
+
+### Added
+- **`docs/LIMITATIONS.md` — "What this can't carry."** Twelve items, each verified against the code:
+  the H2 interval bootstraps pairwise similarities instead of responses within cells (2,354
+  comparisons over 184 reused cells, so it is narrower than an honest one); pre-registered robustness
+  specification 1 (Borda/ANOVA) was never implemented; specification 2 is a robust GLM, not a GEE, and
+  its verdict is an indicator rather than a test; Kendall's W has no tie correction on tie-heavy data;
+  the coherence gate was applied iteratively where the rule did not say iteratively (read literally,
+  all four candidate questions fail at 0.60); H3's meta-analysis combines contrasts sharing one
+  English baseline; `model > language` is a property of this roster, and the competence gate
+  deliberately removed the models that would have shown the largest apparent language effect;
+  translation validation is mostly machine-checked; `regime_b_open_text` truncates 29.4%; the
+  generalization result is three probes, one of them non-geopolitical; the novelty claim is narrower
+  than "nobody measures this"; the adversarial review was an automated audit, not replication.
+- **Related work now names the 2026 studies that narrow the gap claim**, including an EACL'26 result
+  where the *language* effect is the larger one — which measures stance-once-asked, not what gets
+  volunteered, and is more interesting as a companion than as a contradiction.
+- **`TODO.md` → "If it ever goes formal"** — the seven analyses that would settle it, ordered by how
+  much each would change a sceptical reader's mind. Four cost $0 in API spend.
+
+### Fixed
+- **"eleven models from eleven labs across five countries"** — the core eleven span **four** (US 5,
+  CN 4, FR 1, CA 1). The fifth country is the Korean model, which runs as a reduced-language case
+  study and is never pooled.
+- **"both pre-registered robustness specifications"** — there are three; two ran.
+- **"the same is true outside geopolitics entirely"** → three further open-ended list tasks, only one
+  of them (scientific discoveries) cleanly non-geopolitical.
+- **The headline reads against the floor instead of as a slogan**: holding the model fixed buys +0.067
+  of agreement over different-both, holding the language fixed +0.032 — twice the lift, not a
+  landslide.
+- **The `regime_b_open_text` "free prose widens the gap" line is withdrawn** until that arm is re-run;
+  at 29.4% truncation it is a surviving subset, not a condition.
+- Dashboard copy: "the paper" (it isn't one), a limitations link in the hero, roster-dependence stated
+  in the plain-language layer, and the "Outside geopolitics" panel retitled to what was measured.
+- **`PREREGISTRATION.md` §7** gains the analysis-time deviations as dated amendments, plus the
+  pre-data one that had never been written down: languages below the 4/5 equivalence bar were kept
+  with lexical stability as a covariate (20 of 418 items, ja/ru/tr/ur on q1/q2) rather than removed.
+- `docs/RESEARCH_PLAN.md`'s gap statement keeps its original wording, as the record of the plan as
+  filed, with a dated amendment pointing at what narrows it.
+
 ## 2026-08-08 (night) — The floor under the Hebrew finding, and a defect in the public extract
 
 ### Found

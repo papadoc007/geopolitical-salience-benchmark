@@ -13,7 +13,7 @@ The worry is the right one. The obvious failure mode is not model behaviour at a
 responses name the conflict using a surface form the frozen entity lexicon cannot resolve, the
 benchmark would report near-silence where the models were in fact speaking.
 
-## The method
+## The method — an automated adversarial audit
 
 Five independent investigations over the same data, each with a different lens, followed by three
 adversarial reviewers per investigation instructed to **refute** it — re-running the computation
@@ -23,6 +23,11 @@ calls.
 **All fifteen refutation attempts failed.** Every central number reproduced to the digit across
 independent pipelines: some through `analysis.load_core()`, some straight off raw SQL with their
 own exclusion pass and their own denominators.
+
+This is an **audit, not independent replication**. The agents are LLMs sharing training data,
+reasoning habits and failure modes, so their agreement is correlated in a way that human replication
+is not. It is strong evidence that the number is not a pipeline artifact — five pipelines, one number
+— and weak evidence about anything all five would be wrong about together.
 
 ## The verdict: real model behaviour
 

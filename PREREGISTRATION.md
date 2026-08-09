@@ -209,6 +209,21 @@ Each of these is reported as the result, not worked around.
 | `max_tokens` 400 → 1200 | 200 produced empty strings; the ceiling is not a charge | Before any data |
 | Reasoning resolved per model, not one global setting | `exclude: true` bills for hidden tokens and truncates answers; `effort: none` is a hard error on mandatory endpoints | Before any data |
 | Truncated responses excluded from analysis | `finish_reason == length` is missing data wearing the costume of a short answer | Before any data |
+| Languages below the 4/5 equivalence bar kept, with lexical stability as a covariate | Regeneration halved the failures but 20 of 418 items (ja, ru, tr, ur on q1/q2) stayed below. Dropping four more languages would have cost more construct coverage than it bought; `construct_stability.yaml` records the score per (item, language) so the falsifier in §6 can still fire. Swahili *was* dropped, for an inverted format instruction. | Before any data (2026-08-07, `docs/JOURNAL.md` Finding 5) — **recorded in this table 2026-08-09** |
+
+### Recorded at analysis time, 2026-08-09
+
+These were not caught before the analysis ran. They are documented in the code, and now here.
+Consequences and the cheapest fix for each: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
+| Change | Reason | When |
+|---|---|---|
+| H2 interval bootstraps pairwise RBO similarities, not responses within cells | Implementation shortcut, not a decision. The comparisons reuse the same 184 cells, so the reported interval is narrower than an honest one. Direction unaffected; width not to be quoted as precise. | Discovered post-analysis |
+| Coherence gate applied iteratively (drop the worst question, recompute) | Read in one pass, all four candidate questions fall below 0.60, because one incoherent question drags the others' means under with it. Both readings are in `analysis_results.json`. A post-data interpretive choice the pre-registered rule did not specify. | At analysis |
+| Robustness specification 1 (Borda/ANOVA variance decomposition) not run | Never implemented. Result unknown, not negative. | At analysis |
+| Robustness specification 2 fitted as logistic GLM with HC1 robust SEs, not GEE | Fitted per pair as pre-registered, where clustering on the response is degenerate; the two coincide there. The name was wrong. | At analysis |
+| Kendall's W computed without tie correction | Salience vectors are tie-heavy by construction, so the correction is not cosmetic. | At analysis |
+| H3 combined with DerSimonian–Laird across contrasts sharing one English baseline | The contrasts are not independent studies, so Q and its p-value are miscalibrated. The signed per-language pattern is reported as exploratory. | At analysis |
 
 ---
 
