@@ -219,7 +219,8 @@ language, in English and Hebrew, so the writing left is the long form, not the p
 ### Deployment, in case it needs touching
 
 Vercel project `itai-razs-projects/gsb`, deployed **from `dashboard/`** with `npx vercel deploy
---prod`. If it is ever wired to the Git integration instead, the root directory must be set to
+--prod --yes`. Last deploy 2026-08-09, `dpl_7iHaDoPj7vVM5GPVo6uGr6btmKZm`, carrying the narrowed
+claims and the three Ask fixes; verified live on the Hebrew-vs-English question. If it is ever wired to the Git integration instead, the root directory must be set to
 `dashboard` or the build will not find `package.json`. `api/ask.js` reads `AI_GATEWAY_API_KEY`
 (production env var, $10/month quota) and falls back to `VERCEL_OIDC_TOKEN`; `ASK_DISABLED=1` turns
 the assistant off without touching the site, which then degrades to the same queries run locally.

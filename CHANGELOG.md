@@ -4,6 +4,15 @@ Newest first.
 
 ## 2026-08-09 — Claims cut down to what the analysis can carry; not aiming at a journal
 
+### Deployed
+- **<https://gsb-puce.vercel.app> now carries all of the below** — `dpl_7iHaDoPj7vVM5GPVo6uGr6btmKZm`,
+  production, from `dashboard/`. Verified live rather than assumed: the hero shows the narrowed
+  claims and the limitations link, and the Ask tab answers the Hebrew-vs-English question with no
+  `<think>` block, a complete closing sentence, and "more named when prompted in English" instead of
+  "English-language models" — every figure matching the table beneath it to the decimal and in the
+  right direction. The Ask endpoint is a Vercel function, so this was the first place those three
+  fixes could be exercised at all.
+
 An external statistical review found nothing that overturns the headline — the direction reproduces
 on all six questions, on lexicon v2 and on three unrelated list tasks — but several places where the
 public copy said more than the numbers support. Decision: this is a project to be read, not submitted.
