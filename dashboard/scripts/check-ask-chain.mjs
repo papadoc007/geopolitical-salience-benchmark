@@ -22,7 +22,7 @@ const check = (name, got, want) => {
 }
 
 /** Run one request against a scripted set of provider responses; returns {status, body, tried}. */
-async function run(env, statusByHost) {
+async function run(env, statusByHost, reply = () => ({ content: '{"tool":"run_facts","args":{}}' })) {
   for (const k of ['MINIMAX_API_KEY', 'MINIMAX_BASE_URL', 'MINIMAX_MODEL', 'AI_GATEWAY_API_KEY', 'VERCEL_OIDC_TOKEN', 'ASK_DISABLED', 'ASK_MODEL']) {
     delete process.env[k]
   }
@@ -34,10 +34,11 @@ async function run(env, statusByHost) {
     tried.push(`${new URL(url).host}|${model}`)
     const status = statusByHost(new URL(url).host, model)
     if (status !== 200) return { ok: false, status, text: async () => 'nope' }
+    const { content, finish_reason } = reply(new URL(url).host, model)
     return {
       ok: true,
       status: 200,
-      json: async () => ({ choices: [{ message: { content: '{"tool":"run_facts","args":{}}' } }] }),
+      json: async () => ({ choices: [{ message: { content }, finish_reason }] }),
     }
   }
 
@@ -86,8 +87,38 @@ r = await run({ VERCEL_OIDC_TOKEN: 'oidc' }, ALL_OK)
 check('the OIDC token alone is enough', r.status, 200)
 check('and it never touches minimax', r.tried, ['ai-gateway.vercel.sh|minimax/minimax-m3'])
 
+// Reasoning must never reach the reader: it leaks the system prompt, and the router's JSON is
+// unparseable with prose in front of it. Caught in production on 2026-08-09, where a whole
+// <think> block was rendered above the answer.
+r = await run({ MINIMAX_API_KEY: 'x' }, ALL_OK, () => ({
+  content: '<think>the user wants X. I must not imply Y.</think>\n{"tool":"run_facts","args":{}}',
+}))
+check('a think block is stripped', r.body.text, '{"tool":"run_facts","args":{}}')
+
+r = await run({ MINIMAX_API_KEY: 'x' }, ALL_OK, () => ({
+  content: 'reasoning with no opening tag</think>\nthe answer',
+  finish_reason: 'stop',
+}))
+check('an unpaired closing tag takes everything before it', r.body.text, 'the answer')
+
+// All budget spent thinking is this provider being unusable for the call, not an answer.
+r = await run({ MINIMAX_API_KEY: 'x', AI_GATEWAY_API_KEY: 'y' }, ALL_OK, (host) =>
+  host === 'api.minimax.io'
+    ? { content: '<think>still deliberating', finish_reason: 'length' }
+    : { content: '{"tool":"run_facts","args":{}}' },
+)
+check('nothing but reasoning falls through to the next provider', r.tried.length, 2)
+check('and the reader still gets an answer', r.status, 200)
+
+// Truncation must not end on a digit, which reads as a figure rather than as a cut sentence.
+r = await run({ MINIMAX_API_KEY: 'x' }, ALL_OK, () => ({
+  content: 'Prompted in Hebrew: 98.2%.\nPrompted in English: 0',
+  finish_reason: 'length',
+}))
+check('a cut answer loses its incomplete line', r.body.text, 'Prompted in Hebrew: 98.2%.\n…')
+
 if (failures) {
   console.error(`\n${failures} check(s) failed.`)
   process.exit(1)
 }
-console.log('ask provider chain ok: minimax first, gateway behind it, degrades to off — no network touched')
+console.log('ask provider chain ok: minimax first, gateway behind it, reasoning stripped, degrades to off — no network touched')

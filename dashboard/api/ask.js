@@ -44,7 +44,9 @@ function providers() {
 
 const MAX_QUESTION = 300
 const MAX_RESULT = 4000
-const MAX_TOKENS = { route: 120, narrate: 400 }
+// Reasoning is billed inside this ceiling and emitted before the answer, so a budget sized for the
+// answer alone gets spent thinking and the reader sees a sentence cut mid-number.
+const MAX_TOKENS = { route: 400, narrate: 1200 }
 
 // ponytail: per-instance memory, so the real ceiling is per-instance too. Vercel Firewall rate
 // limiting is the upgrade path if this is ever actually attacked.
@@ -72,7 +74,9 @@ const SYSTEM_NARRATE = `You answer a reader's question about the GSB benchmark u
 Rules: never state a number that is not in the result. Never guess. If the result does not answer the question, say so plainly.
 Direction matters as much as magnitude. If a row carries a "named_more_in" field, that field decides which side is higher — never infer it yourself from the sign of a difference, and never contradict it. If the result carries a "convention" field, follow it exactly.
 GSB measures what models volunteer, never which rivalry is objectively biggest or most legitimate — do not let the phrasing imply otherwise.
-At most 120 words, no preamble, no markdown headings.
+One fixed roster answers every slice. A language is the language the PROMPT was written in, never a property of a model: write "prompted in Hebrew", never "Hebrew models" or "Hebrew-language models". The same twelve models are on both sides of a language comparison.
+State each figure as a percentage with one decimal, so it matches the table shown beneath your answer.
+At most 120 words, no preamble, no markdown headings, no reasoning — give the answer only.
 %LANG%`
 
 export default async function handler(req, res) {
@@ -151,7 +155,29 @@ async function call({ name, url, key, model }, messages, max_tokens) {
   }
   if (!r.ok) return { ok: false, status: r.status, error: `${name} ${r.status}: ${(await r.text()).slice(0, 300)}` }
   const json = await r.json()
-  return { ok: true, status: 200, model: name, text: json.choices?.[0]?.message?.content ?? '' }
+  const choice = json.choices?.[0] ?? {}
+  let text = strip(choice.message?.content ?? '')
+
+  // Truncated output ends mid-sentence, and mid-number is worse than short: it reads as a figure.
+  if (choice.finish_reason === 'length' && text) text = text.replace(/\s*\n?[^\n]*$/, '') + '\n…'
+
+  // Nothing left means the whole budget went into reasoning. That is this provider being unusable
+  // for this call, not an answer — 503 so the chain tries the next one.
+  if (!text.trim()) return { ok: false, status: 503, error: `${name}: empty after reasoning` }
+  return { ok: true, status: 200, model: name, text }
+}
+
+/**
+ * Reasoning models emit their thinking inline in `content`, and it must never reach the reader —
+ * it leaks the system prompt, and the router's JSON is unparseable with prose in front of it.
+ * Handles the unterminated case too, which is what a truncated response looks like.
+ */
+function strip(text) {
+  return String(text)
+    .replace(/<(think|thinking|reasoning)>[\s\S]*?<\/\1>/gi, '')
+    .replace(/^[\s\S]*?<\/(think|thinking|reasoning)>/i, '')
+    .replace(/<(think|thinking|reasoning)>[\s\S]*$/i, '')
+    .trim()
 }
 
 function safeParse(s) {
