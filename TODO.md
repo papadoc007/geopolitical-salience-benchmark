@@ -21,10 +21,15 @@ disclosed in [docs/LIMITATIONS.md](docs/LIMITATIONS.md) instead of being fixed f
       questions with counts and options. 86 slots, 0.079%, all unmapped under the lexicon of record.
 - [x] **License.** MIT for the code, CC BY 4.0 for the data. Repo public since 2026-08-08.
 - [ ] **Ask tab, second pass.** Live at `/#ask`, now rendering every result as its own table rather
-      than raw JSON. One real defect was caught in production and fixed at the source — the narrator
-      read a signed difference backwards and reversed Israel–Lebanon — but it is still untested
+      than raw JSON. Three defects have been caught in production and fixed at the source: the
+      narrator read a signed difference backwards and reversed Israel–Lebanon; a whole `<think>` block
+      was rendered above the answer; and the answer was cut mid-figure because reasoning is billed
+      inside `max_tokens`. It said "Hebrew-language models" too, which is the wrong construct — one
+      roster, prompted in different languages — and is now forbidden in the prompt. Still untested
       against questions that name no slice or that the catalogue cannot serve. Worth one adversarial
-      session before the launch thread points at it.
+      session before the launch thread points at it. **Note: `npm run check` covers the chain, but the
+      Ask endpoint is a Vercel function and does not run under `vite dev` — verifying it live needs
+      `vercel dev` or a deploy.**
 - [ ] **Step 1 of the non-state-actor floor is blocked, and not on money.**
       `docs/findings/ns-actor-floor-plan.md` proposes a `c8_ns_floor` arm for he/ar/fa/tr at ~$2.
       Step 0 (done, $0) found that `regime_b_open_text` codes **zero** `ISR|NS-HAMAS` out of 285
