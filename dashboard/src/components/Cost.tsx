@@ -11,7 +11,7 @@ import { Panel, Stat } from './ui'
  *
  * The reasoning column is the reason this panel is worth having at all. Four models cannot switch
  * reasoning off, so they are billed for tokens nobody reads and are not on the same inference
- * budget as the rest. That is recorded in the paper as a covariate; here you can see what it cost.
+ * budget as the rest. That is a pre-registered covariate; here you can see what it cost.
  */
 export function Cost({ bundle }: { bundle: Bundle }) {
   const rows = bundle.meta.cost_by_model ?? []

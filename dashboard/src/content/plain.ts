@@ -9,15 +9,15 @@ export const PLAIN: Record<string, Block> = {
     body: [
       'We asked eleven AI models the same question in seventeen languages: which rivalries between countries matter most right now. Nothing was suggested to them — whatever they named, they named on their own.',
       'Before collecting anything we wrote down what we expected: that the language of the question would shape the answer more than the choice of model would. Two answers in Turkish, from different models, should look more alike than two answers from one model in Turkish and in Japanese.',
-      'That turned out to be wrong, and wrong in the opposite direction. Two answers from the same model in different languages resemble each other more than two answers from different models in the same language. Which model you ask matters more than which language you ask in.',
+      'That turned out to be wrong, and wrong in the opposite direction. Two answers from the same model in different languages resemble each other more than two answers from different models in the same language. Against the floor of two answers sharing neither, holding the model fixed buys about twice the agreement that holding the language fixed does.',
       'This is not a claim that language does nothing. Inside every single model, changing the language visibly changes what gets named — that part held up. It simply does less than the identity of the model does.',
-      'One thing this cannot tell you: which rivalry is genuinely the most dangerous or most important. It measures what models say, not what is true.',
+      'Two things this cannot tell you. Which rivalry is genuinely the most dangerous or important — it measures what models say, not what is true. And whether model would still beat language with a different roster: these eleven models and seventeen languages were chosen by hand, and the comparison is a property of that choice.',
     ],
   },
   explore: {
     title: 'In plain words',
     body: [
-      'This tab recomputes the headline in your browser, from the same data file the paper uses. Pick languages and models, and the comparison is redone in front of you.',
+      'This tab recomputes the headline in your browser, from the same data file the published analysis uses. Pick languages and models, and the comparison is redone in front of you.',
       'The score is an agreement measure between two ranked lists, weighted so that the top of the list counts more than the bottom — naming the same rivalry first matters more than agreeing on the tenth.',
       'If you drop the study down to a handful of cells the numbers get noisy. That is not a bug, it is what a small sample looks like.',
     ],
@@ -33,7 +33,7 @@ export const PLAIN: Record<string, Block> = {
     title: 'What the labels mean',
     body: [
       'H1 through H6 are the predictions, written down and time-stamped before any data was collected, so that nothing here could be chosen after seeing the answers.',
-      'H2 is the headline: language matters more than model. It is the one that was falsified. H1 is the one that survived: inside each model, language moves the answer more than chance would.',
+      'H2 is the headline: language matters more than model. It is the one that was falsified, inside this roster of models and languages. H1 is the one that survived: inside each model, language moves the answer more than chance would.',
       'The others asked whether a model favours the rivalries of the country whose language you used, or of the country its lab is in. Those came out mostly null, which is a real answer and is reported as one.',
       'A p-value is the chance of seeing a pattern this strong if nothing were going on. Testing six predictions at once makes a fluke somewhere more likely, so the family is corrected together — that is the "adjusted" column, and only H1 clears it.',
     ],

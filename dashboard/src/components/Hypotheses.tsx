@@ -312,10 +312,11 @@ export function Hypotheses({ bundle }: { bundle: Bundle }) {
             </div>
             {arms.generalization_contrast?.available && (
               <div className="border-t pt-3" style={{ borderColor: 'var(--line)' }}>
-                <b>Outside geopolitics</b>{' '}
+                <b>Beyond rivalries</b>{' '}
                 <span style={{ color: 'var(--muted)' }}>
                   once the free-text coding cleared its alpha gate, the same contrast runs on three
-                  non-rivalry probes:
+                  further open-ended list tasks — threats and historical events can themselves be
+                  geopolitical, so only scientific discoveries is a clean non-geopolitical probe:
                 </span>
                 <div className="mt-2 grid gap-2 sm:grid-cols-3">
                   {Object.entries(arms.generalization_contrast.per_probe as Record<string, any>).map(

@@ -191,7 +191,7 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
       <div className="min-w-0 space-y-6">
         <Panel
           title="The headline, recomputed on your slice"
-          subtitle="Exactly the statistic from the paper — mean pairwise RBO between cell rankings — run in your browser over whatever you selected on the left."
+          subtitle="Exactly the published statistic — mean pairwise RBO between cell rankings — run in your browser over whatever you selected on the left."
           right={
             <span className="num text-xs" style={{ color: 'var(--faint)' }}>
               {agg.n.toLocaleString()} responses

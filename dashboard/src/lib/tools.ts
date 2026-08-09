@@ -1,6 +1,6 @@
 /**
  * The tools the Ask tab runs. Every one of them is a pure function of the bundle already loaded in
- * the browser, so every number in an answer came out of the same aggregation the paper used. The
+ * the browser, so every number in an answer came out of the same aggregation the published analysis used. The
  * model chooses a tool and phrases the result; it never supplies a figure.
  */
 import { aggregate, cellRankings, contrast, deltas, type Bundle, type Filter } from './data'

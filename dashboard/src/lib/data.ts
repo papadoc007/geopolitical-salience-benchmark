@@ -4,7 +4,7 @@
  * Everything here reads `salience.json`, which is the SAME aggregation the Python analysis reads,
  * with the same pre-registered exclusions already applied (no errors, no truncation, no cell a
  * model failed the C10 competence gate on). The reader can slice it any way they like and cannot
- * accidentally slice their way into a wider dataset than the paper used.
+ * accidentally slice their way into a wider dataset than the published analysis used.
  */
 import { bootstrapMean, rbo } from './rbo'
 

@@ -34,6 +34,21 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
           direction is reversed. Every number below was fixed in the preregistration before any data
           existed.
         </p>
+        <p className="mt-3 max-w-3xl text-sm" style={{ color: 'var(--faint)' }}>
+          It is a side project run properly, not a paper. The comparison is a property of these eleven
+          models and seventeen languages, the headline interval is narrower than an honest one, and one
+          pre-registered robustness specification was never run —{' '}
+          <a
+            href={`${REPO}/blob/main/docs/LIMITATIONS.md`}
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+            style={{ color: 'var(--muted)' }}
+          >
+            what this can't carry
+          </a>
+          .
+        </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             onClick={onExplore}
