@@ -10,11 +10,39 @@ under **systematically varied conditions**, and the question is whether the cond
 output more than the model does.
 
 This skill is the compressed experience of one such study: 11,164 calls, 11 models, 17 languages,
-9 arms, $22, and eleven bugs each of which would have produced a confidently wrong answer. Most of
+9 arms, $22, and fourteen bugs each of which would have produced a confidently wrong answer. Most of
 what follows exists because something went wrong first.
 
 The engine is `crossrun` (in `framework/`). It is experiment-agnostic. Everything that knows what
 your domain means lives in your experiment directory, never in the engine.
+
+## Interview before you build
+
+The user rarely arrives with a finished design, and a wrong assumption here costs real money and
+produces a confident wrong answer. **Ask these nine, one at a time, and write nothing until they are
+answered.** If an answer is vague, ask again rather than guessing. If the user says "you decide",
+choose the option that is cheapest to abandon and say what you chose and why.
+
+1. **The question** — in one sentence, what varies and what do you think it changes?
+2. **The rival** — this engine compares that factor against *which model was asked*. Which do you
+   expect to win? On the record now, before data, so a falsified prediction is a result.
+3. **The construct and its evil twin** — what is measured, and what will a reader wrongly think is
+   measured? If they cannot write the second sentence, write it with them.
+4. **The falsifier and the floor** — what specific result would flip the conclusion, and what
+   condition must come out null if the pipeline is sound?
+5. **Subjects** — which models and why those? Diversity of labs and countries beats headcount. Note
+   any open-weight ones, which need provider and quantization pinned.
+6. **Conditions and runs** — levels, prompts, runs per cell. Multiply it out and show the grid size
+   before they commit to it.
+7. **What an answer looks like** — free text, a list, a score? How does it become a number? If
+   answers need normalising across conditions, the closed codebook is written *before* collection.
+8. **Money and keys** — the hard ceiling in dollars, and `OPENROUTER_API_KEY` in `.env`. Never ask
+   for the key in chat.
+9. **Scope now** — pilot tier or full grid? Default to the pilot.
+
+Then play the design back: grid, cost estimate, hypotheses with thresholds, and the sentence saying
+what it cannot show. Get an explicit yes before scaffolding anything. If the design cannot answer
+the question, say so at this point — it is more useful than a clean run of the wrong experiment.
 
 ## The shape of the work
 

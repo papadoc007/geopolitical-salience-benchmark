@@ -246,8 +246,10 @@ every call verbatim.
 ### Run your own
 
 [docs/AGENT_KIT.md](docs/AGENT_KIT.md) — a skill for Claude Code and a self-contained prompt for any
-other coding agent, carrying the engine and the twelve bugs this study found so you do not have to
-find them again.
+other coding agent, carrying the engine and the fourteen bugs this study found so you do not have to
+find them again. **Clone the repo, paste the prompt, and it interviews you** — nine questions, then
+it scaffolds, preregisters, dry-runs and stops for your approval before spending anything. You do
+not need a finished design to start.
 
 [docs/JOURNAL.md](docs/JOURNAL.md) is the honest narrative, including every one of those bugs and
 which control, gate or diagnostic caught it. Four of them were Latin-centric measurements
