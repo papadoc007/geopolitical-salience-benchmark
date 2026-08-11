@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-08-11 — The agent kit interviews you
+
+### Changed
+- **`docs/AGENT_KIT.md` and the Claude Code skill now interview before they build.** The prompt used
+  to ask the reader to arrive with a finished design and fill in a bracket; almost nobody has one,
+  and a guessed assumption costs real money and produces a confident wrong answer. Both paths now
+  ask nine questions one at a time — the question, the rival, the construct and what it will be
+  mistaken for, the falsifier and the sanity floor, subjects, grid, extraction, ceiling, scope —
+  play the design back for an explicit yes, and only then scaffold, preregister, dry-run and stop at
+  each gate. Every command in the block was checked against `crossrun --help`.
+- The bug count said eleven in the kit and the skill, twelve in the README, fourteen in the handoff.
+  It is fourteen.
+
 ## 2026-08-09 — Claims cut down to what the analysis can carry; not aiming at a journal
 
 ### Deployed
