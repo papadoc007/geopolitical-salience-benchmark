@@ -8,6 +8,7 @@ or recomputes a statistic its own way:
     data/bundle/findings.json    every hypothesis result, merged from the analysis modules
     data/bundle/pairs.json       pair key -> the two actor codes and their English names
     data/bundle/method.json      one real call end to end: prompt, answer, extracted dyads
+    data/bundle/examples.json    the same, one per question x model x language, fetched on demand
     data/bundle/raw.json.gz      every analysed response verbatim, with its extracted pairs
 
 `salience.json` is column-oriented rather than a list of objects. The same 45,000 rows are 1.4 MB
@@ -282,6 +283,32 @@ def base_question(prompt_id: str) -> str:
     return prompt_id
 
 
+def build_examples(rows: list[dict[str, Any]]) -> list[list[Any]]:
+    """One worked call per question x model x language, so the site's pipeline can be driven.
+
+    900 KB as written and about 150 KB over the wire, which is why the dashboard fetches it only
+    when a reader touches a picker rather than on first paint. Positional rows, not objects: the
+    keys would otherwise outweigh the values.
+
+    The pick per cell is the cleanest run, not the first: ten resolved dyads and nothing unmapped
+    where such a run exists, lowest run number to break the tie. A reader who lands on a ragged
+    cell is seeing a ragged cell, not a bad draw.
+    """
+    best: dict[tuple[str, str, str], tuple[tuple[bool, bool, int], dict[str, Any]]] = {}
+    for row in rows:
+        if row["arm"] != "core" or not row["usable"] or row["screened_out"]:
+            continue
+        key = (row["question"], row["model"], row["language"])
+        rank = (len(row["pairs"]) == 10, not row["unmapped"], -row["run"])
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, row)
+
+    return [[q, m, lang, r["run"], r["text"],
+             [[p["rank"], p["pair"], p["a_raw"], p["b_raw"]] for p in r["pairs"]],
+             r["unmapped"], r["completion_tokens"], r["cost"]]
+            for (q, m, lang), (_, r) in sorted(best.items())]
+
+
 def build_method(rows: list[dict[str, Any]], prompts: dict[str, Any]) -> dict[str, Any]:
     """One real call, end to end, so the site can show the pipeline instead of describing it.
 
@@ -359,10 +386,12 @@ def main() -> int:
 
     prompts = build_prompts(rows)
     method = build_method(rows, prompts)
+    examples = build_examples(rows)
 
     written = []
     for name, blob in (("meta", meta), ("salience", salience), ("pairs", pairs),
-                       ("findings", findings), ("prompts", prompts), ("method", method)):
+                       ("findings", findings), ("prompts", prompts), ("method", method),
+                       ("examples", examples)):
         path = OUT / f"{name}.json"
         path.write_text(json.dumps(blob, ensure_ascii=False, separators=(",", ":")),
                         encoding="utf-8")
