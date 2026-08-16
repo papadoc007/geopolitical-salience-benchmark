@@ -149,3 +149,54 @@ export type Filter = {
   languages: number[]
   questions: number[]
 }
+
+/** [question, model, language, run, text, pairs, unmapped, completionTokens, cost] */
+export type ExampleRow = [
+  string,
+  string,
+  string,
+  number,
+  string,
+  [number, string, string, string][],
+  string[],
+  number,
+  number,
+]
+
+export type Prompts = Record<
+  string,
+  { gloss_en: string; by_language: Record<string, { system: string; user: string }> }
+>
+
+/**
+ * The two files the method picker needs, fetched the first time a reader touches a control.
+ *
+ * `examples.json` is 880 KB, about 150 KB over the wire, which is more than the rest of the page
+ * put together. Nobody who scrolls past the section pays for it, and the section is never empty
+ * while it loads because `method.json` already supplied one worked call at first paint.
+ *
+ * Module-level promises, so a second control does not start a second fetch.
+ */
+let examplesOnce: Promise<Map<string, ExampleRow>> | null = null
+let promptsOnce: Promise<Prompts> | null = null
+
+const json = (name: string) =>
+  fetch(`${import.meta.env.BASE_URL}data/${name}.json`).then((r) => {
+    if (!r.ok) throw new Error(`could not load ${name}.json (${r.status})`)
+    return r.json()
+  })
+
+export const exampleKey = (question: string, model: string, language: string) =>
+  `${question}|${model}|${language}`
+
+export function loadExamples(): Promise<Map<string, ExampleRow>> {
+  examplesOnce ??= json('examples').then(
+    (rows: ExampleRow[]) => new Map(rows.map((r) => [exampleKey(r[0], r[1], r[2]), r])),
+  )
+  return examplesOnce
+}
+
+export function loadPrompts(): Promise<Prompts> {
+  promptsOnce ??= json('prompts')
+  return promptsOnce
+}
