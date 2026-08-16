@@ -299,3 +299,58 @@ Five diagnostics did the work, and all five generalise:
 - Swahili dropped entirely: its format instruction reversed a negation under both translators.
 - Twelve UN member states are absent from the v1 lexicon; Guyana, Somalia and the Soviet Union have
   no non-English aliases. Fixed in v2, not in v1, and reported as errata.
+
+---
+
+## THE DASHBOARD WAS REPLACED — 2026-08-16, and it is unfinished
+
+The six-tab site is gone. It was text-heavy and looked like a generic AI dashboard, which is exactly
+what the owner said he could not show anyone. Archived intact at tag **`dashboard-v1`** and branch
+**`archive/dashboard-v1`** — nothing was lost, `git checkout dashboard-v1` brings it all back.
+
+**The replacement is a film cutting bench.** One page, one scroll, four sections, no tabs, and **no
+AI** — `Ask.tsx` and the whole `/api` endpoint are deleted, so there is no key to provision and no
+rate limit to hit. `dashboard/index.html` carries the direction contract as an HTML comment; it
+survives the production build (`grep 786fe321 dist/index.html`).
+
+| section | what it is |
+|---|---|
+| `Rail` | Two strips on the bench. Hold the model or hold the language; matching frames are flagged. |
+| `Measure` | All pairwise comparisons as three distributions, with the overlap shown rather than hidden. |
+| `Field` | The heatmap: salience by rivalry × language, sorted by spread. |
+| `Limits` | The six disclosed weaknesses, struck through in grease pencil. |
+
+**Why the hero is strips and not two heatmaps.** The plan was side-by-side salience grids — language
+vs model — on the theory that one would look more uniform. **The data refuses that.** The model grid
+is only 1.28× as varied, and on the most-named rivalries the *language* grid is wider
+(India–Pakistan 0.28 vs 0.07, Korea 0.38 vs 0.09). A viewer would plausibly read the opposite of the
+finding. So the strips carry it instead — and they are not an illustration of RBO, they are RBO: a
+ranked top-ten is a filmstrip, and rank-biased overlap is what an editor does comparing two strips
+frame by frame from the head. The field now claims geography only, and says so in its own copy.
+
+**What is still owed on it, in order:**
+
+1. **The finish review has not run.** The Impeccable flow ends with the shipped `impeccable-finish-reviewer`
+   spawned fresh (never inheriting the build thread), given the request, the artifact path, desktop
+   and mobile screenshots as files, the direction contract, and the craft-floor reference. Screenshots
+   were taken but not saved to disk — Chrome would not resize below ~500px for the mobile capture, so
+   that path needs solving (the in-app pane renders mobile correctly at 375px and confirmed no
+   horizontal page overflow).
+2. **DESIGN.md does not exist.** The flow writes it at finish from the built world via the shipped
+   `impeccable-documenter`. A new world shipped without it is an incomplete run.
+3. **Not deployed.** <https://gsb-puce.vercel.app> still serves the old six-tab build. Deploy from
+   `dashboard/`. Removing the Ask endpoint means `MINIMAX_API_KEY` / `AI_GATEWAY_API_KEY` are now
+   dead env vars and can be deleted from the Vercel project.
+4. `npm run check` now runs only `check-rbo.mjs`; `check-tools` and `check-ask-chain` were deleted
+   with the tools they tested.
+
+**Already verified:** build clean (169 KB, down from the six-tab app), mechanical detector **0
+findings**, two inspection rounds done with the defects from round one fixed in one batch (the field
+ramp was a wall of near-identical orange; row labels truncated; strips left half the rail empty;
+header roster size was hardcoded). Mobile at 375px has no horizontal page overflow and both wide
+elements scroll inside their own containers.
+
+`PRODUCT.md` is new and is the product record the design flow reads. The audiences it names —
+recruiters, the AI-eval community, and people arriving from a shared link — came from the owner
+directly, as did the two standing prohibitions: **not text-heavy** and **not the generic
+AI-dashboard look**.

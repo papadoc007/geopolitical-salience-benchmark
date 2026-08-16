@@ -10,6 +10,13 @@ disclosed in [docs/LIMITATIONS.md](docs/LIMITATIONS.md) instead of being fixed f
 
 ## Now
 
+- [ ] **Finish the dashboard redesign** (see HANDOFF). In order: run the Impeccable finish reviewer
+      with desktop+mobile screenshots saved to files, write DESIGN.md via the documenter, then
+      deploy — the live site still serves the archived six-tab build. Mobile capture needs a path
+      that is not Chrome, which will not resize below ~500px.
+- [ ] Delete the now-dead Vercel env vars (`MINIMAX_API_KEY`, `AI_GATEWAY_API_KEY`) — the Ask
+      endpoint no longer exists.
+
 - [ ] **Write-up and launch package.** One findings page a stranger can read start to finish, plus a
       launch thread. The dashboard covers the interactive half. Order is settled by the analysis:
       coherence gate → H2 falsified → the two robustness specifications that ran → the secondary
