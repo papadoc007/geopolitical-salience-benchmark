@@ -57,6 +57,33 @@ export function bootstrapMean(values: number[], draws = 600, seed = 20260807) {
   }
 }
 
+/**
+ * Percentile bootstrap for the difference of two independent means.
+ *
+ * Carries the same weakness as `bootstrapMean` and for the same reason: the values resampled are
+ * pairwise similarities, not the responses inside cells that the preregistration named. The
+ * interval is therefore narrower than an honest one, which the page says where it draws it.
+ */
+export function bootstrapDifference(a: number[], b: number[], draws = 600, seed = 20260807) {
+  if (!a.length || !b.length) return { mean: NaN, lo: NaN, hi: NaN }
+  const rng = mulberry32(seed)
+  const diffs = new Float64Array(draws)
+  for (let d = 0; d < draws; d++) {
+    let sa = 0
+    for (let i = 0; i < a.length; i++) sa += a[(rng() * a.length) | 0]
+    let sb = 0
+    for (let i = 0; i < b.length; i++) sb += b[(rng() * b.length) | 0]
+    diffs[d] = sa / a.length - sb / b.length
+  }
+  const sorted = Array.from(diffs).sort((x, y) => x - y)
+  const mean = (xs: number[]) => xs.reduce((x, y) => x + y, 0) / xs.length
+  return {
+    mean: mean(a) - mean(b),
+    lo: sorted[Math.floor(draws * 0.025)],
+    hi: sorted[Math.min(draws - 1, Math.floor(draws * 0.975))],
+  }
+}
+
 /** Deterministic PRNG, so two visitors looking at the same subset see the same interval. */
 function mulberry32(seed: number) {
   let a = seed >>> 0

@@ -2,14 +2,20 @@
  * One bench, one scroll.
  *
  * The predecessor was six tabs, an LLM narrator, and walls of prose. This is the same study with
- * the argument removed: the rail shows the finding because it IS the finding, the field shows the
- * geography, the pins show what it cannot carry, and the rail out goes to the code.
+ * the argument removed: the rail shows the finding because it IS the finding, the pins show what it
+ * cannot carry, and the rail out goes to the code.
+ *
+ * Read top to bottom it is a study, not a toy: what was asked and what was predicted, how one call
+ * becomes a measurement, the measurement, whether it reproduces question by question, and what it
+ * cannot carry. The first pass shipped the middle two and left a reader who could work the controls
+ * without ever learning the design.
  */
 import { useEffect, useMemo, useState } from 'react'
-import { Field } from './components/Field'
 import { Limits } from './components/Limits'
 import { Measure } from './components/Measure'
+import { Method } from './components/Method'
 import { Rail } from './components/Rail'
+import { Replicate } from './components/Replicate'
 import { strips } from './lib/bench'
 import { loadBundle, type Bundle, type Filter } from './lib/data'
 
@@ -53,8 +59,9 @@ export default function App() {
       <Head bundle={bundle} filter={filter} />
       <main>
         <Rail bundle={bundle} strips={cells} />
+        <Method bundle={bundle} />
         <Measure strips={cells} />
-        <Field bundle={bundle} filter={filter} />
+        <Replicate bundle={bundle} filter={filter} />
         <Limits />
         <Foot bundle={bundle} />
       </main>
