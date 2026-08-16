@@ -6,11 +6,17 @@
  * cannot carry, and the rail out goes to the code.
  *
  * Read top to bottom it is a study, not a toy: what was asked and what was predicted, how one call
- * becomes a measurement, the measurement, whether it reproduces question by question, and what it
- * cannot carry. The first pass shipped the middle two and left a reader who could work the controls
- * without ever learning the design.
+ * becomes a measurement, the measurement, whether it reproduces question by question, the geography
+ * underneath it, and what it cannot carry. The first pass shipped the middle two and left a reader
+ * who could work the controls without ever learning the design.
+ *
+ * The field sits after the replication panel rather than before it, because it is the one section
+ * that does NOT carry the headline: read once the finding is established, it is the map of what the
+ * models actually named, which is worth its space. Read before it, it was the largest thing on the
+ * page arguing for nothing.
  */
 import { useEffect, useMemo, useState } from 'react'
+import { Field } from './components/Field'
 import { Limits } from './components/Limits'
 import { Measure } from './components/Measure'
 import { Method } from './components/Method'
@@ -62,6 +68,7 @@ export default function App() {
         <Method bundle={bundle} />
         <Measure strips={cells} />
         <Replicate bundle={bundle} filter={filter} />
+        <Field bundle={bundle} filter={filter} />
         <Limits />
         <Foot bundle={bundle} />
       </main>
