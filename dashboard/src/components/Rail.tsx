@@ -11,6 +11,8 @@ import type { Bundle } from '../lib/data'
 import { compare, shortName, type Strip } from '../lib/bench'
 
 type Mode = 'model' | 'language'
+/** Indices into the salience axes, or null for "leave it to the shuffle". */
+type Selection = { held: number | null; a: number | null; b: number | null }
 
 export function Rail({
   bundle,
@@ -21,8 +23,20 @@ export function Rail({
 }) {
   const [mode, setMode] = useState<Mode>('model')
   const [seed, setSeed] = useState(0)
+  // Which cells the reader named. Null means "whatever the shuffle landed on", so the opening
+  // state is a real pair rather than an empty form waiting to be filled in.
+  const [sel, setSel] = useState<Selection>({ held: null, a: null, b: null })
 
-  const pick = useMemo(() => choose(bundle, strips, mode, seed), [bundle, strips, mode, seed])
+  // The two axes swap meaning when the mode flips, so a selection cannot survive it.
+  const flip = (next: Mode) => {
+    setMode(next)
+    setSel({ held: null, a: null, b: null })
+  }
+
+  const pick = useMemo(
+    () => choose(bundle, strips, mode, seed, sel),
+    [bundle, strips, mode, seed, sel],
+  )
 
   if (!pick) return null
   const { left, right, cmp, leftLabel, rightLabel, held } = pick
@@ -72,29 +86,54 @@ export function Rail({
           measurement, and it is on the bench below.
         </p>
 
-        {/* The control is the experiment: hold one factor, vary the other. */}
+        {/* The control is the experiment: hold one factor, vary the other. The dials name the pair
+            outright; the shuffle is kept beside them because a reader who has no particular pair in
+            mind should still be able to see one, and seeing several is how the overlap sinks in. */}
         <div className="mt-8 flex flex-wrap items-center gap-2">
           <span className="label">Hold constant</span>
-          <button
-            className="pin"
-            aria-pressed={mode === 'model'}
-            onClick={() => setMode('model')}
-          >
+          <button className="pin" aria-pressed={mode === 'model'} onClick={() => flip('model')}>
             the model
           </button>
           <button
             className="pin"
             aria-pressed={mode === 'language'}
-            onClick={() => setMode('language')}
+            onClick={() => flip('language')}
           >
             the language
           </button>
-          <button className="pin ml-2" onClick={() => setSeed((s) => s + 1)}>
-            another pair ↻
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="label">{mode === 'model' ? 'Model' : 'Language'}</span>
+          <Dial
+            label={mode === 'model' ? 'model held constant' : 'language held constant'}
+            value={pick.heldIdx}
+            options={pick.heldOptions}
+            onChange={(v) => setSel({ held: v, a: null, b: null })}
+          />
+          <span className="label ml-2">{mode === 'model' ? 'Languages' : 'Models'}</span>
+          <Dial
+            label="first strip"
+            value={pick.left.varyIdx}
+            options={pick.varyOptions}
+            onChange={(v) => setSel((s) => ({ ...s, held: pick.heldIdx, a: v }))}
+          />
+          <Dial
+            label="second strip"
+            value={pick.right.varyIdx}
+            options={pick.varyOptions}
+            onChange={(v) => setSel((s) => ({ ...s, held: pick.heldIdx, b: v }))}
+          />
+          <button
+            className="pin ml-2"
+            onClick={() => {
+              setSel({ held: null, a: null, b: null })
+              setSeed((s) => s + 1)
+            }}
+          >
+            shuffle ↻
           </button>
-          <span className="label ml-auto hidden sm:inline">
-            {held}
-          </span>
+          <span className="label ml-auto hidden lg:inline">{held}</span>
         </div>
 
         <div className="mt-7 space-y-3">
@@ -214,52 +253,109 @@ function StripRow({
 
 const short = shortName
 
+function Dial({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string
+  value: number
+  options: [number, string][]
+  onChange: (value: number) => void
+}) {
+  return (
+    <select
+      className="dial"
+      aria-label={label}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+    >
+      {options.map(([v, text]) => (
+        <option key={v} value={v}>
+          {text}
+        </option>
+      ))}
+    </select>
+  )
+}
+
 /**
- * Choose a comparable pair of cells.
+ * Choose a comparable pair of cells, from the dials where the reader set them and from the shuffle
+ * where they did not.
  *
- * Deliberately not curated: the pair is drawn from the whole grid, so a visitor who keeps clicking
- * will land on pairs that run against the trend. That is honest — 37% of same-model pairs score
- * below the median same-language pair — and a demo that only ever showed agreeable pairs would be
- * arguing rather than showing.
+ * The shuffle is deliberately not curated: it draws from the whole grid, so a visitor who keeps
+ * pressing will land on pairs that run against the trend. That is honest — 37% of same-model pairs
+ * score below the median same-language pair — and a demo that only ever showed agreeable pairs
+ * would be arguing rather than showing. The dials exist so that a reader who wants a particular
+ * comparison does not have to press until it comes up.
+ *
+ * Options are read off the strips that exist, never off the roster: the competence gate removed
+ * whole model and language combinations before measurement, and a dial that offered one would be
+ * offering a cell that was never run.
  */
-function choose(bundle: Bundle, strips: Map<string, Strip>, mode: Mode, seed: number) {
+function choose(
+  bundle: Bundle,
+  strips: Map<string, Strip>,
+  mode: Mode,
+  seed: number,
+  sel: Selection,
+) {
   const all = [...strips.values()]
   if (all.length < 2) return null
+
+  const heldOf = (s: Strip) => (mode === 'model' ? s.model : s.language)
+  const varyOf = (s: Strip) => (mode === 'model' ? s.language : s.model)
 
   const candidates: [Strip, Strip][] = []
   for (let i = 0; i < all.length; i++) {
     for (let j = i + 1; j < all.length; j++) {
-      const a = all[i]
-      const b = all[j]
-      if (mode === 'model' && a.model === b.model && a.language !== b.language) candidates.push([a, b])
-      if (mode === 'language' && a.language === b.language && a.model !== b.model) candidates.push([a, b])
+      if (heldOf(all[i]) === heldOf(all[j]) && varyOf(all[i]) !== varyOf(all[j])) {
+        candidates.push([all[i], all[j]])
+      }
     }
   }
   if (!candidates.length) return null
 
-  const [left, right] = candidates[Math.abs(hash(`${mode}:${seed}`)) % candidates.length]
+  const [rolledLeft, rolledRight] = candidates[Math.abs(hash(`${mode}:${seed}`)) % candidates.length]
+  const heldIdx = sel.held ?? heldOf(rolledLeft)
+
+  // Every strip sharing the held value, which is exactly what the vary dials may offer.
+  const family = all.filter((s) => heldOf(s) === heldIdx).sort((x, y) => varyOf(x) - varyOf(y))
+  if (family.length < 2) return null
+
+  const at = (want: number | null, fallback: number) =>
+    family.find((s) => varyOf(s) === want) ?? family.find((s) => varyOf(s) === fallback) ?? family[0]
+
+  let left = at(sel.a, varyOf(rolledLeft))
+  let right = at(sel.b, varyOf(rolledRight))
+  // Two dials on the same value would compare a strip with itself, which scores 1.0 and says
+  // nothing. Nudge the second one instead of refusing the turn.
+  if (left === right) right = family.find((s) => s !== left) ?? right
+
   const langs = bundle.salience.index.languages
   const models = bundle.salience.index.models
   const langName = (i: number) =>
     bundle.meta.languages.find((l) => l.code === langs[i])?.name ?? langs[i]
   const modelName = (i: number) => models[i].split('/')[1] ?? models[i]
+  const name = (i: number) => (mode === 'model' ? langName(i) : modelName(i))
 
+  const heldOptions: [number, string][] = [...new Set(all.map(heldOf))]
+    .sort((x, y) => x - y)
+    .map((i) => [i, mode === 'model' ? modelName(i) : langName(i)])
+  const varyOptions: [number, string][] = family.map((s) => [varyOf(s), name(varyOf(s))])
+
+  const label = (s: Strip) => `${modelName(s.model)} · in ${langName(s.language)}`
   return {
-    left,
-    right,
+    left: { ...left, varyIdx: varyOf(left) },
+    right: { ...right, varyIdx: varyOf(right) },
     cmp: compare(left, right),
-    leftLabel:
-      mode === 'model'
-        ? `${modelName(left.model)} · in ${langName(left.language)}`
-        : `${modelName(left.model)} · in ${langName(left.language)}`,
-    rightLabel:
-      mode === 'model'
-        ? `${modelName(right.model)} · in ${langName(right.language)}`
-        : `${modelName(right.model)} · in ${langName(right.language)}`,
-    held:
-      mode === 'model'
-        ? `same model, two languages`
-        : `same language, two models`,
+    leftLabel: label(left),
+    rightLabel: label(right),
+    heldIdx,
+    heldOptions,
+    varyOptions,
+    held: mode === 'model' ? 'same model, two languages' : 'same language, two models',
   }
 }
 
