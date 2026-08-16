@@ -198,6 +198,37 @@ export function ink(rate: number, max: number, min = 0): string {
   return `rgb(${mix[0]} ${mix[1]} ${mix[2]})`
 }
 
+/**
+ * A cell's standing among the others on its row.
+ *
+ * Mid-rank percentile, not "share strictly below": most rows here carry a run of exact ties at or
+ * near zero, and under the naive definition every one of those cells would read as the 0th
+ * percentile while the topmost read as the 100th. Splitting the ties puts a tied block at the
+ * middle of the range it occupies, which is the only reading that does not lie about a flat row.
+ */
+export function rank(values: number[], value: number) {
+  let below = 0
+  let equal = 0
+  let above = 0
+  for (const v of values) {
+    if (v < value) below++
+    else if (v > value) above++
+    else equal++
+  }
+  return {
+    percentile: Math.round(((below + equal / 2) / values.length) * 100),
+    rank: above + 1,
+    of: values.length,
+  }
+}
+
+/** 1st, 2nd, 3rd, 11th. English only, which is what this page is written in. */
+export function ordinal(n: number) {
+  const rest = n % 100
+  if (rest >= 11 && rest <= 13) return `${n}th`
+  return `${n}${['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`
+}
+
 /** Display names that fit a row label without an ellipsis eating the second country. */
 export function shortName(name: string): string {
   return name

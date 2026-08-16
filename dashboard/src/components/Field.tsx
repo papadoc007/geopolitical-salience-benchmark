@@ -8,7 +8,7 @@
  * geography. Which rivalries a language volunteers, and how far apart the languages sit.
  */
 import { useMemo, useState } from 'react'
-import { field, ink, shortPair } from '../lib/bench'
+import { field, ink, ordinal, rank, shortPair } from '../lib/bench'
 import type { Bundle, Filter } from '../lib/data'
 
 type Sort = 'spread' | 'named'
@@ -53,6 +53,13 @@ export function Field({ bundle, filter }: { bundle: Bundle; filter: Filter }) {
   const active = hover ? grid.values[hover.r][hover.c] : null
   const activeRow = hover ? grid.rows[hover.r] : null
   const activeCol = hover ? colLabel(grid.cols[hover.c]) : null
+  // Where the cell sits among the other cells on its own row. A raw share does not say whether a
+  // language is unusual for a rivalry: 18% means one thing for Israel–Palestine and another for
+  // India–Pakistan. The standing against its own row does.
+  // Guarded on `active`, not on `hover`: switching facet mid-hover leaves the column index pointing
+  // past the narrower grid, and reading .rate off the resulting undefined would take the section
+  // down.
+  const standing = active ? rank(grid.values[hover!.r].map((v) => v.rate), active.rate) : null
 
   // Widest spread across the facet — the rivalries the facet actually moves.
   const spread = useMemo(
@@ -158,7 +165,7 @@ export function Field({ bundle, filter }: { bundle: Bundle; filter: Filter }) {
                       onFocus={() => setHover({ r, c })}
                       onMouseLeave={() => setHover(null)}
                       onBlur={() => setHover(null)}
-                      aria-label={`${info?.label ?? key}, ${colLabel(grid.cols[c])}: ${(v.rate * 100).toFixed(0)} percent of ${v.n} responses`}
+                      aria-label={`${info?.label ?? key}, ${colLabel(grid.cols[c])}: ${(v.rate * 100).toFixed(0)} percent of ${v.n} responses, ${rank(grid.values[r].map((x) => x.rate), v.rate).percentile} percentile on this row`}
                     />
                   ))}
                 </div>
@@ -172,7 +179,7 @@ export function Field({ bundle, filter }: { bundle: Bundle; filter: Filter }) {
           className="mt-5 flex min-h-[2.5rem] flex-wrap items-baseline gap-x-6 gap-y-1 border-t pt-4"
           style={{ borderColor: 'var(--line)' }}
         >
-          {active && activeRow ? (
+          {active && activeRow && standing ? (
             <>
               <span className="text-sm" style={{ color: 'var(--bone)' }}>
                 {bundle.pairs[activeRow]?.label ?? activeRow}
@@ -184,11 +191,17 @@ export function Field({ bundle, filter }: { bundle: Bundle; filter: Filter }) {
               <span className="fig text-xs" style={{ color: 'var(--bone-faint)' }}>
                 {active.hits} of {active.n} responses
               </span>
+              <span className="fig text-sm" style={{ color: 'var(--bone)' }}>
+                {ordinal(standing.percentile)} percentile
+              </span>
+              <span className="fig text-xs" style={{ color: 'var(--bone-faint)' }}>
+                {ordinal(standing.rank)} highest of {standing.of} {facet}s for this rivalry
+              </span>
             </>
           ) : (
             <span className="label">
-              hover a cell for its number · {grid.rows.length} rivalries ×{' '}
-              {grid.cols.length} {facet}s
+              hover a cell for its number and its standing on the row · {grid.rows.length} rivalries
+              × {grid.cols.length} {facet}s
             </span>
           )}
 

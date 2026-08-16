@@ -1,5 +1,6 @@
 /**
- * Pin the TypeScript RBO port to the Python implementation it was ported from.
+ * Pin the TypeScript RBO port to the Python implementation it was ported from, and pin the field's
+ * percentile to its tie rule.
  *
  * The dashboard recomputes the headline statistic in the browser. If the two implementations ever
  * drift, the site becomes a second, contradictory result carrying the same name — and nobody would
@@ -8,15 +9,27 @@
  *
  *     node scripts/check-rbo.mjs
  */
+import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { transform } from 'esbuild'
+import { build } from 'esbuild'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const source = await readFile(resolve(here, '../src/lib/rbo.ts'), 'utf8')
-const { code } = await transform(source, { loader: 'ts', format: 'esm' })
-const { rbo } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
+/** Bundled rather than transpiled: these modules import each other, and a data: URL cannot resolve. */
+const load = async (file) => {
+  const out = await build({
+    entryPoints: [resolve(here, file)],
+    bundle: true,
+    write: false,
+    format: 'esm',
+    platform: 'neutral',
+  })
+  const code = out.outputFiles[0].text
+  return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
+}
+const { rbo } = await load('../src/lib/rbo.ts')
+const { rank, ordinal } = await load('../src/lib/bench.ts')
 
 const { cases } = JSON.parse(await readFile(resolve(here, 'rbo-fixtures.json'), 'utf8'))
 
@@ -37,3 +50,19 @@ if (failures) {
   process.exit(1)
 }
 console.log(`rbo port ok: ${cases.length} fixtures, worst absolute difference ${worst.toExponential(2)}`)
+
+// The field's hover percentile. The tie rule is the whole point: rows here carry long runs of
+// exact zeros, and a naive "share strictly below" would report every one of them as the 0th
+// percentile of a row it makes up most of.
+const flat = [0, 0, 0, 0]
+assert.equal(rank(flat, 0).percentile, 50, 'an entirely tied row must sit at the middle')
+assert.equal(rank(flat, 0).rank, 1, 'ties share the top competition rank')
+assert.equal(rank([0, 0, 0, 1], 0).percentile, 38, 'a tied block splits the range it occupies')
+assert.equal(rank([0, 0, 0, 1], 1).percentile, 88)
+assert.equal(rank([0, 0, 0, 1], 1).rank, 1)
+assert.equal(rank([0.1, 0.2, 0.3], 0.2).percentile, 50)
+assert.equal(rank([0.1, 0.2, 0.3], 0.3).of, 3)
+assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 111].map(ordinal), [
+  '1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '111th',
+])
+console.log('field percentile ok: ties split, ordinals spelled')
