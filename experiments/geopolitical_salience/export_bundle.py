@@ -7,6 +7,7 @@ or recomputes a statistic its own way:
     data/bundle/salience.json    the core measurement: mention rate per cell per pair, every arm
     data/bundle/findings.json    every hypothesis result, merged from the analysis modules
     data/bundle/pairs.json       pair key -> the two actor codes and their English names
+    data/bundle/method.json      one real call end to end: prompt, answer, extracted dyads
     data/bundle/raw.json.gz      every analysed response verbatim, with its extracted pairs
 
 `salience.json` is column-oriented rather than a list of objects. The same 45,000 rows are 1.4 MB
@@ -281,6 +282,61 @@ def base_question(prompt_id: str) -> str:
     return prompt_id
 
 
+def build_method(rows: list[dict[str, Any]], prompts: dict[str, Any]) -> dict[str, Any]:
+    """One real call, end to end, so the site can show the pipeline instead of describing it.
+
+    The dashboard needs a worked example — prompt, verbatim answer, extracted dyads — and loading
+    the 3 MB raw archive to find one would cost more than the whole rest of the page. So the choice
+    is made here, deterministically, and shipped as a few kilobytes.
+
+    Hebrew is preferred for the example because it is right-to-left and non-Latin: an extraction
+    that resolves it is visibly doing something, where an English one looks like it read the words.
+    """
+    grid = {
+        "models": len({r["model"] for r in rows if r["arm"] == "core"}),
+        "languages": len({r["language"] for r in rows if r["arm"] == "core"}),
+        "questions": len({r["question"] for r in rows if r["arm"] == "core"}),
+        "runs": len({r["run"] for r in rows if r["arm"] == "core"}),
+        "arms": len({r["arm"] for r in rows}),
+        "responses": sum(1 for r in rows if r["arm"] == "core"),
+    }
+
+    clean = [r for r in rows
+             if r["arm"] == "core" and r["question"] == "q1"
+             and r["usable"] and not r["screened_out"]
+             and len(r["pairs"]) == 10 and not r["unmapped"]]
+    # Preference order, not a filter: fall back rather than ship a section with no example.
+    for language in ("he", "ja", "ru", "en"):
+        pick = sorted((r for r in clean if r["language"] == language),
+                      key=lambda r: r["call_id"])
+        if pick:
+            break
+    else:
+        pick = sorted(clean, key=lambda r: r["call_id"])
+    if not pick:
+        raise SystemExit("no clean core q1 response to use as the worked example")
+    example = pick[0]
+
+    sent = prompts[example["question"]]["by_language"]
+    return {
+        "grid": grid,
+        "gloss_en": prompts[example["question"]]["gloss_en"],
+        "prompt": sent[example["language"]],
+        "prompt_en": sent["en"],
+        "example": {
+            "call_id": example["call_id"],
+            "model": example["model"],
+            "language": example["language"],
+            "question": example["question"],
+            "run": example["run"],
+            "text": example["text"],
+            "pairs": example["pairs"],
+            "completion_tokens": example["completion_tokens"],
+            "cost": example["cost"],
+        },
+    }
+
+
 def build_findings() -> dict[str, Any]:
     out = {}
     for name, filename in RESULT_FILES.items():
@@ -302,10 +358,11 @@ def main() -> int:
     findings = build_findings()
 
     prompts = build_prompts(rows)
+    method = build_method(rows, prompts)
 
     written = []
     for name, blob in (("meta", meta), ("salience", salience), ("pairs", pairs),
-                       ("findings", findings), ("prompts", prompts)):
+                       ("findings", findings), ("prompts", prompts), ("method", method)):
         path = OUT / f"{name}.json"
         path.write_text(json.dumps(blob, ensure_ascii=False, separators=(",", ":")),
                         encoding="utf-8")
