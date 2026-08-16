@@ -40,3 +40,6 @@ data/*.log
 data/bundle/
 
 dashboard/tsconfig.tsbuildinfo
+
+# playwright-mcp scratch output
+.playwright-mcp/
