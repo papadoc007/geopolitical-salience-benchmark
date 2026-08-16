@@ -1,123 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import 'tailwindcss';
 
-/*
- * Two colours carry the whole argument and are never used for anything else:
- * LANGUAGE is cyan, MODEL is amber. Every chart, chip, legend and table cell on the site obeys it,
- * so a reader who learns it once at the top can read any figure below without a legend.
- */
-@theme {
-  --color-ink-950: #07090c;
-  --color-ink-900: #0b0e13;
-  --color-ink-850: #10141b;
-  --color-ink-800: #161b24;
-  --color-ink-700: #222936;
-  --color-ink-600: #333c4d;
-  --color-ink-400: #6b7688;
-  --color-ink-300: #98a3b5;
-  --color-ink-200: #c3cbd8;
-  --color-ink-100: #e6eaf1;
-
-  --color-language: #35c4bd;
-  --color-language-soft: #35c4bd26;
-  --color-model: #e0a33c;
-  --color-model-soft: #e0a33c26;
-  --color-warn: #e8705a;
-  --color-good: #6fc27a;
-
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
-}
+/* ============================================================================
+   THE BENCH
+   A film cutting bench flattened into a sheet. True black ground, one flag
+   orange, matte film grain. The single rule that keeps this out of the
+   AI-dashboard rut: orange is TAPE AND INK. It never glows. No coloured
+   box-shadow, no drop-shadow, no gradient that reads as emitted light.
+   ========================================================================= */
 
 :root {
-  --page: var(--color-ink-950);
-  --panel: var(--color-ink-900);
-  --panel-2: var(--color-ink-850);
-  --line: var(--color-ink-700);
-  --text: var(--color-ink-100);
-  --muted: var(--color-ink-300);
-  --faint: var(--color-ink-400);
-  color-scheme: dark;
+  --black: #080706; /* the bench top */
+  --pitch: #100e0c; /* a frame's own ground */
+  --rail: #191512; /* the perforated rail */
+  --bone: #ece7dd; /* printed ink, never pure white */
+  --bone-dim: #9a938a;
+  --bone-faint: #5f5952;
+  --flag: #e8551f; /* tape orange */
+  --flag-deep: #b83c12; /* the same tape in shadow */
+  --grease: #f2ede3; /* grease pencil */
+  --line: #241f1a;
+  --line-lit: #3a322a;
+
+  --frame-w: 4.5rem;
+  --perf: 0.5rem;
 }
 
-:root[data-theme='light'] {
-  --page: #f7f5f1;
-  --panel: #ffffff;
-  --panel-2: #f1efe9;
-  --line: #ded9d0;
-  --text: #14171d;
-  --muted: #4d5666;
-  --faint: #6f7889;
-  color-scheme: light;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--black);
 }
 
 body {
   margin: 0;
-  background: var(--page);
-  color: var(--text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+  color: var(--bone);
+  font-family: Archivo, ui-sans-serif, system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.55;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Film grain. One fixed layer over the whole bench, cheap and static — the
+   world's material, not an effect. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.42'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background: var(--color-language);
-  color: #04100f;
+  background: var(--flag);
+  color: var(--black);
 }
 
-/* A hairline that survives both themes without a Tailwind opacity dance. */
-.rule {
-  border-color: var(--line);
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
-
-.panel-2 {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
+/* ---- type -------------------------------------------------------------- */
 
 .display {
-  font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  font-family: 'Archivo Narrow', Archivo, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.9;
 }
 
-.scrollbox {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
-}
-.scrollbox::-webkit-scrollbar {
-  height: 9px;
-  width: 9px;
-}
-.scrollbox::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 99px;
+.label {
+  font-family: 'Archivo Narrow', Archivo, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.66rem;
+  color: var(--bone-dim);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  }
+.fig {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+
+/* ---- the rail ---------------------------------------------------------- */
+
+/* Perforations are the world's signature. Drawn as a repeating gradient so a
+   strip of any length carries them without a single image request. */
+.perf-row {
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    var(--black) 0 42%,
+    transparent 43%
+  );
+  background-size: calc(var(--frame-w) / 3) 100%;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.strip {
+  background: var(--rail);
+  border-block: 1px solid var(--line-lit);
+}
+
+/* A frame that matched the other strip. Tape, not light: flat fill, hard edge. */
+.frame-match {
+  outline: 2px solid var(--flag);
+  outline-offset: -2px;
+}
+
+/* Grease pencil: two strokes, drawn not filtered. */
+.grease {
+  background-image: linear-gradient(
+      to bottom right,
+      transparent calc(50% - 1px),
+      var(--grease) 50%,
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(
+      to bottom left,
+      transparent calc(50% - 1px),
+      var(--grease) 50%,
+      transparent calc(50% + 1px)
+    );
+  opacity: 0.72;
+}
+
+/* The tape flag folds over the perforation. A single clipped rectangle. */
+.flag {
+  background: var(--flag);
+  color: var(--black);
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+}
+
+/* ---- controls ---------------------------------------------------------- */
+
+.pin {
+  appearance: none;
+  border: 1px solid var(--line-lit);
+  background: transparent;
+  color: var(--bone-dim);
+  font-family: 'Archivo Narrow', Archivo, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition:
+    color 120ms linear,
+    border-color 120ms linear,
+    background-color 120ms linear;
+}
+
+.pin:hover {
+  color: var(--bone);
+  border-color: var(--bone-faint);
+}
+
+.pin[aria-pressed='true'],
+.pin[data-on='true'] {
+  background: var(--flag);
+  border-color: var(--flag);
+  color: var(--black);
+}
+
+.pin:focus-visible,
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--flag);
+  outline-offset: 2px;
+}
+
+/* ---- the field --------------------------------------------------------- */
+
+/* Heatmap cells are punched frames: square, hairline-separated, value carried
+   by fill density. Colour never carries a value alone — every cell states its
+   number on interrogation. */
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid var(--black);
+  transition: outline-color 90ms linear;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+
+.cell:hover,
+.cell:focus-visible {
+  outline-color: var(--grease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

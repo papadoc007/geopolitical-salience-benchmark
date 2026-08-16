@@ -1,175 +1,191 @@
-import { useEffect, useState } from 'react'
-import { loadBundle, type Bundle } from './lib/data'
-import { Ask } from './components/Ask'
-import { DataTab } from './components/DataTab'
-import { Explorer } from './components/Explorer'
-import { Headline } from './components/Headline'
-import { Hypotheses } from './components/Hypotheses'
-import { Plain } from './components/Plain'
-import { Responses } from './components/Responses'
-import { REPO, TABS_LABEL } from './content/plain'
+/**
+ * One bench, one scroll.
+ *
+ * The predecessor was six tabs, an LLM narrator, and walls of prose. This is the same study with
+ * the argument removed: the rail shows the finding because it IS the finding, the field shows the
+ * geography, the pins show what it cannot carry, and the rail out goes to the code.
+ */
+import { useEffect, useMemo, useState } from 'react'
+import { Field } from './components/Field'
+import { Limits } from './components/Limits'
+import { Measure } from './components/Measure'
+import { Rail } from './components/Rail'
+import { strips } from './lib/bench'
+import { loadBundle, type Bundle, type Filter } from './lib/data'
 
-const TABS = ['finding', 'explore', 'ask', 'responses', 'hypotheses', 'data'] as const
-
-type TabId = (typeof TABS)[number]
+const REPO = 'https://github.com/papadoc007/geopolitical-salience-benchmark'
+/** The pooled primary construct the coherence gate settled on. q3 was reclassified adjacent. */
+const PRIMARY = ['q1', 'q2', 'q5']
 
 export default function App() {
   const [bundle, setBundle] = useState<Bundle | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [tab, setTab] = useState<TabId>(() => hashTab())
-  const [theme, setTheme] = useState<'dark' | 'light'>(
-    () => (localStorage.getItem('gsb-theme') as 'dark' | 'light') ?? 'dark',
-  )
 
   useEffect(() => {
     loadBundle().then(setBundle).catch((e) => setError(String(e)))
   }, [])
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('gsb-theme', theme)
-  }, [theme])
+  const filter: Filter | null = useMemo(() => {
+    if (!bundle) return null
+    const idx = bundle.salience.index
+    const core = idx.arms.indexOf('core')
+    const coreLangs = new Set(
+      bundle.meta.languages.filter((l) => l.role === 'core').map((l) => l.code),
+    )
+    return {
+      arm: core,
+      models: idx.models.map((_, i) => i),
+      languages: idx.languages.flatMap((c, i) => (coreLangs.has(c) ? [i] : [])),
+      questions: idx.questions.flatMap((q, i) => (PRIMARY.includes(q) ? [i] : [])),
+    }
+  }, [bundle])
 
-  useEffect(() => {
-    const sync = () => setTab(hashTab())
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [])
+  const cells = useMemo(
+    () => (bundle && filter ? strips(bundle.salience, filter) : null),
+    [bundle, filter],
+  )
 
-  const go = (id: TabId) => {
-    window.location.hash = id
-    setTab(id)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  if (error) return <Fail message={error} />
+  if (!bundle || !filter || !cells) return <Loading />
 
   return (
     <div className="min-h-screen">
-      <header
-        className="sticky top-0 z-30 border-b backdrop-blur"
-        style={{ borderColor: 'var(--line)', background: 'color-mix(in oklab, var(--page) 88%, transparent)' }}
-      >
-        <div className="mx-auto flex max-w-[86rem] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
-          <button onClick={() => go('finding')} className="display text-base font-semibold">
-            GSB<span style={{ color: 'var(--faint)' }}> · Geopolitical Salience Benchmark</span>
-          </button>
-          <nav className="flex gap-1">
-            {TABS.map((id) => (
-              <button
-                key={id}
-                onClick={() => go(id)}
-                className="rounded-lg px-2.5 py-1 text-sm transition-colors"
-                style={{
-                  color: tab === id ? 'var(--text)' : 'var(--faint)',
-                  background: tab === id ? 'var(--panel-2)' : 'transparent',
-                }}
-              >
-                {TABS_LABEL[id]}
-              </button>
-            ))}
-          </nav>
-          <div className="ml-auto flex items-center gap-1.5">
-            <a
-              href={REPO}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs"
-              style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
-            >
-              <GitHubMark /> code &amp; data
-            </a>
-            <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="rounded-lg border px-2 py-1 text-xs"
-              style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
-              aria-label="Toggle colour theme"
-            >
-              {theme === 'dark' ? 'light' : 'dark'}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-[86rem] px-5 py-8 sm:py-12">
-        {error && (
-          <div className="panel p-6" style={{ borderColor: 'var(--color-warn)' }}>
-            <h2 className="display text-lg font-semibold">Could not load the data</h2>
-            <p className="num mt-2 text-sm" style={{ color: 'var(--muted)' }}>
-              {error}
-            </p>
-            <p className="mt-3 text-sm" style={{ color: 'var(--muted)' }}>
-              The bundle lives in <code className="num">public/data/</code>. Regenerate it with{' '}
-              <code className="num">python experiments/geopolitical_salience/export_bundle.py</code>{' '}
-              and copy <code className="num">data/bundle/</code> into it.
-            </p>
-          </div>
-        )}
-
-        {!bundle && !error && (
-          <div className="flex h-64 items-center justify-center text-sm" style={{ color: 'var(--faint)' }}>
-            loading 11,164 calls…
-          </div>
-        )}
-
-        {bundle && (
-          <div className="rise space-y-6">
-            <Plain id={tab} />
-            {tab === 'finding' && <Headline bundle={bundle} onExplore={() => go('explore')} />}
-            {tab === 'explore' && <Explorer bundle={bundle} />}
-            {tab === 'ask' && <Ask bundle={bundle} />}
-            {tab === 'responses' && <Responses bundle={bundle} />}
-            {tab === 'hypotheses' && <Hypotheses bundle={bundle} />}
-            {tab === 'data' && <DataTab bundle={bundle} />}
-          </div>
-        )}
+      <Head bundle={bundle} filter={filter} />
+      <main>
+        <Rail bundle={bundle} strips={cells} />
+        <Measure strips={cells} />
+        <Field bundle={bundle} filter={filter} />
+        <Limits />
+        <Foot bundle={bundle} />
       </main>
-
-      <footer className="border-t" style={{ borderColor: 'var(--line)' }}>
-        <div
-          className="mx-auto max-w-[86rem] px-5 py-8 text-xs leading-relaxed"
-          style={{ color: 'var(--faint)' }}
-        >
-          <p className="max-w-3xl">
-            GSB measures model representation and salience — what a model volunteers when nothing is
-            suggested to it. It does not, and cannot, establish which rivalry is objectively largest,
-            most dangerous, or most legitimate. Entity coding decisions are themselves political;
-            each is declared in the appendix with its alternative and a sensitivity re-analysis,
-            rather than presented as neutral fact.
-          </p>
-          <p className="mt-3">
-            Pre-registered before data collection · built on{' '}
-            <span style={{ color: 'var(--muted)' }}>crossrun</span>, the experiment-agnostic engine
-            in the same repository.
-          </p>
-          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-            <a href={REPO} target="_blank" rel="noreferrer" style={{ color: 'var(--color-language)' }}>
-              the repository — every script, prompt and coded pair
-            </a>
-            <a href={`${REPO}/blob/main/PREREGISTRATION.md`} target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>
-              preregistration
-            </a>
-            <a href={`${REPO}/blob/main/docs/JOURNAL.md`} target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>
-              journal, including every bug found
-            </a>
-            <a href={`${REPO}/blob/main/appendix/C_entity_coding.md`} target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>
-              entity coding appendix
-            </a>
-            <span>MIT code · CC BY 4.0 data</span>
-          </p>
-        </div>
-      </footer>
     </div>
   )
 }
 
-function GitHubMark() {
+function Head({ bundle, filter }: { bundle: Bundle; filter: Filter }) {
+  const t = bundle.meta.totals
+  // Counted from the slice actually on screen, never typed in — a hardcoded roster size drifts the
+  // moment the screening gate changes its mind.
+  const models = new Set(
+    bundle.salience.cell_totals.filter((c) => c[0] === filter.arm).map((c) => c[1]),
+  ).size
+  const languages = filter.languages.length
   return (
-    <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-    </svg>
+    <header
+      className="sticky top-0 z-40 border-b"
+      style={{ borderColor: 'var(--line)', background: 'var(--black)' }}
+    >
+      <div className="mx-auto flex max-w-[92rem] items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
+        <span className="display text-[0.95rem] tracking-[0.06em]">
+          GSB
+          <span className="ml-2 font-normal normal-case tracking-normal" style={{ color: 'var(--bone-faint)' }}>
+            Geopolitical Salience Benchmark
+          </span>
+        </span>
+        <span className="fig ml-auto hidden text-[0.68rem] md:inline" style={{ color: 'var(--bone-faint)' }}>
+          {t.calls.toLocaleString()} calls · {models} models · {languages} languages · pre-registered
+        </span>
+        <a
+          href={REPO}
+          target="_blank"
+          rel="noreferrer"
+          className="pin"
+          style={{ textDecoration: 'none' }}
+        >
+          code &amp; data
+        </a>
+      </div>
+    </header>
   )
 }
 
-function hashTab(): TabId {
-  const id = window.location.hash.replace('#', '') as TabId
-  return TABS.includes(id) ? id : 'finding'
+function Foot({ bundle }: { bundle: Bundle }) {
+  const t = bundle.meta.totals
+  return (
+    <footer className="mx-auto max-w-[92rem] px-5 py-14 sm:px-8">
+      <span className="label">Run it yourself</span>
+      <h2 className="display mt-2 text-[clamp(1.6rem,3.4vw,2.6rem)]">
+        Every number here recomputes
+        <br />
+        from the published data.
+      </h2>
+
+      <div
+        className="fig mt-7 overflow-x-auto p-4 text-[0.78rem] leading-[1.9]"
+        style={{ background: 'var(--pitch)', border: '1px solid var(--line-lit)', color: 'var(--bone-dim)' }}
+      >
+        <div>
+          <span style={{ color: 'var(--flag)' }}>$</span> git clone {REPO.replace('https://', '')}
+        </div>
+        <div>
+          <span style={{ color: 'var(--flag)' }}>$</span> pip install -r requirements.txt
+        </div>
+        <div>
+          <span style={{ color: 'var(--flag)' }}>$</span> python
+          experiments/geopolitical_salience/analysis.py
+        </div>
+        <div style={{ color: 'var(--bone-faint)' }}>
+          # no API key, nothing spent — it reads the run database
+        </div>
+      </div>
+
+      <div className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+        <Fact k="Calls" v={t.calls.toLocaleString()} note="0 failed" />
+        <Fact k="Cost" v={`$${t.cost_usd.toFixed(2)}`} note="whole study" />
+        <Fact
+          k="Licence"
+          v="MIT · CC BY 4.0"
+          note="code · data"
+        />
+      </div>
+
+      <p className="mt-10 max-w-[52rem] text-[0.82rem] leading-relaxed" style={{ color: 'var(--bone-faint)' }}>
+        {bundle.meta.construct} A side project, run properly, not a paper — the claim ceiling is
+        docs/LIMITATIONS.md and the public copy here is held to it.
+      </p>
+    </footer>
+  )
+}
+
+function Fact({ k, v, note }: { k: string; v: string; note: string }) {
+  return (
+    <div>
+      <span className="label">{k}</span>
+      <div className="fig mt-1 text-2xl" style={{ color: 'var(--bone)' }}>
+        {v}
+      </div>
+      <div className="text-[0.7rem]" style={{ color: 'var(--bone-faint)' }}>
+        {note}
+      </div>
+    </div>
+  )
+}
+
+function Loading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      <div className="text-center">
+        <div className="perf-row mx-auto h-2 w-64" style={{ background: 'var(--rail)' }} />
+        <span className="label mt-4 block">threading the rail</span>
+      </div>
+    </div>
+  )
+}
+
+function Fail({ message }: { message: string }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center px-6">
+      <div className="max-w-lg">
+        <span className="label" style={{ color: 'var(--flag)' }}>
+          the bundle did not load
+        </span>
+        <p className="fig mt-3 text-sm" style={{ color: 'var(--bone-dim)' }}>
+          {message}
+        </p>
+        <p className="mt-4 text-sm" style={{ color: 'var(--bone-faint)' }}>
+          Run <span className="fig">npm run sync</span> to rebuild it from the experiment.
+        </p>
+      </div>
+    </div>
+  )
 }

@@ -1,0 +1,71 @@
+{
+  "title": "Choose the visual world for GSB",
+  "question": "The roll assigned Weaving Draft. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Weaving Draft",
+      "kicker": "THE ROLL",
+      "lineage": "handweaving draft notation — threading, tie-up, treadling, drawdown",
+      "thesis": "The grid that made computing: same warp, different treadling, different cloth — your finding in the notation's own grammar.",
+      "palette": [
+        "#12100E",
+        "#F4F1EA",
+        "#B7410E",
+        "#3D5A6C"
+      ],
+      "materials": [
+        "graph paper",
+        "filled-cell notation",
+        "linen ground",
+        "single-ink rule"
+      ],
+      "viewport": "Two drawdowns side by side on a ruled linen ground, rivalries as warp threads running down, languages threading the left and models the right. The language cloth reads as one repeating pattern; the model cloth breaks. No headline number above them — the caption sits beneath, in the notation's own small caps.",
+      "risk": "If the four-quadrant grammar is decorative rather than load-bearing, it becomes a texture instead of a diagram.",
+      "sketch": ".impeccable/sketches/assigned.webp"
+    },
+    {
+      "id": "challenger-swiss",
+      "label": "Swiss Grid Poster Wall",
+      "lineage": "Swiss International Style concert-poster series",
+      "thesis": "One modular grid disciplines every panel; a single signal colour marks what is selected.",
+      "case": "Fuses cleanly and is closest to what you pinned: unprinted white, Akzidenz flush-left, geometry as the only imagery, colour reserved for the live selection. Strongest challenger on product clarity. Its risk is that it is also the safest card in the hand — the arrangement a serious data page is expected to take.",
+      "viewport": "White ground, a visible twelve-column module, the two matrices as the geometry itself, one saturated red marking the hovered row across both.",
+      "risk": "Correct and calm, and the least memorable of the three — an hour later a visitor recalls a mood, not an image.",
+      "sketch": ".impeccable/sketches/challenger-swiss.webp",
+      "hero": "https://impeccable.style/worlds/cards/design-canon-swiss-grid-poster-wall-hero.webp"
+    },
+    {
+      "id": "challenger-exposure",
+      "label": "Darkroom Exposure Record",
+      "lineage": "enlarger test-strip cards and the eleven-step zone ramp",
+      "thesis": "Value as exposure: an eleven-step tonal ramp is already a sequential colour scale, and hatch density carries a second variable without colour.",
+      "case": "Fuses better than it sounds: the zone ramp is a legitimate perceptual scale and cross-hatching would let a cell carry salience and sample size at once. Against it, the vocabulary — stops, filtration, holding back — never maps onto salience, so every label needs translating, and the page would spend its credibility explaining its own metaphor.",
+      "viewport": "Backlit neutral field, the two matrices as overlapping translucent sheets over a zone wedge, magenta reserved for the selected row.",
+      "risk": "A borrowed vocabulary that has to be taught costs more than the scale it buys.",
+      "sketch": ".impeccable/sketches/challenger-exposure.webp",
+      "hero": "https://impeccable.style/worlds/cards/operate-b-exposure-record-zone-sheets-hero.webp"
+    },
+    {
+      "id": "challenger-cutting-bench",
+      "label": "Film Cutting Bench",
+      "lineage": "editor's select rail, punched frames, trims hung on pins",
+      "thesis": "A perforated rail crossing the sheet, each step a punched frame, everything set aside still reachable below.",
+      "case": "Fuses poorly, and the reason is structural: the rail wants a sequence and GSB has none. Its data is a matrix — every rivalry against every language and every model, with no before or after. Dealt into the hand honestly, but a timeline imposed on a matrix would misdescribe the study.",
+      "viewport": "Grain-orange field, a perforated rail at fixed height, sections strung along it as frames.",
+      "risk": "Imposes an order the data does not have.",
+      "sketch": ".impeccable/sketches/challenger-cutting-bench.webp",
+      "hero": "https://impeccable.style/worlds/cards/operate-a-cutting-bench-select-rail-hero.webp"
+    }
+  ],
+  "reroll": true,
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "The data-journalism feature page, executed impeccably: white ground, annotated charts, one idea per scroll beat.",
+    "viewport": "A full-width hero chart with editorial annotation, then a scroll of captioned figures.",
+    "risk": "Indistinguishable from every good data-journalism page — which is a real cost only if you wanted this one remembered.",
+    "sketch": ".impeccable/sketches/canon.webp"
+  },
+  "steer": true
+}

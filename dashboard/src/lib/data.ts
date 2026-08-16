@@ -98,19 +98,24 @@ export type Bundle = {
   meta: Meta
   salience: Salience
   pairs: Record<string, PairInfo>
-  findings: any
 }
 
+/**
+ * Three files, not four. `findings.json` holds the Python analysis's own computed results and is
+ * still published, but nothing on this page reads it: every figure here is recomputed in the
+ * browser from `salience.json`, which is the point. Fetching 273 KB of answers we do not use would
+ * only slow the first paint.
+ */
 export async function loadBundle(): Promise<Bundle> {
-  const [meta, salience, pairs, findings] = await Promise.all(
-    ['meta', 'salience', 'pairs', 'findings'].map((name) =>
+  const [meta, salience, pairs] = await Promise.all(
+    ['meta', 'salience', 'pairs'].map((name) =>
       fetch(`${import.meta.env.BASE_URL}data/${name}.json`).then((r) => {
         if (!r.ok) throw new Error(`could not load ${name}.json (${r.status})`)
         return r.json()
       }),
     ),
   )
-  return { meta, salience, pairs, findings }
+  return { meta, salience, pairs }
 }
 
 export type Filter = {
