@@ -30,16 +30,46 @@ export function Rail({
   return (
     <section className="border-b" style={{ borderColor: 'var(--line)' }}>
       <div className="mx-auto max-w-[92rem] px-5 pt-10 pb-14 sm:px-8">
-        <h1 className="display text-[clamp(2.6rem,8vw,6.5rem)]">
-          <span style={{ color: 'var(--bone)' }}>Two answers.</span>{' '}
-          <span style={{ color: 'var(--flag)' }}>Same question.</span>
+        <span className="label">The question</span>
+        <h1 className="display mt-2 text-[clamp(2rem,5.4vw,4.4rem)]">
+          <span style={{ color: 'var(--bone)' }}>
+            Does the language you ask in change
+            <br />
+            what a model volunteers
+          </span>{' '}
+          <span style={{ color: 'var(--flag)' }}>
+            more
+            <br />
+            than the model itself does?
+          </span>
         </h1>
 
-        <p className="mt-5 max-w-[46rem] text-[1.02rem]" style={{ color: 'var(--bone-dim)' }}>
+        {/* Registered first, found second, in that order and at the same weight. The whole point of
+            pre-registering is that the prediction cannot be quietly edited afterwards. */}
+        <div className="mt-8 grid max-w-[58rem] gap-px sm:grid-cols-2" style={{ background: 'var(--line)' }}>
+          <div className="p-4" style={{ background: 'var(--pitch)' }}>
+            <span className="label">Registered, before any data</span>
+            <p className="mt-1.5 text-[0.92rem]" style={{ color: 'var(--bone-dim)' }}>
+              Language. Two models answering in one language would look more alike than one model
+              answering in two.
+            </p>
+          </div>
+          <div className="p-4" style={{ background: 'var(--pitch)' }}>
+            <span className="label" style={{ color: 'var(--flag)' }}>
+              What the run found
+            </span>
+            <p className="mt-1.5 text-[0.92rem]" style={{ color: 'var(--bone)' }}>
+              The opposite, by a margin that excludes zero. Inside this roster the model decides
+              more, and language is the smaller of the two.
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-6 max-w-[46rem] text-[1.02rem]" style={{ color: 'var(--bone-dim)' }}>
           Eleven models were asked, in seventeen languages, which rivalries between countries matter
           most right now. Nothing was suggested to them. Each answer is a ranked strip of ten. Read
-          two strips down from the head and count what holds its place — that is the whole
-          measurement.
+          two strips down from the head and count what holds its place: that is the whole
+          measurement, and it is on the bench below.
         </p>
 
         {/* The control is the experiment: hold one factor, vary the other. */}

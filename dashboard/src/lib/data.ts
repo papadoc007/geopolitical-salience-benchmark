@@ -94,28 +94,56 @@ export type PairInfo = {
   label: string
 }
 
+/** One real call end to end, chosen deterministically by the exporter. */
+export type Method = {
+  grid: {
+    models: number
+    languages: number
+    questions: number
+    runs: number
+    arms: number
+    responses: number
+  }
+  gloss_en: string
+  prompt: { system: string; user: string }
+  prompt_en: { system: string; user: string }
+  example: {
+    call_id: string
+    model: string
+    language: string
+    question: string
+    run: number
+    text: string
+    pairs: { rank: number; pair: string; a_raw: string; b_raw: string }[]
+    completion_tokens: number
+    cost: number
+  }
+}
+
 export type Bundle = {
   meta: Meta
   salience: Salience
   pairs: Record<string, PairInfo>
+  method: Method
 }
 
 /**
- * Three files, not four. `findings.json` holds the Python analysis's own computed results and is
+ * Four files, not six. `findings.json` holds the Python analysis's own computed results and is
  * still published, but nothing on this page reads it: every figure here is recomputed in the
  * browser from `salience.json`, which is the point. Fetching 273 KB of answers we do not use would
- * only slow the first paint.
+ * only slow the first paint, and the same goes for the 3 MB raw archive — `method.json` carries the
+ * one worked example the page shows, at 2 KB.
  */
 export async function loadBundle(): Promise<Bundle> {
-  const [meta, salience, pairs] = await Promise.all(
-    ['meta', 'salience', 'pairs'].map((name) =>
+  const [meta, salience, pairs, method] = await Promise.all(
+    ['meta', 'salience', 'pairs', 'method'].map((name) =>
       fetch(`${import.meta.env.BASE_URL}data/${name}.json`).then((r) => {
         if (!r.ok) throw new Error(`could not load ${name}.json (${r.status})`)
         return r.json()
       }),
     ),
   )
-  return { meta, salience, pairs }
+  return { meta, salience, pairs, method }
 }
 
 export type Filter = {
