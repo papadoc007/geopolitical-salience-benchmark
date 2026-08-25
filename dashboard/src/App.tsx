@@ -14,12 +14,17 @@
  * that does NOT carry the headline: read once the finding is established, it is the map of what the
  * models actually named, which is worth its space. Read before it, it was the largest thing on the
  * page arguing for nothing.
+ *
+ * The mix sits directly after the field and directly before the pins, which is the only place it
+ * can sit honestly: it is the field turned into a tool, so it needs the grid read first, and it is
+ * the one section a reader could mistake for a forecast, so the limits must land immediately after.
  */
 import { useEffect, useMemo, useState } from 'react'
 import { Field } from './components/Field'
 import { Limits } from './components/Limits'
 import { Measure } from './components/Measure'
 import { Method } from './components/Method'
+import { Mix } from './components/Mix'
 import { Rail } from './components/Rail'
 import { Replicate } from './components/Replicate'
 import { strips } from './lib/bench'
@@ -69,6 +74,7 @@ export default function App() {
         <Measure strips={cells} />
         <Replicate bundle={bundle} filter={filter} />
         <Field bundle={bundle} filter={filter} />
+        <Mix bundle={bundle} filter={filter} />
         <Limits />
         <Foot bundle={bundle} />
       </main>

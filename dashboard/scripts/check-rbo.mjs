@@ -66,3 +66,66 @@ assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 111].map(ordinal), [
   '1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '111th',
 ])
 console.log('field percentile ok: ties split, ordinals spelled')
+
+// The mix solver. Non-trivial in three ways worth pinning: the projection must land exactly on the
+// simplex, the descent must actually find a known optimum, and blending must never be allowed to
+// look better than it is against the best single subject.
+const { projectSimplex, blend, solveMix, targetProfile } = await load('../src/lib/mix.ts')
+
+const sums = (w) => w.reduce((a, b) => a + b, 0)
+for (const v of [[0.5, 0.5], [3, -1, 0], [-2, -2, -2], [1, 0, 0, 0], [0.2, 0.9, 0.4, 0.1]]) {
+  const w = projectSimplex(v)
+  assert.ok(Math.abs(sums(w) - 1) < 1e-12, `projection must sum to 1, got ${sums(w)}`)
+  assert.ok(w.every((x) => x >= 0), `projection must stay non-negative, got ${JSON.stringify(w)}`)
+}
+// Already on the simplex: the projection must be the identity, not a nudge.
+assert.deepEqual(projectSimplex([0.25, 0.25, 0.5]), [0.25, 0.25, 0.5])
+
+// Two subjects, and a target sitting exactly three quarters of the way from the first to the
+// second. The unique optimum is w = [0.25, 0.75] with zero residual, and nothing about that
+// answer depends on the solver's tuning.
+const P = [[0, 1], [1, 0], [0.5, 0.5]]
+const exact = solveMix(P, blend(P, [0.25, 0.75]))
+assert.ok(Math.abs(exact.weights[1] - 0.75) < 1e-3, `expected 0.75, got ${exact.weights[1]}`)
+assert.ok(exact.residual < 1e-3, `interior optimum must be reached, residual ${exact.residual}`)
+assert.ok(exact.gain > 0, 'a target between two subjects must reward blending')
+
+// A target that IS one subject: the solver must concede rather than invent a blend, and the gain
+// over that subject alone must be zero, never negative.
+const vertex = solveMix(P, [0, 1, 0.5])
+assert.ok(vertex.weights[0] > 0.99, `expected the corner, got ${JSON.stringify(vertex.weights)}`)
+assert.equal(vertex.best.col, 0)
+assert.ok(Math.abs(vertex.gain) < 1e-6, `gain must vanish at a vertex, got ${vertex.gain}`)
+
+// The ideal is elementwise best-and-worst across subjects, so no single subject can attain it
+// unless one dominates everywhere — which is what keeps the residual honest.
+assert.deepEqual(targetProfile([[0.1, 0.4], [0.7, 0.2]], new Set([0])), [0.4, 0.2])
+assert.ok(solveMix(P, targetProfile(P, new Set([0, 1]))).residual > 0, 'the ideal must stay out of reach')
+
+console.log('mix solver ok: projection exact, interior optimum found, vertex conceded')
+
+// The field's facet axis, against the real bundle. solar-pro-3 failed the screening gate and has
+// zero usable responses in the core arm; a column of zeros reads as "names nothing" rather than
+// "not measured", and the mix solver will happily spend half its weight on the subject that keeps
+// every unwanted rivalry at zero. This is the assertion that catches it coming back.
+const { field } = await load('../src/lib/bench.ts')
+const sal = JSON.parse(await readFile(resolve(here, '../public/data/salience.json'), 'utf8'))
+const meta = JSON.parse(await readFile(resolve(here, '../public/data/meta.json'), 'utf8'))
+const core = sal.index.arms.indexOf('core')
+const coreLangs = new Set(meta.languages.filter((l) => l.role === 'core').map((l) => l.code))
+const slice = {
+  arm: core,
+  models: sal.index.models.map((_, i) => i),
+  languages: sal.index.languages.flatMap((c, i) => (coreLangs.has(c) ? [i] : [])),
+  questions: sal.index.questions.flatMap((q, i) => (['q1', 'q2', 'q5'].includes(q) ? [i] : [])),
+}
+for (const facet of ['model', 'language']) {
+  const g = field(sal, slice, facet, 22)
+  const dead = g.cols.filter((_, c) => g.values.every((row) => row[c].n === 0))
+  assert.equal(dead.length, 0, `${facet} axis carries ${dead.length} column(s) with no responses`)
+}
+assert.ok(
+  !field(sal, slice, 'model', 22).cols.includes(sal.index.models.indexOf('upstage/solar-pro-3')),
+  'the screened-out model must not get a column',
+)
+console.log(`field axis ok: ${field(sal, slice, 'model', 22).cols.length} models, ${field(sal, slice, 'language', 22).cols.length} languages, none empty`)
