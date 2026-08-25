@@ -106,7 +106,7 @@ export default function App() {
 
         {!bundle && !error && (
           <div className="flex h-64 items-center justify-center text-sm" style={{ color: 'var(--faint)' }}>
-            loading 11,164 calls…
+            loading the run…
           </div>
         )}
 
