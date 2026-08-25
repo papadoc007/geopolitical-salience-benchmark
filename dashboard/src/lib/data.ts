@@ -203,6 +203,75 @@ export function cellRankings(sal: Salience, filter: Filter) {
   return out
 }
 
+/**
+ * Salience profiles: one column per model or per language, one row per rivalry.
+ *
+ * `P[r][c]` is the share of that column's responses in which rivalry `r` was named — the same
+ * hits-over-n the ranking table shows, laid out as a matrix so the mix solver can work on it.
+ *
+ * Columns with no responses are dropped rather than rendered as zeros. A model the screening gate
+ * excluded has not "named nothing"; it has not been measured, and a column of zeros is the perfect
+ * subject for any reader who wants a rivalry kept quiet.
+ */
+export type Profiles = {
+  /** Rivalry keys, most-named first. */
+  rows: string[]
+  /** Indices into `index.models` or `index.languages`, in filter order. */
+  cols: number[]
+  /** rows x cols, each a share in [0, 1]. */
+  P: number[][]
+  /** Responses behind each column. */
+  n: number[]
+}
+
+export function profiles(
+  sal: Salience,
+  filter: Filter,
+  facet: 'model' | 'language',
+  topRows = 22,
+): Profiles {
+  const models = setOf(filter.models)
+  const langs = setOf(filter.languages)
+  const questions = setOf(filter.questions)
+  const at = facet === 'language' ? 2 : 1
+
+  const totals = new Map<number, number>()
+  for (const [a, m, l, q, count] of sal.cell_totals) {
+    if (a !== filter.arm || !models.has(m) || !langs.has(l) || !questions.has(q)) continue
+    const k = facet === 'language' ? l : m
+    totals.set(k, (totals.get(k) ?? 0) + count)
+  }
+  const cols = (facet === 'language' ? filter.languages : filter.models).filter(
+    (k) => (totals.get(k) ?? 0) > 0,
+  )
+
+  const hits = new Map<number, Map<number, number>>()
+  const overall = new Map<number, number>()
+  for (const row of sal.rows) {
+    if (row[0] !== filter.arm) continue
+    if (!models.has(row[1]) || !langs.has(row[2]) || !questions.has(row[3])) continue
+    const inner = hits.get(row[4]) ?? new Map<number, number>()
+    inner.set(row[at], (inner.get(row[at]) ?? 0) + row[5])
+    hits.set(row[4], inner)
+    overall.set(row[4], (overall.get(row[4]) ?? 0) + row[5])
+  }
+
+  const rowIdx = [...overall.entries()]
+    .sort((x, y) => y[1] - x[1] || sal.index.pairs[x[0]].localeCompare(sal.index.pairs[y[0]]))
+    .slice(0, topRows)
+    .map(([pairIdx]) => pairIdx)
+
+  return {
+    rows: rowIdx.map((i) => sal.index.pairs[i]),
+    cols,
+    P: rowIdx.map((pairIdx) => {
+      const inner = hits.get(pairIdx) ?? new Map<number, number>()
+      return cols.map((k) => (inner.get(k) ?? 0) / (totals.get(k) as number))
+    }),
+    n: cols.map((k) => totals.get(k) as number),
+  }
+}
+
 export type Contrast = {
   cells: number
   sameLanguage: { mean: number; lo: number; hi: number; n: number }

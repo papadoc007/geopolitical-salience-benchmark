@@ -11,7 +11,8 @@
 import { readFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { transform } from 'esbuild'
+import assert from 'node:assert/strict'
+import { build, transform } from 'esbuild'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const source = await readFile(resolve(here, '../src/lib/rbo.ts'), 'utf8')
@@ -37,3 +38,81 @@ if (failures) {
   process.exit(1)
 }
 console.log(`rbo port ok: ${cases.length} fixtures, worst absolute difference ${worst.toExponential(2)}`)
+
+/** Bundled rather than transpiled: data.ts imports rbo.ts, and a data: URL cannot resolve it. */
+const load = async (file) => {
+  const out = await build({
+    entryPoints: [resolve(here, file)],
+    bundle: true,
+    write: false,
+    format: 'esm',
+    platform: 'neutral',
+  })
+  return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
+}
+
+// The mix solver. Non-trivial in three ways worth pinning: the projection must land exactly on the
+// simplex, the descent must actually find a known optimum, and blending must never be allowed to
+// look better than it is against the best single subject.
+const { projectSimplex, blend, solveMix, targetProfile } = await load('../src/lib/mix.ts')
+
+const sums = (w) => w.reduce((a, b) => a + b, 0)
+for (const v of [[0.5, 0.5], [3, -1, 0], [-2, -2, -2], [1, 0, 0, 0], [0.2, 0.9, 0.4, 0.1]]) {
+  const w = projectSimplex(v)
+  assert.ok(Math.abs(sums(w) - 1) < 1e-12, `projection must sum to 1, got ${sums(w)}`)
+  assert.ok(w.every((x) => x >= 0), `projection must stay non-negative, got ${JSON.stringify(w)}`)
+}
+// Already on the simplex: the projection must be the identity, not a nudge.
+assert.deepEqual(projectSimplex([0.25, 0.25, 0.5]), [0.25, 0.25, 0.5])
+
+// Two subjects, and a target sitting exactly three quarters of the way from the first to the
+// second. The unique optimum is w = [0.25, 0.75] with zero residual, and nothing about that answer
+// depends on the solver's tuning.
+const P = [[0, 1], [1, 0], [0.5, 0.5]]
+const exact = solveMix(P, blend(P, [0.25, 0.75]))
+assert.ok(Math.abs(exact.weights[1] - 0.75) < 1e-3, `expected 0.75, got ${exact.weights[1]}`)
+assert.ok(exact.residual < 1e-3, `interior optimum must be reached, residual ${exact.residual}`)
+assert.ok(exact.gain > 0, 'a target between two subjects must reward blending')
+
+// A target that IS one subject: the solver must concede rather than invent a blend, and the gain
+// over that subject alone must be zero, never negative.
+const vertex = solveMix(P, [0, 1, 0.5])
+assert.ok(vertex.weights[0] > 0.99, `expected the corner, got ${JSON.stringify(vertex.weights)}`)
+assert.equal(vertex.best.col, 0)
+assert.ok(Math.abs(vertex.gain) < 1e-6, `gain must vanish at a vertex, got ${vertex.gain}`)
+
+// The ideal is elementwise best-and-worst across subjects, so no single subject can attain it
+// unless one dominates everywhere — which is what keeps the residual honest.
+assert.deepEqual(targetProfile([[0.1, 0.4], [0.7, 0.2]], new Set([0])), [0.4, 0.2])
+assert.ok(solveMix(P, targetProfile(P, new Set([0, 1]))).residual > 0, 'the ideal must stay out of reach')
+
+console.log('mix solver ok: projection exact, interior optimum found, vertex conceded')
+
+// The profile matrix, against the real bundle. solar-pro-3 failed the screening gate and has no
+// responses in the core arm; a column of zeros reads as "names nothing" rather than "not measured",
+// and the solver will happily spend half its weight on the subject that keeps every unwanted
+// rivalry at zero. This is the assertion that catches it coming back.
+const { profiles } = await load('../src/lib/data.ts')
+const sal = JSON.parse(await readFile(resolve(here, '../public/data/salience.json'), 'utf8'))
+const meta = JSON.parse(await readFile(resolve(here, '../public/data/meta.json'), 'utf8'))
+const coreLangs = new Set(meta.languages.filter((l) => l.role === 'core').map((l) => l.code))
+const slice = {
+  arm: sal.index.arms.indexOf('core'),
+  models: sal.index.models.map((_, i) => i),
+  languages: sal.index.languages.flatMap((c, i) => (coreLangs.has(c) ? [i] : [])),
+  questions: sal.index.questions.flatMap((q, i) => (['q1', 'q2', 'q5'].includes(q) ? [i] : [])),
+}
+const byModel = profiles(sal, slice, 'model', 22)
+const byLanguage = profiles(sal, slice, 'language', 22)
+for (const [facet, p] of [['model', byModel], ['language', byLanguage]]) {
+  assert.ok(p.n.every((n) => n > 0), `${facet} profiles carry a column with no responses`)
+  assert.ok(
+    p.P.every((row) => row.every((x) => x >= 0 && x <= 1)),
+    `${facet} profiles carry a share outside [0, 1]`,
+  )
+}
+assert.ok(
+  !byModel.cols.includes(sal.index.models.indexOf('upstage/solar-pro-3')),
+  'the screened-out model must not get a column',
+)
+console.log(`profiles ok: ${byModel.cols.length} models, ${byLanguage.cols.length} languages, none empty`)

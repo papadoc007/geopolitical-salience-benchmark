@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { loadBundle, type Bundle } from './lib/data'
-import { Ask } from './components/Ask'
 import { DataTab } from './components/DataTab'
 import { Explorer } from './components/Explorer'
 import { Headline } from './components/Headline'
 import { Hypotheses } from './components/Hypotheses'
+import { Mix } from './components/Mix'
 import { Plain } from './components/Plain'
 import { Responses } from './components/Responses'
 import { REPO, TABS_LABEL } from './content/plain'
 
-const TABS = ['finding', 'explore', 'ask', 'responses', 'hypotheses', 'data'] as const
+const TABS = ['finding', 'explore', 'mix', 'responses', 'hypotheses', 'data'] as const
 
 type TabId = (typeof TABS)[number]
 
@@ -115,7 +115,7 @@ export default function App() {
             <Plain id={tab} />
             {tab === 'finding' && <Headline bundle={bundle} onExplore={() => go('explore')} />}
             {tab === 'explore' && <Explorer bundle={bundle} />}
-            {tab === 'ask' && <Ask bundle={bundle} />}
+            {tab === 'mix' && <Mix bundle={bundle} />}
             {tab === 'responses' && <Responses bundle={bundle} />}
             {tab === 'hypotheses' && <Hypotheses bundle={bundle} />}
             {tab === 'data' && <DataTab bundle={bundle} />}

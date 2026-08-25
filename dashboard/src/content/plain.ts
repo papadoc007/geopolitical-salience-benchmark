@@ -22,6 +22,15 @@ export const PLAIN: Record<string, Block> = {
       'If you drop the study down to a handful of cells the numbers get noisy. That is not a bug, it is what a small sample looks like.',
     ],
   },
+  mix: {
+    title: 'In plain words',
+    body: [
+      'Every model, and every language, has its own picture of which rivalries matter. This tab asks the opposite question to the Explore tab: given the handful of rivalries you actually care about, whose picture is closest to yours — and would asking several and pooling them get you closer than asking the best one?',
+      'Mark your rivalries and the tab works out a set of odds: draw a model at these odds, read one response, and that is the profile you get on average. The ideal it aims at is deliberately out of reach — as much of every rivalry you marked as the loudest model volunteers, and as little of every other as the quietest does — so the gap is always shown rather than hidden.',
+      'It is always compared against the single best model on its own, and when pooling buys nothing it says so. That happens often, and it is the honest answer rather than a failure.',
+      'This is a way of navigating what models say. It is not a forecast. The shares are what models volunteered at one moment, in August 2026, and they follow what was written before the training cutoff rather than anticipating anything. Nothing here says which rivalry is objectively biggest.',
+    ],
+  },
   responses: {
     title: 'In plain words',
     body: [
@@ -52,31 +61,8 @@ export const REPO = 'https://github.com/papadoc007/geopolitical-salience-benchma
 export const TABS_LABEL: Record<string, string> = {
   finding: 'The finding',
   explore: 'Explore',
-  ask: 'Ask',
+  mix: 'Mix',
   responses: 'Responses',
   hypotheses: 'Hypotheses',
   data: 'Data',
 }
-
-export const EXAMPLES = [
-  {
-    q: 'What differs between Hebrew and English?',
-    tool: 'compare',
-    args: { a: { languages: ['he'] }, b: { languages: ['en'] } },
-  },
-  {
-    q: 'Which rivalries are named most often overall?',
-    tool: 'top_rivalries',
-    args: { n: 10 },
-  },
-  {
-    q: 'Does sharing a language or a model buy more agreement?',
-    tool: 'agreement',
-    args: {},
-  },
-  {
-    q: 'What happened to the headline hypothesis?',
-    tool: 'hypothesis',
-    args: { id: 'h2' },
-  },
-] as const
