@@ -122,7 +122,6 @@ export function field(
   const models = new Set(filter.models)
   const langs = new Set(filter.languages)
   const questions = new Set(filter.questions)
-  const axis = facet === 'language' ? filter.languages : filter.models
   const at = facet === 'language' ? 2 : 1
 
   const totals = new Map<number, number>()
@@ -131,6 +130,18 @@ export function field(
     const k = facet === 'language' ? l : m
     totals.set(k, (totals.get(k) ?? 0) + count)
   }
+
+  /**
+   * Only facet values that actually have responses in this slice.
+   *
+   * A model the screening gate excluded — solar-pro-3, in the core arm — has no usable responses
+   * at all, and giving it a column would render "not measured" in the same ink as "named nothing".
+   * The distinction is invisible on a grid and fatal to anything that computes on one: a column of
+   * zeros is the perfect subject for any reader who wants a rivalry kept quiet.
+   */
+  const axis = (facet === 'language' ? filter.languages : filter.models).filter(
+    (k) => (totals.get(k) ?? 0) > 0,
+  )
 
   const hits = new Map<number, Map<number, number>>()
   const overall = new Map<number, number>()
