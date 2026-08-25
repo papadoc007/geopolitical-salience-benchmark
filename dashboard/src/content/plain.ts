@@ -25,10 +25,10 @@ export const PLAIN: Record<string, Block> = {
   mix: {
     title: 'In plain words',
     body: [
-      'Every model, and every language, has its own picture of which rivalries matter. This tab asks the opposite question to the Explore tab: given the handful of rivalries you actually care about, whose picture is closest to yours — and would asking several and pooling them get you closer than asking the best one?',
-      'Mark your rivalries and the tab works out a set of odds: draw a model at these odds, read one response, and that is the profile you get on average. The ideal it aims at is deliberately out of reach — as much of every rivalry you marked as the loudest model volunteers, and as little of every other as the quietest does — so the gap is always shown rather than hidden.',
-      'It is always compared against the single best model on its own, and when pooling buys nothing it says so. That happens often, and it is the honest answer rather than a failure.',
-      'This is a way of navigating what models say. It is not a forecast. The shares are what models volunteered at one moment, in August 2026, and they follow what was written before the training cutoff rather than anticipating anything. Nothing here says which rivalry is objectively biggest.',
+      'Every AI model brings up a different set of country rivalries, and so does every language you ask in. The Explore tab shows you what each one names. This tab turns that around: you say which rivalries you care about, and it works out who to ask.',
+      'Pick your rivalries and you get a split — ask this model about half the time, that one a third of the time, and so on. It is always compared against simply asking the single best model and nothing else, and when that is the better deal the tab says so instead of inventing a clever mix.',
+      'One column is labelled the most possible. That is what you would get if a single model happened to be the loudest on every rivalry you picked and the quietest on every one you did not. No single model is all of those at once, so no mix matches the whole column. It is there to show you the gap, not to be hit.',
+      'This is a way of finding your way around what models say. It is not a prediction. The numbers are one snapshot from August 2026, and a model can only repeat what was written before it was trained, so it follows the news rather than getting there first. It cannot tell you which rivalry is really the biggest.',
     ],
   },
   responses: {

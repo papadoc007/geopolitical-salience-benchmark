@@ -116,3 +116,15 @@ assert.ok(
   'the screened-out model must not get a column',
 )
 console.log(`profiles ok: ${byModel.cols.length} models, ${byLanguage.cols.length} languages, none empty`)
+
+// The mode read from localStorage. `mode` indexes VOICES, so an unrecognised string makes the voice
+// undefined and the first property read throws during render — and since the repairing effect never
+// runs for a render that threw, the bad value survives every reload. With no error boundary above
+// the component that is a permanently blank dashboard, from one stale key.
+const { toMode } = await load('../src/components/Mix.tsx')
+for (const raw of [null, '', 'PLAIN', 'expert', 'dark', '{}', 'undefined', 'technical ']) {
+  assert.equal(toMode(raw), 'plain', `unrecognised mode ${JSON.stringify(raw)} must fall back to plain`)
+}
+assert.equal(toMode('plain'), 'plain')
+assert.equal(toMode('technical'), 'technical')
+console.log('mix mode ok: only the two known modes survive, everything else falls back to plain')
