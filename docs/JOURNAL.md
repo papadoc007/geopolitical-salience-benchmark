@@ -756,3 +756,100 @@ And the pair that started all of this is untouched to the response:
 
 Which is the strongest form the earlier verification could have taken: the Hebrew finding does not
 depend on the lexicon at all, because a better lexicon leaves it exactly where it was.
+
+---
+
+## 2026-08-25 — The Mix tab, and the explanation it falsified on the way in
+
+**Built.** A tab that inverts the Explore question. Explore asks what each model names; a reader with
+a beat wants to know which model, or which blend, comes nearest to the rivalries they cover. Mark
+some rivalries and it solves for the non-negative weights over models — or over languages — landing
+closest to an ideal stated elementwise: as much of each marked rivalry as the loudest subject
+volunteers, as little of every other as the quietest does.
+
+`lib/mix.ts` is the solver, `profiles()` in `lib/data.ts` lays the shares out as a matrix, and it all
+runs in the browser on `salience.json`, the same file every other figure on the site is recomputed
+from. Nothing was spent.
+
+**The Ask tab is gone**, and with it `lib/tools.ts`, `api/ask.js`, and the two checks that covered
+them. It cost a monthly quota, had three defects caught in production, and answered questions the
+Explore tab already answers with no model in the loop.
+
+### Why the objective is quadratic
+
+The obvious formulation is linear: maximise the marked rivalries' share under `w ≥ 0, Σw = 1`. It was
+never coded, because it is degenerate on inspection: a linear objective over a simplex always attains
+its optimum at a vertex, so the answer is invariably "ask the single best model", every time, for
+every reader. The tool would have been an elaborate way of printing one name.
+
+Least squares against a profile has interior optima, so blending can genuinely beat every single
+subject — and, importantly, can also fail to, which is what makes the answer informative.
+
+The naming needed care too. It is **not** interference: the shares are non-negative, so a blend is a
+convex combination and nothing cancels. Signed weights would produce cancellation and would also
+produce a vector that is no longer anybody's salience profile.
+
+### Bug 15 — a column of zeros is not a measurement
+
+`field()` built its axis from the filter, so `upstage/solar-pro-3` — excluded by the C10 screening
+gate, zero usable responses in the core arm — got a column of zeros. On the heatmap that renders
+"not measured" in the same ink as "named nothing", which is bad but survivable.
+
+In the solver it was fatal. A column of zeros is the *perfect* subject for any reader who wants a
+rivalry kept quiet, and the first run put **53% of the weight** on a model with no data. Fixed at
+the source, so the heatmap is corrected too and its legend no longer stretches from a fabricated 0%.
+
+The general shape is the same as Bug 14's: an absence that has been given a confident value is worse
+than an absence, and it stays invisible until something computes on it.
+
+### Bug 16 — one stale key, and the whole site goes dark
+
+The plain/technical mode was read as `localStorage.getItem('gsb-mix-mode') as Mode`. A cast, not a
+check, and `??` only catches `null`. Any unrecognised string — an older build's vocabulary, a
+devtools edit — made the voice `undefined` and threw on the first property read during render.
+
+The part worth recording is why it could not heal. The effect that rewrites storage never runs for a
+render that threw, so the bad value survives. There is no error boundary above the component, so
+React unmounts the whole tree: not a broken tab, a blank dashboard, on every reload, forever. The
+identical cast on `gsb-theme` in `App.tsx` is harmless because that value only becomes a data
+attribute. The difference is that this one indexes an object.
+
+`toMode()` narrows instead of casting, and `check-rbo.mjs` pins it.
+
+### The explanation I had to throw away
+
+Plain mode claims mixing beats the best single model — 16.4 points against 17.9. But the table showed
+only the marked rivalries, and on the first of them the blend read **63% against the single model's
+65%**. The summary looked like it contradicted the table directly above it.
+
+So the unmarked rivalries were added as an averaged row, with a note explaining that the blend makes
+its gain back by keeping them quieter. **The row promptly falsified the note**: 41% for the blend
+against 40% for the model alone. Louder, not quieter.
+
+Checked directly against the bundle:
+
+| | best single model | the blend |
+|---|---|---|
+| sum of squared gaps | 0.7086 | **0.5925** |
+| mean absolute gap | **13.09 pts** | 13.38 pts |
+
+The blend wins on squared distance and **loses on mean absolute distance**. It closes a 41.5-point
+gap on Greece–Türkiye down to 20.4 and pays for it with a scatter of small regressions, the worst
+being China–Taiwan going from 2.5 points off to 20.3. That is a correct answer to the objective as
+posed, and an actively misleading one to a reader who takes "closer" to mean "closer on average".
+
+Two lessons, both cheap and both learned the same way. The row added to make the tool legible is what
+caught the error, which is an argument for showing the part of the data the summary is computed over
+rather than only the part the reader selected. And the caveat now rides with the claim — it appears
+whenever mixing is said to help, not only when a visible row happens to trail — because the reader
+who most needs it is the one who cannot see the contradiction.
+
+### Two voices, deliberately adjacent
+
+Every reader-facing string lives in one `VOICES` record keyed by mode, plain and technical side by
+side. The risk in a plain-English mode is not that it reads badly; it is that it quietly claims more
+than the technical one. Keeping the pair in the same object makes drift a diff rather than a
+production discovery — which is exactly how the "on each rivalry you picked" error was caught, when
+the gain is in fact a root-mean-square over all 22 rows, marked and unmarked alike.
+
+Both voices carry the same limits. A reader who needs the simpler wording needs them more, not less.

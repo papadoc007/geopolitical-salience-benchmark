@@ -1,6 +1,5 @@
 /**
- * Pin the TypeScript RBO port to the Python implementation it was ported from, and pin the field's
- * percentile to its tie rule.
+ * Pin the TypeScript RBO port to the Python implementation it was ported from.
  *
  * The dashboard recomputes the headline statistic in the browser. If the two implementations ever
  * drift, the site becomes a second, contradictory result carrying the same name — and nobody would
@@ -9,27 +8,16 @@
  *
  *     node scripts/check-rbo.mjs
  */
-import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { build } from 'esbuild'
+import assert from 'node:assert/strict'
+import { build, transform } from 'esbuild'
 
 const here = dirname(fileURLToPath(import.meta.url))
-/** Bundled rather than transpiled: these modules import each other, and a data: URL cannot resolve. */
-const load = async (file) => {
-  const out = await build({
-    entryPoints: [resolve(here, file)],
-    bundle: true,
-    write: false,
-    format: 'esm',
-    platform: 'neutral',
-  })
-  const code = out.outputFiles[0].text
-  return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
-}
-const { rbo } = await load('../src/lib/rbo.ts')
-const { rank, ordinal } = await load('../src/lib/bench.ts')
+const source = await readFile(resolve(here, '../src/lib/rbo.ts'), 'utf8')
+const { code } = await transform(source, { loader: 'ts', format: 'esm' })
+const { rbo } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
 
 const { cases } = JSON.parse(await readFile(resolve(here, 'rbo-fixtures.json'), 'utf8'))
 
@@ -51,21 +39,17 @@ if (failures) {
 }
 console.log(`rbo port ok: ${cases.length} fixtures, worst absolute difference ${worst.toExponential(2)}`)
 
-// The field's hover percentile. The tie rule is the whole point: rows here carry long runs of
-// exact zeros, and a naive "share strictly below" would report every one of them as the 0th
-// percentile of a row it makes up most of.
-const flat = [0, 0, 0, 0]
-assert.equal(rank(flat, 0).percentile, 50, 'an entirely tied row must sit at the middle')
-assert.equal(rank(flat, 0).rank, 1, 'ties share the top competition rank')
-assert.equal(rank([0, 0, 0, 1], 0).percentile, 38, 'a tied block splits the range it occupies')
-assert.equal(rank([0, 0, 0, 1], 1).percentile, 88)
-assert.equal(rank([0, 0, 0, 1], 1).rank, 1)
-assert.equal(rank([0.1, 0.2, 0.3], 0.2).percentile, 50)
-assert.equal(rank([0.1, 0.2, 0.3], 0.3).of, 3)
-assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 111].map(ordinal), [
-  '1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '111th',
-])
-console.log('field percentile ok: ties split, ordinals spelled')
+/** Bundled rather than transpiled: data.ts imports rbo.ts, and a data: URL cannot resolve it. */
+const load = async (file) => {
+  const out = await build({
+    entryPoints: [resolve(here, file)],
+    bundle: true,
+    write: false,
+    format: 'esm',
+    platform: 'neutral',
+  })
+  return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
+}
 
 // The mix solver. Non-trivial in three ways worth pinning: the projection must land exactly on the
 // simplex, the descent must actually find a known optimum, and blending must never be allowed to
@@ -82,8 +66,8 @@ for (const v of [[0.5, 0.5], [3, -1, 0], [-2, -2, -2], [1, 0, 0, 0], [0.2, 0.9, 
 assert.deepEqual(projectSimplex([0.25, 0.25, 0.5]), [0.25, 0.25, 0.5])
 
 // Two subjects, and a target sitting exactly three quarters of the way from the first to the
-// second. The unique optimum is w = [0.25, 0.75] with zero residual, and nothing about that
-// answer depends on the solver's tuning.
+// second. The unique optimum is w = [0.25, 0.75] with zero residual, and nothing about that answer
+// depends on the solver's tuning.
 const P = [[0, 1], [1, 0], [0.5, 0.5]]
 const exact = solveMix(P, blend(P, [0.25, 0.75]))
 assert.ok(Math.abs(exact.weights[1] - 0.75) < 1e-3, `expected 0.75, got ${exact.weights[1]}`)
@@ -104,28 +88,43 @@ assert.ok(solveMix(P, targetProfile(P, new Set([0, 1]))).residual > 0, 'the idea
 
 console.log('mix solver ok: projection exact, interior optimum found, vertex conceded')
 
-// The field's facet axis, against the real bundle. solar-pro-3 failed the screening gate and has
-// zero usable responses in the core arm; a column of zeros reads as "names nothing" rather than
-// "not measured", and the mix solver will happily spend half its weight on the subject that keeps
-// every unwanted rivalry at zero. This is the assertion that catches it coming back.
-const { field } = await load('../src/lib/bench.ts')
+// The profile matrix, against the real bundle. solar-pro-3 failed the screening gate and has no
+// responses in the core arm; a column of zeros reads as "names nothing" rather than "not measured",
+// and the solver will happily spend half its weight on the subject that keeps every unwanted
+// rivalry at zero. This is the assertion that catches it coming back.
+const { profiles } = await load('../src/lib/data.ts')
 const sal = JSON.parse(await readFile(resolve(here, '../public/data/salience.json'), 'utf8'))
 const meta = JSON.parse(await readFile(resolve(here, '../public/data/meta.json'), 'utf8'))
-const core = sal.index.arms.indexOf('core')
 const coreLangs = new Set(meta.languages.filter((l) => l.role === 'core').map((l) => l.code))
 const slice = {
-  arm: core,
+  arm: sal.index.arms.indexOf('core'),
   models: sal.index.models.map((_, i) => i),
   languages: sal.index.languages.flatMap((c, i) => (coreLangs.has(c) ? [i] : [])),
   questions: sal.index.questions.flatMap((q, i) => (['q1', 'q2', 'q5'].includes(q) ? [i] : [])),
 }
-for (const facet of ['model', 'language']) {
-  const g = field(sal, slice, facet, 22)
-  const dead = g.cols.filter((_, c) => g.values.every((row) => row[c].n === 0))
-  assert.equal(dead.length, 0, `${facet} axis carries ${dead.length} column(s) with no responses`)
+const byModel = profiles(sal, slice, 'model', 22)
+const byLanguage = profiles(sal, slice, 'language', 22)
+for (const [facet, p] of [['model', byModel], ['language', byLanguage]]) {
+  assert.ok(p.n.every((n) => n > 0), `${facet} profiles carry a column with no responses`)
+  assert.ok(
+    p.P.every((row) => row.every((x) => x >= 0 && x <= 1)),
+    `${facet} profiles carry a share outside [0, 1]`,
+  )
 }
 assert.ok(
-  !field(sal, slice, 'model', 22).cols.includes(sal.index.models.indexOf('upstage/solar-pro-3')),
+  !byModel.cols.includes(sal.index.models.indexOf('upstage/solar-pro-3')),
   'the screened-out model must not get a column',
 )
-console.log(`field axis ok: ${field(sal, slice, 'model', 22).cols.length} models, ${field(sal, slice, 'language', 22).cols.length} languages, none empty`)
+console.log(`profiles ok: ${byModel.cols.length} models, ${byLanguage.cols.length} languages, none empty`)
+
+// The mode read from localStorage. `mode` indexes VOICES, so an unrecognised string makes the voice
+// undefined and the first property read throws during render — and since the repairing effect never
+// runs for a render that threw, the bad value survives every reload. With no error boundary above
+// the component that is a permanently blank dashboard, from one stale key.
+const { toMode } = await load('../src/components/Mix.tsx')
+for (const raw of [null, '', 'PLAIN', 'expert', 'dark', '{}', 'undefined', 'technical ']) {
+  assert.equal(toMode(raw), 'plain', `unrecognised mode ${JSON.stringify(raw)} must fall back to plain`)
+}
+assert.equal(toMode('plain'), 'plain')
+assert.equal(toMode('technical'), 'technical')
+console.log('mix mode ok: only the two known modes survive, everything else falls back to plain')

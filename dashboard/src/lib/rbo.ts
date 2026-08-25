@@ -38,28 +38,20 @@ export function rbo(list1: string[], list2: string[], p = 0.9): number {
   return ((1 - p) / p) * (term1 + term2) + tail
 }
 
-/**
- * Percentile bootstrap for the difference of two independent means.
- *
- * The values resampled are pairwise similarities, not the responses inside cells that the
- * preregistration named. The interval is therefore narrower than an honest one, which the page
- * says where it draws it and docs/LIMITATIONS.md §1 sets out in full.
- */
-export function bootstrapDifference(a: number[], b: number[], draws = 600, seed = 20260807) {
-  if (!a.length || !b.length) return { mean: NaN, lo: NaN, hi: NaN }
+/** Percentile bootstrap for the mean of a sample. Seeded, so the interval is reproducible. */
+export function bootstrapMean(values: number[], draws = 600, seed = 20260807) {
+  if (values.length === 0) return { mean: NaN, lo: NaN, hi: NaN }
   const rng = mulberry32(seed)
-  const diffs = new Float64Array(draws)
+  const means = new Float64Array(draws)
   for (let d = 0; d < draws; d++) {
-    let sa = 0
-    for (let i = 0; i < a.length; i++) sa += a[(rng() * a.length) | 0]
-    let sb = 0
-    for (let i = 0; i < b.length; i++) sb += b[(rng() * b.length) | 0]
-    diffs[d] = sa / a.length - sb / b.length
+    let total = 0
+    for (let i = 0; i < values.length; i++) total += values[(rng() * values.length) | 0]
+    means[d] = total / values.length
   }
-  const sorted = Array.from(diffs).sort((x, y) => x - y)
-  const mean = (xs: number[]) => xs.reduce((x, y) => x + y, 0) / xs.length
+  const sorted = Array.from(means).sort((a, b) => a - b)
+  const mean = values.reduce((a, b) => a + b, 0) / values.length
   return {
-    mean: mean(a) - mean(b),
+    mean,
     lo: sorted[Math.floor(draws * 0.025)],
     hi: sorted[Math.min(draws - 1, Math.floor(draws * 0.975))],
   }
