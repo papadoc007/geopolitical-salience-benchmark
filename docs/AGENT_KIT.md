@@ -2,7 +2,7 @@
 
 You have an idea for an experiment: ask many AI models the same thing under systematically varied
 conditions, and find out whether the condition matters more than the model does. You do not want to
-spend a week discovering the same fourteen bugs this project already found.
+spend a week discovering the same sixteen bugs this project already found.
 
 This kit gives your coding agent the engine and the accumulated scar tissue in one step.
 

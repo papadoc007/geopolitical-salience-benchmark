@@ -1,6 +1,6 @@
 # Handoff
 
-*Written for someone with zero context. Last updated 2026-08-09.*
+*Written for someone with zero context. Last updated 2026-08-25.*
 
 ## In one paragraph
 
@@ -14,10 +14,9 @@ non-geopolitical. Language is not inert: H1 is supported on every model in the r
 API spend is needed for anything.**
 
 **It is published.** The repository is public, the code is MIT and the data is CC BY 4.0, and the
-dashboard is live at <https://gsb-puce.vercel.app> — including an `Ask` tab where a reader asks a
-question in their own words and a model picks one query from a fixed catalogue, with every figure
-computed in their own browser and rendered as the table it came from. What is left is the write-up and
-the launch package.
+dashboard is live at <https://gsb-puce.vercel.app> — six tabs, every figure computed in the reader's
+own browser from the published bundle, no model in the loop anywhere on the site. What is left is the
+write-up and the launch package.
 
 **This is not aiming at a journal — decided 2026-08-09.** An external statistical review found real
 weaknesses (a dyad-level bootstrap where responses were pre-registered, one robustness specification
@@ -30,28 +29,35 @@ lift over the floor", four countries not five, two robustness specs not both), a
 a reviewer would demand sit in `TODO.md` under *If it ever goes formal* — four of them cost $0. Any
 new public copy must agree with `docs/LIMITATIONS.md`; it is the claim ceiling now.
 
-**Which account pays for the Ask tab.** `api/ask.js` tries providers in order and both speak the
-OpenAI chat-completions shape:
+**The Ask tab is gone, as of 2026-08-25.** It was an LLM narrator over a fixed query catalogue. It
+cost a monthly quota, had three defects caught in production, and answered questions the Explore tab
+already answers with no model in the loop. `api/ask.js`, `lib/tools.ts` and its two checks were
+deleted; `/api/ask` returns 404 in production. `MINIMAX_API_KEY` and `AI_GATEWAY_API_KEY` are dead in
+the Vercel project and are the one manual step still outstanding, in the project settings.
 
-| env var | effect |
-|---|---|
-| `MINIMAX_API_KEY` | calls `https://api.minimax.io/v1` directly as `MiniMax-M3` — the owner's own topped-up account, no gateway limits. Tried first when set. |
-| `MINIMAX_BASE_URL` · `MINIMAX_MODEL` | override the host (the China region is `api.minimaxi.com/v1`) or the model |
-| `AI_GATEWAY_API_KEY`, else `VERCEL_OIDC_TOKEN` | Vercel AI Gateway, the fallback and the zero-configuration path — OIDC is provisioned automatically on Vercel, so a fresh deploy works with no secret at all |
-| `ASK_DISABLED=1` | off, without touching the site |
+**In its slot is the Mix tab.** Explore answers what each model names; Mix inverts it. A reader marks
+the rivalries they cover, and it solves for the non-negative weights over models — or over languages
+— landing nearest an ideal stated elementwise: as much of each marked rivalry as the loudest subject
+volunteers, as little of every other as the quietest does. Projected gradient descent on a quadratic
+objective, in the browser, over the same `salience.json` every other figure reads. No key, nothing
+spent, and it is `lib/mix.ts` plus `profiles()` in `lib/data.ts` if you need to touch it.
 
-The gateway account is currently on the **free tier**, which rate-limits `minimax/minimax-m3` and
-refuses others with a 403 — that is the only reason the assistant has ever been unavailable. Set
-`MINIMAX_API_KEY` and that disappears. Set it from `dashboard/`, never by pasting the key into a
-chat:
+Two things about it are worth carrying forward. It **defaults to plain English**, with a technical
+mode beside it, and every reader-facing string lives in one `VOICES` record so the two wordings sit
+adjacent and drift shows up as a diff rather than in production — which is how "on each rivalry you
+picked" was caught, when the figure is in fact a root-mean-square over all 22 rows. And it is built
+to be able to disappoint: the blend is always shown against the best single subject, and when mixing
+wins nothing the readout says so. It frequently wins very little. Measured here it beats the best
+single model on squared distance (0.59 against 0.71) while being slightly **worse** on mean absolute
+distance (13.4 against 13.1) — it closes one 42-point gap and pays in small regressions. That is a
+correct answer to the objective as posed and a misleading one to anybody who reads "closer" as
+"closer on average", so the caveat is shown whenever the claim is.
 
-```bash
-npx vercel env add MINIMAX_API_KEY production
-```
-
-Then redeploy. When every provider is exhausted the tab degrades to running the same queries locally
-and says so — no answer is ever lost, only its prose. `npm run check` exercises the whole chain
-against a stub fetch, so the ordering is testable without a key.
+**Which branch is the site.** `main`, since 2026-08-25. Before that `main` carried an unfinished
+one-scroll redesign that was never deployed while the live site was the six-tab build, so the
+repository described a site nobody could visit. The redesign is preserved in full on
+`archive/dashboard-v2-bench`; `archive/dashboard-v1` is the pre-Mix six-tab build. Nothing was
+discarded.
 
 ## First ten minutes
 
@@ -130,10 +136,11 @@ this is a generalization probe, not "outside geopolitics entirely".
    (462 calls, $0.87) because three arms had been analysing subjects that were never run.
 2. **Extraction validation** against the pre-registered Krippendorff gate, which unlocked the
    generalization result.
-3. **The dashboard**: five tabs, live re-computation of the headline, hover cards on every
+3. **The dashboard**: six tabs, live re-computation of the headline, hover cards on every
    abbreviation, a `Responses` browser showing the frozen prompt beside the raw answers beside the
-   line-by-line extraction, a per-model cost panel, and raw JSON download for everything.
-4. **The agent kit** — a skill and a portable prompt carrying the fourteen bugs so the next person
+   line-by-line extraction, a per-model cost panel, raw JSON download for everything, and the `Mix`
+   tab described above.
+4. **The agent kit** — a skill and a portable prompt carrying the sixteen bugs so the next person
    does not find them again.
 5. **The Hebrew/Israel–Palestine verification** — a reader doubted a number, so it was attacked by
    five independent investigations and fifteen refuters. All failed. See
@@ -219,11 +226,20 @@ language, in English and Hebrew, so the writing left is the long form, not the p
 ### Deployment, in case it needs touching
 
 Vercel project `itai-razs-projects/gsb`, deployed **from `dashboard/`** with `npx vercel deploy
---prod --yes`. Last deploy 2026-08-09, `dpl_7iHaDoPj7vVM5GPVo6uGr6btmKZm`, carrying the narrowed
-claims and the three Ask fixes; verified live on the Hebrew-vs-English question. If it is ever wired to the Git integration instead, the root directory must be set to
-`dashboard` or the build will not find `package.json`. `api/ask.js` reads `AI_GATEWAY_API_KEY`
-(production env var, $10/month quota) and falls back to `VERCEL_OIDC_TOKEN`; `ASK_DISABLED=1` turns
-the assistant off without touching the site, which then degrades to the same queries run locally.
+--prod --yes`. Last deploy 2026-08-25, `dpl_CWbW6KP1ZX2hoXhn6xD51FcjzsG9`, carrying the Mix tab and
+the removal of Ask. Verified live rather than assumed: a first-time visitor with empty storage lands
+on plain mode, `/api/ask` returns 404, and the string `11,164` appears nowhere in the served bundle.
+
+**There is no longer any server-side code.** The site is fully static, there are no secrets to
+provision, and a deploy needs no environment at all. `MINIMAX_API_KEY` and `AI_GATEWAY_API_KEY` are
+dead in the project settings and should be deleted by hand.
+
+If it is ever wired to the Git integration instead, the root directory must be set to `dashboard` or
+the build will not find `package.json`.
+
+**Reproducing what is live:** `cd dashboard && npm run build` on `main` produces
+`dist/assets/index-BWGZxMH-.js`, byte-identical to the bundle serving production. If that hash
+changes without an intended edit, something drifted.
 
 ## Data, and state that is not in git
 
@@ -302,53 +318,29 @@ Five diagnostics did the work, and all five generalise:
 
 ---
 
-## THE DASHBOARD WAS REPLACED — 2026-08-16, and it is unfinished
+## THE REDESIGN IS PARKED — decided 2026-08-25
 
-The six-tab site is gone. It was text-heavy and looked like a generic AI dashboard, which is exactly
-what the owner said he could not show anyone. Archived intact at tag **`dashboard-v1`** and branch
-**`archive/dashboard-v1`** — nothing was lost, `git checkout dashboard-v1` brings it all back.
+On 2026-08-16 the six-tab site was replaced on `main` by a one-scroll "film cutting bench": `Rail`,
+`Measure`, `Field`, `Limits`, no tabs and no AI. It was good work and it was **never deployed**. For
+nine days `main` described a site nobody could visit while the live URL served the six-tab build, and
+once the Mix tab was written twice — once for each — the cost of keeping both became obvious.
 
-**The replacement is a film cutting bench.** One page, one scroll, four sections, no tabs, and **no
-AI** — `Ask.tsx` and the whole `/api` endpoint are deleted, so there is no key to provision and no
-rate limit to hit. `dashboard/index.html` carries the direction contract as an HTML comment; it
-survives the production build (`grep 786fe321 dist/index.html`).
+**Decision: the six-tab build ships, and `main` holds it.** The redesign is preserved in full on
+**`archive/dashboard-v2-bench`**; `git checkout archive/dashboard-v2-bench` brings back every
+component, `lib/bench.ts`, `PRODUCT.md` and the direction contract in `index.html`. The pre-Mix
+six-tab build is on **`archive/dashboard-v1`** and tag `dashboard-v1`. Nothing was discarded.
 
-| section | what it is |
-|---|---|
-| `Rail` | Two strips on the bench. Hold the model or hold the language; matching frames are flagged. |
-| `Measure` | All pairwise comparisons as three distributions, with the overlap shown rather than hidden. |
-| `Field` | The heatmap: salience by rivalry × language, sorted by spread. |
-| `Limits` | The six disclosed weaknesses, struck through in grease pencil. |
+**One finding from it is worth keeping even if the redesign never resumes.** The plan had been
+side-by-side salience grids, language against model, on the theory that one would look more uniform.
+**The data refuses that.** The model grid is only 1.28x as varied, and on the most-named rivalries
+the *language* grid is wider (India–Pakistan 0.28 against 0.07, Korea 0.38 against 0.09). A viewer
+would plausibly read the opposite of the finding off two heatmaps. Any future attempt to draw the
+headline as "one grid looks flatter" is drawing something the data does not support.
 
-**Why the hero is strips and not two heatmaps.** The plan was side-by-side salience grids — language
-vs model — on the theory that one would look more uniform. **The data refuses that.** The model grid
-is only 1.28× as varied, and on the most-named rivalries the *language* grid is wider
-(India–Pakistan 0.28 vs 0.07, Korea 0.38 vs 0.09). A viewer would plausibly read the opposite of the
-finding. So the strips carry it instead — and they are not an illustration of RBO, they are RBO: a
-ranked top-ten is a filmstrip, and rank-biased overlap is what an editor does comparing two strips
-frame by frame from the head. The field now claims geography only, and says so in its own copy.
-
-**What is still owed on it, in order:**
-
-1. **The finish review has not run.** The Impeccable flow ends with the shipped `impeccable-finish-reviewer`
-   spawned fresh (never inheriting the build thread), given the request, the artifact path, desktop
-   and mobile screenshots as files, the direction contract, and the craft-floor reference. Screenshots
-   were taken but not saved to disk — Chrome would not resize below ~500px for the mobile capture, so
-   that path needs solving (the in-app pane renders mobile correctly at 375px and confirmed no
-   horizontal page overflow).
-2. **DESIGN.md does not exist.** The flow writes it at finish from the built world via the shipped
-   `impeccable-documenter`. A new world shipped without it is an incomplete run.
-3. **Not deployed.** <https://gsb-puce.vercel.app> still serves the old six-tab build. Deploy from
-   `dashboard/`. Removing the Ask endpoint means `MINIMAX_API_KEY` / `AI_GATEWAY_API_KEY` are now
-   dead env vars and can be deleted from the Vercel project.
-4. `npm run check` now runs only `check-rbo.mjs`; `check-tools` and `check-ask-chain` were deleted
-   with the tools they tested.
-
-**Already verified:** build clean (169 KB, down from the six-tab app), mechanical detector **0
-findings**, two inspection rounds done with the defects from round one fixed in one batch (the field
-ramp was a wall of near-identical orange; row labels truncated; strips left half the rail empty;
-header roster size was hardcoded). Mobile at 375px has no horizontal page overflow and both wide
-elements scroll inside their own containers.
+**If it is ever resumed, what was still owed, unchanged:** the Impeccable finish review has not run
+(it needs the reviewer spawned fresh with desktop and mobile screenshots saved as files, and mobile
+capture needs a path that is not Chrome, which will not resize below ~500px); `DESIGN.md` does not
+exist; and it would need deploying.
 
 `PRODUCT.md` is new and is the product record the design flow reads. The audiences it names —
 recruiters, the AI-eval community, and people arriving from a shared link — came from the owner

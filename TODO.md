@@ -10,12 +10,20 @@ disclosed in [docs/LIMITATIONS.md](docs/LIMITATIONS.md) instead of being fixed f
 
 ## Now
 
-- [ ] **Finish the dashboard redesign** (see HANDOFF). In order: run the Impeccable finish reviewer
-      with desktop+mobile screenshots saved to files, write DESIGN.md via the documenter, then
-      deploy — the live site still serves the archived six-tab build. Mobile capture needs a path
-      that is not Chrome, which will not resize below ~500px.
-- [ ] Delete the now-dead Vercel env vars (`MINIMAX_API_KEY`, `AI_GATEWAY_API_KEY`) — the Ask
-      endpoint no longer exists.
+- [ ] **Delete the now-dead Vercel env vars** (`MINIMAX_API_KEY`, `AI_GATEWAY_API_KEY`). The Ask
+      endpoint is gone and `/api/ask` returns 404 in production. This is a manual step in the Vercel
+      project settings; nothing in the repository reads either variable any more.
+- [x] **The dashboard redesign is parked, not finished.** Decided 2026-08-25: the six-tab build is
+      what ships, and `main` now holds it. The one-scroll redesign is preserved in full on
+      `archive/dashboard-v2-bench` and can be resumed there. It was never deployed, and keeping
+      `main` pointed at it meant the repository described a site nobody could visit while two
+      implementations of the Mix tab drifted apart in parallel. If it is ever picked up again the
+      remaining work is unchanged: the Impeccable finish pass with desktop and mobile screenshots
+      saved to files, then DESIGN.md, then deploy. Mobile capture still needs a path that is not
+      Chrome, which will not resize below ~500px.
+- [x] **Mix tab, shipped and deployed.** Replaces Ask. Plain English by default with a technical
+      mode beside it. See CHANGELOG for what it does and the journal for the explanation it
+      falsified on the way in.
 
 - [ ] **Write-up and launch package.** One findings page a stranger can read start to finish, plus a
       launch thread. The dashboard covers the interactive half. Order is settled by the analysis:
@@ -27,16 +35,10 @@ disclosed in [docs/LIMITATIONS.md](docs/LIMITATIONS.md) instead of being fixed f
       decisions taken with their alternatives and sensitivity re-analyses, then the three open
       questions with counts and options. 86 slots, 0.079%, all unmapped under the lexicon of record.
 - [x] **License.** MIT for the code, CC BY 4.0 for the data. Repo public since 2026-08-08.
-- [ ] **Ask tab, second pass.** Live at `/#ask`, now rendering every result as its own table rather
-      than raw JSON. Three defects have been caught in production and fixed at the source: the
-      narrator read a signed difference backwards and reversed Israel–Lebanon; a whole `<think>` block
-      was rendered above the answer; and the answer was cut mid-figure because reasoning is billed
-      inside `max_tokens`. It said "Hebrew-language models" too, which is the wrong construct — one
-      roster, prompted in different languages — and is now forbidden in the prompt. Still untested
-      against questions that name no slice or that the catalogue cannot serve. Worth one adversarial
-      session before the launch thread points at it. **Note: `npm run check` covers the chain, but the
-      Ask endpoint is a Vercel function and does not run under `vite dev` — verifying it live needs
-      `vercel dev` or a deploy.**
+- [x] **Ask tab, second pass — dropped rather than done.** The tab was removed on 2026-08-25 along
+      with `lib/tools.ts`, `api/ask.js` and its two checks. It cost a monthly quota, had three
+      defects caught in production, and answered questions the Explore tab already answers with no
+      model in the loop. The adversarial session it was waiting for is moot.
 - [ ] **Step 1 of the non-state-actor floor is blocked, and not on money.**
       `docs/findings/ns-actor-floor-plan.md` proposes a `c8_ns_floor` arm for he/ar/fa/tr at ~$2.
       Step 0 (done, $0) found that `regime_b_open_text` codes **zero** `ISR|NS-HAMAS` out of 285

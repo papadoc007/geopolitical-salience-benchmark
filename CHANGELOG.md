@@ -2,6 +2,59 @@
 
 Newest first.
 
+## 2026-08-25 — Mix replaces Ask, plain English by default, and main becomes the deployed site
+
+### Deployed
+- **<https://gsb-puce.vercel.app>** — `dpl_CWbW6KP1ZX2hoXhn6xD51FcjzsG9`, production, from
+  `dashboard/`. Verified live rather than assumed: a first-time visitor with empty storage lands on
+  plain mode, the six tabs are `The finding · Explore · Mix · Responses · Hypotheses · Data`,
+  `/api/ask` returns 404, and the string `11,164` appears nowhere in the served bundle.
+
+### Added
+- **The Mix tab.** Explore answers what each model names; Mix inverts it. Mark the rivalries you
+  cover and it solves for the non-negative weights over models — or over languages — landing nearest
+  an ideal stated elementwise: as much of each marked rivalry as the loudest subject volunteers, as
+  little of every other as the quietest does. Projected gradient descent on a quadratic objective,
+  in the browser, on the same `salience.json` every other figure is recomputed from. Nothing spent.
+  A linear objective was rejected on inspection: over a simplex it always attains its optimum at a
+  vertex, so the answer would have been "ask the single best model", every time, for every reader.
+- **A plain-English mode, on by default.** Every reader-facing string lives in one `VOICES` record
+  keyed by mode, so the plain and technical wordings sit adjacent and drift shows up as a diff. Both
+  voices carry the same limits: a reader who needs the simpler wording needs them more, not less.
+- **The unpicked rivalries, as an averaged row.** Added to stop the summary appearing to contradict
+  the table above it — and it immediately falsified the first explanation offered for the gap. See
+  the journal.
+
+### Removed
+- **The Ask tab**, with `lib/tools.ts`, `api/ask.js` and the two checks that covered them. It cost a
+  monthly quota, had three defects caught in production, and answered questions the Explore tab
+  already answers with no model in the loop. `MINIMAX_API_KEY` and `AI_GATEWAY_API_KEY` are now dead
+  in the Vercel project and still need deleting there by hand.
+
+### Fixed
+- **Bug 15 — a screened-out model was given a column of zeros.** `solar-pro-3` has no usable
+  responses in the core arm, but the field built its axis from the filter, so "not measured"
+  rendered in the same ink as "named nothing". Survivable on a heatmap, fatal in a solver: a column
+  of zeros is the perfect subject for keeping a rivalry quiet, and the first run put 53% of the
+  weight on a model with no data.
+- **Bug 16 — the mode was cast from `localStorage`, not narrowed.** Any unrecognised string made the
+  voice `undefined` and threw during render. The repairing effect never runs for a render that
+  threw, and there is no error boundary above the component, so one stale key meant a permanently
+  blank dashboard on every reload. `toMode()` narrows; `check-rbo.mjs` pins it.
+- **The loading screen claimed 11,164 calls**, which is the full grid across nine arms. The
+  published bundle holds 9,844 and $20.98; the difference is the `screening` arm, 1,320 calls and
+  $1.7545 exactly, which is the gate that decides which cells count rather than measurement. The
+  line paints before `meta.json` arrives, so it now names no number at all.
+- **A toggle race.** `picked` closed over stale state, so marking several rivalries faster than
+  React re-renders kept only the last.
+
+### Changed
+- **`main` is now the site that is actually deployed.** It had been carrying an unfinished
+  one-scroll redesign that was never shipped, while the live site was always the six-tab build — so
+  the repository described a site nobody could visit, and two implementations of Mix were drifting
+  in parallel. The redesign is preserved in full on `archive/dashboard-v2-bench`. The merged tree
+  builds to `index-BWGZxMH-.js`, byte-identical to the bundle serving production.
+
 ## 2026-08-11 — The agent kit interviews you
 
 ### Changed
