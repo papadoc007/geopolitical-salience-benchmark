@@ -56,10 +56,34 @@ export type ModelCost = {
   providers: string[]
 }
 
+/**
+ * Same billed figures, cut by language. Totals are over every non-screening call; the rates are
+ * computed on the fully-crossed `core` arm alone, so they are null for the five languages that
+ * never ran in it — coverage differs by language in a way it does not by model.
+ */
+export type LanguageCost = {
+  code: string
+  name: string
+  script: string | null
+  role: 'core' | 'control'
+  calls: number
+  cost_usd: number
+  prompt_tokens: number
+  completion_tokens: number
+  reasoning_tokens: number
+  crossed_calls: number
+  cost_per_1k_calls: number | null
+  tokens_per_response: number | null
+  /** Billed output tokens per 100 characters written: the tokenizer tax, in language-neutral units. */
+  tokens_per_100_chars: number | null
+  vs_english: number | null
+}
+
 export type Meta = {
   experiment: string
   construct: string
   cost_by_model: ModelCost[]
+  cost_by_language: LanguageCost[]
   models: Model[]
   languages: Language[]
   questions: Question[]

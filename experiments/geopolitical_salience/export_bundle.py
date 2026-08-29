@@ -138,6 +138,55 @@ def build_meta(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "providers": sorted(v["providers"]),
         })
 
+    # What each language cost. The confound the model table does not have: languages are not
+    # covered equally — English carries an extra arm, and five languages ran in one arm only — so
+    # a raw total per language is a coverage figure as much as a price. The totals below are over
+    # every non-screening call, but every *rate* is computed on the `core` arm alone, which is
+    # fully crossed (the same models, questions and runs behind each language). Languages absent
+    # from `core` get no rate rather than an incomparable one.
+    per_lang: dict[str, Any] = defaultdict(
+        lambda: {"calls": 0, "cost": 0.0, "prompt_tokens": 0, "completion_tokens": 0,
+                 "reasoning_tokens": 0, "core_calls": 0, "core_cost": 0.0,
+                 "core_completion": 0, "core_chars": 0})
+    for r in rows:
+        v = per_lang[r["language"]]
+        v["calls"] += 1
+        v["cost"] += r["cost"] or 0.0
+        v["prompt_tokens"] += r["prompt_tokens"] or 0
+        v["completion_tokens"] += r["completion_tokens"] or 0
+        v["reasoning_tokens"] += r["reasoning_tokens"] or 0
+        if r["arm"] == "core":
+            v["core_calls"] += 1
+            v["core_cost"] += r["cost"] or 0.0
+            v["core_completion"] += r["completion_tokens"] or 0
+            v["core_chars"] += len(r["text"])
+
+    cost_by_language = []
+    for code, v in sorted(per_lang.items(), key=lambda kv: -kv[1]["cost"]):
+        n = v["core_calls"]
+        cost_by_language.append({
+            "code": code,
+            "name": lang_records.get(code, {}).get("name", code),
+            "script": lang_records.get(code, {}).get("script"),
+            "role": "core" if any(e["code"] == code for e in languages["core"]) else "control",
+            "calls": v["calls"],
+            "cost_usd": round(v["cost"], 4),
+            "prompt_tokens": v["prompt_tokens"],
+            "completion_tokens": v["completion_tokens"],
+            "reasoning_tokens": v["reasoning_tokens"],
+            "crossed_calls": n,
+            "cost_per_1k_calls": round(1000 * v["core_cost"] / n, 3) if n else None,
+            "tokens_per_response": round(v["core_completion"] / n, 1) if n else None,
+            # The mechanism behind the spread: the same answer costs more tokens in some scripts
+            # than others. Characters written, not tokens billed, is the language-neutral unit.
+            "tokens_per_100_chars": (round(100 * v["core_completion"] / v["core_chars"], 2)
+                                     if v["core_chars"] else None),
+        })
+    en = next((r for r in cost_by_language if r["code"] == "en"), None)
+    for r in cost_by_language:
+        r["vs_english"] = (round(r["cost_per_1k_calls"] / en["cost_per_1k_calls"], 3)
+                           if en and en["cost_per_1k_calls"] and r["cost_per_1k_calls"] else None)
+
     return {
         "experiment": "geopolitical_salience",
         "construct": ("model representation and salience — what a model volunteers when nothing "
@@ -172,6 +221,7 @@ def build_meta(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "totals": {"calls": int(totals["calls"]), "usable": int(totals["usable"]),
                    "cost_usd": round(totals["cost"], 4), "failures": 0},
         "cost_by_model": cost_by_model,
+        "cost_by_language": cost_by_language,
         "dropped_languages": languages.get("dropped", []),
         "gates": {
             "coherence_rho": A.COHERENCE_THRESHOLD, "rbo_p": A.RBO_P, "top_k": A.TOP_K,
