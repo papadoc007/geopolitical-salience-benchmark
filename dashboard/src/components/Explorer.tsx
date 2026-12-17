@@ -101,6 +101,7 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
                 available.languages.has(i) ? (
                   <LanguageTip key={code} meta={meta} code={code}>
                     <Chip
+                      tone="language"
                       active={filter.languages.includes(i)}
                       onClick={() => setLanguages(toggle(languages, i))}
                     >
@@ -244,9 +245,9 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
               onClick={() => setView(v)}
               className="rounded-lg border px-3 py-1.5 text-sm capitalize"
               style={{
-                borderColor: view === v ? 'var(--color-language)' : 'var(--line)',
-                color: view === v ? 'var(--color-language)' : 'var(--muted)',
-                background: view === v ? 'var(--color-language-soft)' : 'transparent',
+                borderColor: view === v ? 'var(--text)' : 'var(--line)',
+                color: view === v ? 'var(--text)' : 'var(--muted)',
+                background: view === v ? 'var(--panel-2)' : 'transparent',
               }}
             >
               {v}
@@ -288,7 +289,7 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
                         <div className="h-1.5 w-full rounded-full" style={{ background: 'var(--panel-2)' }}>
                           <div
                             className="h-1.5 rounded-full"
-                            style={{ width: `${p.rate * 100}%`, background: 'var(--color-language)' }}
+                            style={{ width: `${p.rate * 100}%`, background: 'var(--text)' }}
                           />
                         </div>
                       </td>
@@ -539,9 +540,9 @@ function Heatmap({
                         className="num flex h-6 w-9 items-center justify-center rounded"
                         title={`${pairs[row.key]?.label} · ${c.name} · ${(v * 100).toFixed(0)}%`}
                         style={{
-                          background: `color-mix(in oklab, var(--color-language) ${Math.round(v * 100)}%, var(--panel-2))`,
-                          color: v > 0.55 ? 'var(--on-language)' : 'var(--muted)',
-                          fontSize: 10,
+                          background: `color-mix(in oklab, var(--color-${axis}) ${Math.round(v * 100)}%, var(--panel-2))`,
+                          color: v > 0.55 ? `var(--on-${axis})` : 'var(--muted)',
+                          fontSize: 11,
                         }}
                       >
                         {v > 0.02 ? Math.round(v * 100) : ''}

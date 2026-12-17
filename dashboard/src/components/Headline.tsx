@@ -15,15 +15,18 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
 
   return (
     <div className="space-y-6">
-      <section className="rise grid items-end gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
-        <div>
+      {/* Report cover: claim, figure and caveat share the first screen. On a phone the figure follows the claim. */}
+      <section className="rise grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-y-5">
+        <div className="lg:col-start-1 lg:row-start-1">
         <div className="eyebrow mb-4">Pre-registered · hypothesis falsified</div>
-        <h1 className="display max-w-4xl text-[2.6rem] leading-[1.04] font-medium sm:text-[4.2rem]">
+        <h1 className="display max-w-3xl text-[2rem] leading-[1.08] font-medium sm:text-[2.5rem] xl:text-[2.75rem]">
           The language you ask in changes what a model says.
           <br />
           <span style={{ color: 'var(--color-model)' }}>Which model you ask changes it more.</span>
         </h1>
-        <p className="mt-5 max-w-3xl text-[17px]" style={{ color: 'var(--muted)' }}>
+        </div>
+        <div className="max-lg:order-last lg:col-start-1 lg:row-start-2">
+        <p className="max-w-3xl text-base sm:text-[17px]" style={{ color: 'var(--muted)' }}>
           GSB asked eleven models from eleven labs, in seventeen languages, which geopolitical
           rivalries they would volunteer when nothing was suggested to them. The pre-registered
           headline said prompt language would dominate model identity. It does not, and the
@@ -48,7 +51,7 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             onClick={onExplore}
-            className="rounded-full px-4 py-2 text-sm font-medium"
+            className="rounded px-4 py-2 text-sm font-medium"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Run the analysis yourself →
@@ -56,7 +59,7 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
           <a
             href={`${import.meta.env.BASE_URL}data/raw.json.gz`}
             download
-            className="rounded-full border px-4 py-2 text-sm"
+            className="rounded border px-4 py-2 text-sm"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             Download the raw data
@@ -65,14 +68,16 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
             href={REPO}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border px-4 py-2 text-sm"
+            className="rounded border px-4 py-2 text-sm"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             Everything on GitHub
           </a>
         </div>
         </div>
-        <Lift h2={h2} />
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <Lift h2={h2} />
+        </div>
       </section>
 
       <Panel
@@ -216,7 +221,7 @@ function Lift({ h2 }: { h2: { same_language_diff_model: Cell; same_model_diff_la
     { label: 'Ask in the same language', sub: 'a different model', v: lang, tone: 'language' },
   ] as const
   return (
-    <figure className="border-t pt-5" style={{ borderColor: 'var(--text)' }}>
+    <figure className="border-t-2 pt-4" style={{ borderColor: 'var(--text)' }}>
       <figcaption className="eyebrow">How much more two answers agree, above the floor</figcaption>
       <div className="mt-6 space-y-6">
         {bars.map((b) => (

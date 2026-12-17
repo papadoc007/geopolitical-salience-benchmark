@@ -307,7 +307,7 @@ export function Mix({ bundle }: { bundle: Bundle }) {
       >
         <div className="flex flex-wrap gap-1.5">
           {prof.rows.map((key) => (
-            <Chip key={key} active={marked.has(key)} onClick={() => toggle(key)} tone={tone}>
+            <Chip key={key} active={marked.has(key)} onClick={() => toggle(key)}>
               {pairs[key]?.label ?? key}
             </Chip>
           ))}

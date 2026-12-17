@@ -78,15 +78,17 @@ export function Chip({
   children: ReactNode
   tone?: 'language' | 'model'
 }) {
-  const accent = tone === 'model' ? 'var(--color-model)' : 'var(--color-language)'
+  // Untoned chips are plain ink: cyan and amber are reserved for language and model.
+  const accent = tone === 'model' ? 'var(--color-model)' : tone === 'language' ? 'var(--color-language)' : 'var(--text)'
+  const soft = tone === 'model' ? 'var(--color-model-soft)' : tone === 'language' ? 'var(--color-language-soft)' : 'var(--panel-2)'
   return (
     <button
       type="button"
       onClick={onClick}
-      className="rounded-full border px-2.5 py-1 text-xs transition-colors"
+      className="min-h-6 rounded-full border px-2.5 py-1 text-xs transition-colors"
       style={{
         borderColor: active ? accent : 'var(--line)',
-        background: active ? (tone === 'model' ? 'var(--color-model-soft)' : 'var(--color-language-soft)') : 'transparent',
+        background: active ? soft : 'transparent',
         color: active ? accent : 'var(--muted)',
       }}
     >
@@ -100,7 +102,7 @@ export function Verdict({ ok, children }: { ok: boolean | null; children: ReactN
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase"
-      style={{ color, borderColor: color, background: `${color}14` }}
+      style={{ color, borderColor: color, background: `color-mix(in oklab, ${color} 8%, transparent)` }}
     >
       {children}
     </span>

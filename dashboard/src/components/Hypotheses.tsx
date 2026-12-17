@@ -106,7 +106,7 @@ export function Hypotheses({ bundle }: { bundle: Bundle }) {
                           </span>
                         </LanguageTip>
                         {!v.confirmatory && (
-                          <span className="ml-1 text-[10px]" style={{ color: 'var(--faint)' }}>
+                          <span className="ml-1 text-[11px]" style={{ color: 'var(--faint)' }}>
                             descriptive
                           </span>
                         )}
@@ -129,7 +129,7 @@ export function Hypotheses({ bundle }: { bundle: Bundle }) {
                         }}
                       >
                         {shown?.estimable ? `${shown.estimate > 0 ? '+' : ''}${shown.estimate.toFixed(3)}` : '—'}
-                        <span className="ml-1 text-[10px]" style={{ color: 'var(--faint)' }}>
+                        <span className="ml-1 text-[11px]" style={{ color: 'var(--faint)' }}>
                           {shown?.estimable ? window : ''}
                         </span>
                       </td>
@@ -248,7 +248,7 @@ export function Hypotheses({ bundle }: { bundle: Bundle }) {
               <div key={q} className="panel-2 p-3">
                 <div className="flex items-baseline justify-between">
                   <span className="font-medium">{q}</span>
-                  <span className="text-xs" style={{ color: 'var(--color-model)' }}>
+                  <span className="text-xs" style={{ color: `var(--color-${v.favours === 'language' ? 'language' : 'model'})` }}>
                     favours {v.favours}
                   </span>
                 </div>
@@ -325,7 +325,7 @@ export function Hypotheses({ bundle }: { bundle: Bundle }) {
                         <div key={probe} className="panel-2 p-2.5">
                           <div className="flex items-baseline justify-between">
                             <span className="font-medium">{probe}</span>
-                            <span className="text-xs" style={{ color: 'var(--color-model)' }}>
+                            <span className="text-xs" style={{ color: `var(--color-${v.favours === 'language' ? 'language' : 'model'})` }}>
                               favours {v.favours}
                             </span>
                           </div>
