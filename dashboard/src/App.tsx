@@ -7,16 +7,20 @@ import { Hypotheses } from './components/Hypotheses'
 import { Mix } from './components/Mix'
 import { Plain } from './components/Plain'
 import { Responses } from './components/Responses'
-import { REPO, TABS_LABEL } from './content/plain'
+import { REPO, SUBS_LABEL, TABS_LABEL } from './content/plain'
 
-const TABS = ['finding', 'explore', 'mix', 'responses', 'hypotheses', 'data'] as const
+const TABS = ['finding', 'explore', 'data'] as const
+// Explore holds three views; each keeps its own hash so old links still land.
+const SUBS = ['explore', 'mix', 'responses'] as const
+const VIEWS = ['finding', 'explore', 'mix', 'responses', 'data'] as const
 
-type TabId = (typeof TABS)[number]
+type TabId = (typeof VIEWS)[number]
 
 export default function App() {
   const [bundle, setBundle] = useState<Bundle | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [tab, setTab] = useState<TabId>(() => hashTab())
+  const top = (SUBS as readonly string[]).includes(tab) ? 'explore' : tab
   const [theme, setTheme] = useState<'dark' | 'light'>(
     () => (localStorage.getItem('gsb-theme') as 'dark' | 'light') ?? 'dark',
   )
@@ -30,8 +34,16 @@ export default function App() {
     localStorage.setItem('gsb-theme', theme)
   }, [theme])
 
+  // Hypotheses now sits under the finding; an old #hypotheses link scrolls to it.
   useEffect(() => {
-    const sync = () => setTab(hashTab())
+    if (bundle) toHypotheses()
+  }, [bundle])
+
+  useEffect(() => {
+    const sync = () => {
+      setTab(hashTab())
+      requestAnimationFrame(toHypotheses)
+    }
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])
@@ -59,8 +71,8 @@ export default function App() {
                 onClick={() => go(id)}
                 className="rounded-lg px-2.5 py-1 text-sm transition-colors"
                 style={{
-                  color: tab === id ? 'var(--text)' : 'var(--faint)',
-                  background: tab === id ? 'var(--panel-2)' : 'transparent',
+                  color: top === id ? 'var(--text)' : 'var(--faint)',
+                  background: top === id ? 'var(--panel-2)' : 'transparent',
                 }}
               >
                 {TABS_LABEL[id]}
@@ -112,12 +124,37 @@ export default function App() {
 
         {bundle && (
           <div className="rise space-y-6">
-            <Plain id={tab} />
-            {tab === 'finding' && <Headline bundle={bundle} onExplore={() => go('explore')} />}
+            {top === 'explore' && (
+              <div className="flex flex-wrap gap-1.5">
+                {SUBS.map((id) => (
+                  <button
+                    key={id}
+                    onClick={() => go(id)}
+                    className="rounded-lg border px-3 py-1.5 text-sm"
+                    style={{
+                      borderColor: tab === id ? 'var(--color-language)' : 'var(--line)',
+                      color: tab === id ? 'var(--text)' : 'var(--faint)',
+                    }}
+                  >
+                    {SUBS_LABEL[id]}
+                  </button>
+                ))}
+              </div>
+            )}
+            {tab !== 'finding' && <Plain id={tab} />}
+            {tab === 'finding' && (
+              <>
+                <Headline bundle={bundle} onExplore={() => go('explore')} />
+                <Plain id="finding" />
+                <div id="hypotheses" className="space-y-6 pt-6">
+                  <Plain id="hypotheses" />
+                  <Hypotheses bundle={bundle} />
+                </div>
+              </>
+            )}
             {tab === 'explore' && <Explorer bundle={bundle} />}
             {tab === 'mix' && <Mix bundle={bundle} />}
             {tab === 'responses' && <Responses bundle={bundle} />}
-            {tab === 'hypotheses' && <Hypotheses bundle={bundle} />}
             {tab === 'data' && <DataTab bundle={bundle} />}
           </div>
         )}
@@ -169,7 +206,11 @@ function GitHubMark() {
   )
 }
 
+function toHypotheses() {
+  if (window.location.hash === '#hypotheses') document.getElementById('hypotheses')?.scrollIntoView({ behavior: 'instant' })
+}
+
 function hashTab(): TabId {
   const id = window.location.hash.replace('#', '') as TabId
-  return TABS.includes(id) ? id : 'finding'
+  return VIEWS.includes(id) ? id : 'finding'
 }
