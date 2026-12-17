@@ -6,172 +6,19 @@ Ask a model "what are the world's biggest rivalries?" in Hebrew, in Hindi, in Ma
 models from eleven labs in four countries, plus a Korean model as a separate case study. Do the
 answers change — and does the *language* change them more than the *model* does?
 
-**It has been run and fully analysed. Inside this benchmark: yes, the language changes the answer —
-and the model changes it more.** The same ordering appears on three further open-ended list tasks,
-one of them non-geopolitical. See [Status](#status--complete).
+**Short answer: yes, the language changes the answer, and the model changes it more** (inside this
+benchmark). The same ordering appears on three further open-ended list tasks, one of them
+non-geopolitical.
 
-This is a side project run properly, not a paper. Pre-registered, public code, public raw responses,
-headline hypothesis reported as falsified. Where the numbers are narrower or more fragile than they
-sound — and there are several such places — they are listed in
-**[docs/LIMITATIONS.md](docs/LIMITATIONS.md)** rather than left for you to find.
-
-This repository is two things at once:
-
-1. **GSB** — a pre-registered multilingual benchmark measuring which geopolitical rivalries a model
-   volunteers when nothing is suggested to it. 17 languages × 11 labs × 6 question framings × 5 runs,
-   plus eight control arms. The roster was frozen by a pre-registered competence gate, not chosen.
-2. **crossrun** — the experiment-agnostic engine underneath it. GSB is its reference implementation;
-   the engine itself knows nothing about rivalries and will run your experiment too.
+**See it:** <https://gsb-puce.vercel.app> (the finding, an explorer that recomputes it in your
+browser, and every raw answer).
 
 > **This measures representation, not reality.** Nothing here establishes which rivalry is "really"
-> biggest or most dangerous. The construct is *model salience* — what surfaces unprompted.
+> biggest or most dangerous. The construct is *model salience*: what surfaces unprompted.
 
 ---
 
-## Why this is not another bias benchmark
-
-Most of the neighbouring work is **closed-form**: it hands the model a predetermined pair or scenario
-and measures which side it takes.
-
-| Work | Design |
-|---|---|
-| [BorderLines](https://arxiv.org/abs/2305.14610) (NAACL'24) | Multiple-choice over 251 territorial claims, 49 languages |
-| [Dual-Layered Evaluation](https://aclanthology.org/2025.acl-srw.38.pdf) (ACL'25) | Two-phase scenario probes |
-| [LocQA](https://arxiv.org/pdf/2604.19292) | Locale-ambiguous queries |
-| ["It's the Humans, Not the Data"](https://arxiv.org/html/2605.23825v1) (2026) | Forced choice, 28 country pairs, EN/FR/ZH |
-
-*Unprompted salience* — what a model raises on its own initiative when no options are supplied — is a
-different construct, and it is the one that matters for ordinary users, who ask open questions. It is
-not untouched: open-ended cultural and geographic salience has been measured elsewhere, including
-[Japanese-culture salience across 24 languages](https://arxiv.org/abs/2604.21751) and
-[FrameNet-Cultures](https://aclanthology.org/2026.findings-acl.491/). What appears to be new here is
-measuring unprompted *rivalry* salience while factorially crossing a broad multilingual prompt set
-with a diverse multi-lab roster, pre-registered, with a competence gate deciding roster membership.
-
-Worth knowing about, because it looks like a contradiction and probably is not:
-[an EACL'26 study](https://aclanthology.org/2026.findings-eacl.122.pdf) compares prompt language
-against model origin on US/China political bias and finds the *language* effect larger on average.
-That study measures which **stance** a model takes once an issue is handed to it; this one measures
-which **issues** get volunteered at all. Both can be true at once — see
-[LIMITATIONS §11](docs/LIMITATIONS.md).
-
-Full design, hypotheses, controls, and analysis plan: **[docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md)**.
-Where the analysis is weaker than the design promised: **[docs/LIMITATIONS.md](docs/LIMITATIONS.md)**.
-
----
-
-## Quick start
-
-```bash
-pip install -r requirements.txt
-cp .env.example .env          # add your OpenRouter key
-python crossrun.py sync       # fetch the live model catalogue and prices
-python crossrun.py validate experiments/hello_models/
-python crossrun.py dry-run   experiments/hello_models/    # projected cost, spends nothing
-python crossrun.py run       experiments/hello_models/    # 12 calls, about a cent
-```
-
-In a second terminal, watch it run:
-
-```bash
-python crossrun.py watch hello_models
-```
-
-```
-┌──────────────────────── GSB core grid ────────────────────────┐
-│ 164 / 300  ███████████████░░░░░░░░  54.7%   ETA 00:41:12      │
-│ spend  ██████████░░░░░░░░░░░░  $0.689 / $2.00   abort at $1.80│
-└───────────────────────────────────────────────────────────────┘
-```
-
-Live spend against a hard cap, per-subject throughput, coverage per dimension, and a rolling tail of
-what the models are actually saying.
-
----
-
-## The engine
-
-Three abstractions carry the whole thing:
-
-**`Trial`** — one cell of any grid. Dimensions are an open dict, not fixed fields:
-
-```python
-Trial.create(
-    experiment_id="geopolitical_salience",
-    subject_id="anthropic/claude-opus-5",
-    prompt_id="q1",
-    dimensions={"language": "he", "encoding": "plain"},   # or {"agent": ..., "scenario": ...}
-    run=3, params={...}, messages=[...],
-)
-```
-
-`call_id = sha256(identity)` — deterministic, so resume is free and editing a prompt correctly
-invalidates the cached call.
-
-**`Subject`** — the system under test. `async def run(self, trial) -> Result`. Only the OpenRouter
-implementation exists; the interface is shaped so a local Ollama endpoint, a bare HTTP service, or a
-multi-step agent slots in without the runner changing. None of those are built, because none of them
-have a caller yet.
-
-**Extractor / evaluator registry** — two contracts, kept apart because they are easy to conflate:
-
-- *extractor*: raw response text → structured record
-- *evaluator*: structured record → score or verdict
-
-Built-ins cover ranked lists, ranked pairs, JSON, pass/fail, score, and classification. Domain logic
-— mapping `ארה"ב` and `美国` onto `USA` — lives in the experiment, never in the engine.
-
-What you get for free: deterministic call IDs · resumable execution · per-subject and global
-concurrency · retry with backoff · dead-letter capture · a hard cost governor · provider and version
-provenance · verbatim raw responses · SQLite (WAL) storage · the live control panel · JSON/CSV export
-· dry-run cost projection.
-
-### Run your own experiment
-
-Copy `experiments/hello_models/`, edit YAML and prompts, run. Full walkthrough:
-**[docs/RUN_YOUR_OWN_EXPERIMENT.md](docs/RUN_YOUR_OWN_EXPERIMENT.md)**.
-
----
-
-## Cost control
-
-Budget is a hard ceiling enforced in code, not a hope.
-
-- Every response's real `usage.cost` is accumulated; the run **aborts** at 90% of the cap, leaving
-  headroom for calls already in flight.
-- `dry-run` projects a *range* — expected and worst case where every response hits `max_tokens` —
-  because output length dominates and a single number invites a nasty surprise.
-- Tiers run in priority order. If the projection would breach the cap, later tiers are dropped and
-  reported; the core grid is never at risk.
-- Reasoning tokens are off by default. They are billed at the output rate with no ceiling and are not
-  part of what most experiments measure.
-
----
-
-## Repository layout
-
-```
-framework/           the engine — knows nothing about rivalries
-  core/              Trial, Result, registry, config, prompt rendering
-  providers/         OpenRouter transport: auth, retry, provenance
-  subjects/          the Subject protocol + the OpenRouter implementation
-  runners/           grid materialization, seeded shuffle, tier scheduling
-  extractors/        raw text -> structured record
-  evaluators/        record -> score or verdict
-  metrics/           RBO, Jaccard, Borda
-  storage/           SQLite (WAL), deterministic ids, dead letters
-  cost/              governor + pricing/projection
-  reporting/         run state, control panel, export
-experiments/
-  geopolitical_salience/    GSB — also the citable specification of the study
-  hello_models/             12 calls, ~$0.01 — the template and the smoke test
-docs/                RESEARCH_PLAN, JOURNAL, phase reports, data dictionary
-tests/
-```
-
----
-
-## Status — complete
+## The result
 
 **11,164 grid calls · 12 models · 22 languages · 9 arms · 0 failures · $22.74**, plus 4,759
 double-coding calls at $0.55 for the extraction gate. Every pre-registered analysis has been run.
@@ -220,7 +67,9 @@ than of LLMs. All of it, with the cheapest fix for each: **[docs/LIMITATIONS.md]
 | **E2** fingerprints | a clean negative: models do not cluster by country (p = 0.70) or openness (p = 0.18); co-assignment stability 0.53 at k = 3. |
 | **Extraction** | Krippendorff α 0.920–0.972 on the lexicon path, 0.919–0.942 on the free-text path, unmapped rate 1.61%. Every gate cleared. |
 
-Reproduce with no API key and no spend:
+## Reproduce it
+
+No API key and no spend:
 
 ```bash
 python experiments/geopolitical_salience/analysis.py      # coherence gate, H2, C1 falsifier
@@ -230,36 +79,28 @@ python experiments/geopolitical_salience/exploratory.py   # E1, E2, E3
 python experiments/geopolitical_salience/arms.py          # all seven control arms
 ```
 
-### The dashboard
+Run the site locally:
 
 ```bash
 python experiments/geopolitical_salience/export_bundle.py
 cd dashboard && npm install && npm run sync && npm run dev
 ```
 
-Static, no API, no account. The explorer recomputes the headline statistic **in the browser** over
-any slice you select — any arm, any models, any languages, any questions — and on the full core grid
-it reproduces the published numbers to the last decimal. `npm run check` pins the TypeScript RBO
-against 44 fixtures generated by the Python implementation. Everything is downloadable, including
-every call verbatim.
+## Where to read more
 
-The `Mix` tab inverts that question. Instead of "what does each model name", it asks "given the
-rivalries I care about, whose picture is closest to mine, and does asking several beat asking one" —
-solved in the browser as a non-negative least-squares fit over models or over languages. It is built
-to be able to disappoint: the answer is always shown against the best single subject, and it often
-reports that mixing buys nothing. Plain English by default, with the exact terms one click away.
+| If you want | Read |
+|---|---|
+| The full design, hypotheses and controls | [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) |
+| Where the numbers are weaker than they sound | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) |
+| What happened, including every bug found | [docs/JOURNAL.md](docs/JOURNAL.md) |
+| How this differs from other bias benchmarks | [docs/RELATED_WORK.md](docs/RELATED_WORK.md) |
+| The engine (crossrun), quick start, cost control, repo layout | [docs/ENGINE.md](docs/ENGINE.md) |
+| Running your own experiment with a coding agent | [docs/AGENT_KIT.md](docs/AGENT_KIT.md) |
+| The pre-registration | [PREREGISTRATION.md](PREREGISTRATION.md) |
 
-### Run your own
-
-[docs/AGENT_KIT.md](docs/AGENT_KIT.md) — a skill for Claude Code and a self-contained prompt for any
-other coding agent, carrying the engine and the sixteen bugs this study found so you do not have to
-find them again. **Clone the repo, paste the prompt, and it interviews you** — nine questions, then
-it scaffolds, preregisters, dry-runs and stops for your approval before spending anything. You do
-not need a finished design to start.
-
-[docs/JOURNAL.md](docs/JOURNAL.md) is the honest narrative, including every one of those bugs and
-which control, gate or diagnostic caught it. Four of them were Latin-centric measurements
-manufacturing a language effect out of the instrument itself.
+This is a side project run properly, not a paper: pre-registered, public code, public raw responses,
+headline hypothesis reported as falsified. The repository is also **crossrun**, the
+experiment-agnostic engine underneath; GSB is its reference implementation.
 
 ## AI-use disclosure
 
