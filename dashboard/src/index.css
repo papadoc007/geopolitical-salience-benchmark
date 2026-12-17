@@ -42,12 +42,12 @@
   --accent: #16181c;
   --on-accent: #f6f3ec;
   /* Same two meanings, inked darker so they hold contrast on paper. */
-  --color-language: #0d7d77;
-  --color-language-soft: #0d7d771a;
+  --color-language: #0b746e;
+  --color-language-soft: #0b746e1a;
   --on-language: #ffffff;
   --on-model: #ffffff;
-  --color-model: #a8650a;
-  --color-model-soft: #a8650a1a;
+  --color-model: #955908;
+  --color-model-soft: #9559081a;
   --color-warn: #b8432d;
   --color-good: #2f7d3a;
   color-scheme: light;

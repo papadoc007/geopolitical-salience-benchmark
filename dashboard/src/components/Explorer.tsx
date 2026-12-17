@@ -542,7 +542,7 @@ function Heatmap({
                         style={{
                           background: `color-mix(in oklab, var(--color-${axis}) ${Math.round(v * 100)}%, var(--panel-2))`,
                           color: v > 0.55 ? `var(--on-${axis})` : 'var(--muted)',
-                          fontSize: 10,
+                          fontSize: 11,
                         }}
                       >
                         {v > 0.02 ? Math.round(v * 100) : ''}
