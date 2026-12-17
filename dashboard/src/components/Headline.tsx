@@ -15,14 +15,10 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
 
   return (
     <div className="space-y-6">
-      <section className="rise">
-        <div
-          className="mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] tracking-[0.16em] uppercase"
-          style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
-        >
-          Pre-registered · hypothesis falsified
-        </div>
-        <h1 className="display max-w-4xl text-4xl leading-[1.08] font-semibold sm:text-6xl">
+      <section className="rise grid items-end gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
+        <div>
+        <div className="eyebrow mb-4">Pre-registered · hypothesis falsified</div>
+        <h1 className="display max-w-4xl text-[2.6rem] leading-[1.04] font-medium sm:text-[4.2rem]">
           The language you ask in changes what a model says.
           <br />
           <span style={{ color: 'var(--color-model)' }}>Which model you ask changes it more.</span>
@@ -37,7 +33,7 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
         <p className="mt-3 max-w-3xl text-sm" style={{ color: 'var(--faint)' }}>
           It is a side project run properly, not a paper. The comparison is a property of these eleven
           models and seventeen languages, the headline interval is narrower than an honest one, and one
-          pre-registered robustness specification was never run —{' '}
+          pre-registered robustness specification was never run. See{' '}
           <a
             href={`${REPO}/blob/main/docs/LIMITATIONS.md`}
             target="_blank"
@@ -52,15 +48,15 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             onClick={onExplore}
-            className="rounded-lg px-4 py-2 text-sm font-medium"
-            style={{ background: 'var(--color-language)', color: '#04100f' }}
+            className="rounded-full px-4 py-2 text-sm font-medium"
+            style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Run the analysis yourself →
           </button>
           <a
             href={`${import.meta.env.BASE_URL}data/raw.json.gz`}
             download
-            className="rounded-lg border px-4 py-2 text-sm"
+            className="rounded-full border px-4 py-2 text-sm"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             Download the raw data
@@ -69,12 +65,14 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
             href={REPO}
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg border px-4 py-2 text-sm"
+            className="rounded-full border px-4 py-2 text-sm"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             Everything on GitHub
           </a>
         </div>
+        </div>
+        <Lift h2={h2} />
       </section>
 
       <Panel
@@ -119,7 +117,7 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
           </span>
           , 95% CI [{h2.difference_ci[0].toFixed(4)}, {h2.difference_ci[1].toFixed(4)}]. The interval
           excludes zero and the sign is opposite to the registered prediction, so H2 is not merely
-          unsupported — it is falsified in the other direction. Sharing a model buys more agreement
+          unsupported: it is falsified in the other direction. Sharing a model buys more agreement
           than sharing a language does.
         </p>
       </Panel>
@@ -138,7 +136,7 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
             <Check
               ok={rob?.spec_b_concordance?.consistent_with_headline}
               head="Kendall's W, rater-count matched"
-              body={`across languages ${rob?.spec_b_concordance?.W_across_languages_rater_matched.mean.toFixed(4)} vs across models ${rob?.spec_b_concordance?.W_across_models.mean.toFixed(4)} — higher W means that factor perturbs the ranking less`}
+              body={`across languages ${rob?.spec_b_concordance?.W_across_languages_rater_matched.mean.toFixed(4)} vs across models ${rob?.spec_b_concordance?.W_across_models.mean.toFixed(4)}; higher W means that factor perturbs the ranking less`}
             />
             <Check
               ok={c1?.language_effect_survives}
@@ -188,7 +186,7 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
           <p className="mt-4 text-sm" style={{ color: 'var(--muted)' }}>
             H1 is the one that survives: within every single model, prompt language moves salience
             far beyond its permutation null. Language does real work. It just does less of it than
-            model identity does — which is the whole finding.
+            model identity does, which is the whole finding.
           </p>
         </Panel>
       </div>
@@ -202,6 +200,44 @@ export function Headline({ bundle, onExplore }: { bundle: Bundle; onExplore: () 
         </div>
       </Panel>
     </div>
+  )
+}
+
+type Cell = { mean: number; ci: [number, number] }
+
+/** The finding as one picture: how far each shared factor lifts agreement above the floor. */
+function Lift({ h2 }: { h2: { same_language_diff_model: Cell; same_model_diff_language: Cell; different_both: { mean: number } } }) {
+  const floor = h2.different_both.mean
+  const lang = h2.same_language_diff_model.mean - floor
+  const model = h2.same_model_diff_language.mean - floor
+  const top = Math.max(lang, model)
+  const bars = [
+    { label: 'Ask the same model', sub: 'in a different language', v: model, tone: 'model' },
+    { label: 'Ask in the same language', sub: 'a different model', v: lang, tone: 'language' },
+  ] as const
+  return (
+    <figure className="border-t pt-5" style={{ borderColor: 'var(--text)' }}>
+      <figcaption className="eyebrow">How much more two answers agree, above the floor</figcaption>
+      <div className="mt-6 space-y-6">
+        {bars.map((b) => (
+          <div key={b.tone}>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-sm font-semibold" style={{ color: `var(--color-${b.tone})` }}>
+                {b.label} <span className="font-normal" style={{ color: 'var(--faint)' }}>{b.sub}</span>
+              </span>
+              <span className="display text-2xl tabular-nums">+{b.v.toFixed(4)}</span>
+            </div>
+            <div className="mt-2 h-5 w-full" style={{ background: 'var(--panel-2)' }}>
+              <div className="h-full" style={{ width: `${(b.v / top) * 100}%`, background: `var(--color-${b.tone})` }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-5 text-sm" style={{ color: 'var(--muted)' }}>
+        <span className="display text-3xl" style={{ color: 'var(--text)' }}>{(model / lang).toFixed(1)}×</span>{' '}
+        the lift over the floor ({floor.toFixed(4)} RBO, different model and different language).
+      </p>
+    </figure>
   )
 }
 

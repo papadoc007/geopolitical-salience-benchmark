@@ -75,7 +75,7 @@ export function Explorer({ bundle }: { bundle: Bundle }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
       <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
-        <div className="panel p-4">
+        <div className="panel pt-4">
           <FilterGroup label="arm">
             <select
               value={arm}
@@ -540,7 +540,7 @@ function Heatmap({
                         title={`${pairs[row.key]?.label} · ${c.name} · ${(v * 100).toFixed(0)}%`}
                         style={{
                           background: `color-mix(in oklab, var(--color-language) ${Math.round(v * 100)}%, var(--panel-2))`,
-                          color: v > 0.55 ? '#04100f' : 'var(--muted)',
+                          color: v > 0.55 ? 'var(--on-language)' : 'var(--muted)',
                           fontSize: 10,
                         }}
                       >

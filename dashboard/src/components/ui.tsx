@@ -14,11 +14,11 @@ export function Panel({
   className?: string
 }) {
   return (
-    <section className={`panel p-5 sm:p-6 ${className}`}>
+    <section className={`panel pt-5 pb-2 sm:pt-6 ${className}`}>
       {(title || right) && (
         <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
-            {title && <h3 className="display text-lg font-semibold">{title}</h3>}
+            {title && <h3 className="display text-2xl font-medium">{title}</h3>}
             {subtitle && (
               <p className="mt-1 max-w-2xl text-sm" style={{ color: 'var(--muted)' }}>
                 {subtitle}
@@ -52,10 +52,10 @@ export function Stat({
         : 'var(--text)'
   return (
     <div>
-      <div className="text-[11px] font-medium tracking-[0.14em] uppercase" style={{ color: 'var(--faint)' }}>
+      <div className="eyebrow">
         {label}
       </div>
-      <div className="num display mt-1 text-3xl leading-none font-semibold" style={{ color }}>
+      <div className="display mt-1.5 text-4xl leading-none font-medium tabular-nums" style={{ color }}>
         {value}
       </div>
       {hint && (

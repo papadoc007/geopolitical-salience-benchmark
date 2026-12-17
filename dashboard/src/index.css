@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
 @import 'tailwindcss';
 
 /*
@@ -24,12 +25,34 @@
   --color-warn: #e8705a;
   --color-good: #6fc27a;
 
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-display: Newsreader, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
 }
 
 :root {
+  /* Paper first: an institutional research page, not a product dashboard (PRODUCT.md). */
+  --page: #f6f3ec;
+  --panel: #fbf9f4;
+  --panel-2: #eee9df;
+  --line: #d9d2c4;
+  --text: #16181c;
+  --muted: #474d57;
+  --faint: #6c7280;
+  --accent: #16181c;
+  --on-accent: #f6f3ec;
+  /* Same two meanings, inked darker so they hold contrast on paper. */
+  --color-language: #0d7d77;
+  --color-language-soft: #0d7d771a;
+  --on-language: #ffffff;
+  --color-model: #a8650a;
+  --color-model-soft: #a8650a1a;
+  --color-warn: #b8432d;
+  --color-good: #2f7d3a;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
   --page: var(--color-ink-950);
   --panel: var(--color-ink-900);
   --panel-2: var(--color-ink-850);
@@ -37,18 +60,16 @@
   --text: var(--color-ink-100);
   --muted: var(--color-ink-300);
   --faint: var(--color-ink-400);
+  --accent: var(--color-ink-100);
+  --on-accent: var(--color-ink-950);
+  --color-language: #35c4bd;
+  --color-language-soft: #35c4bd26;
+  --on-language: #04100f;
+  --color-model: #e0a33c;
+  --color-model-soft: #e0a33c26;
+  --color-warn: #e8705a;
+  --color-good: #6fc27a;
   color-scheme: dark;
-}
-
-:root[data-theme='light'] {
-  --page: #f7f5f1;
-  --panel: #ffffff;
-  --panel-2: #f1efe9;
-  --line: #ded9d0;
-  --text: #14171d;
-  --muted: #4d5666;
-  --faint: #6f7889;
-  color-scheme: light;
 }
 
 html {
@@ -66,8 +87,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-language);
-  color: #04100f;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* A hairline that survives both themes without a Tailwind opacity dance. */
@@ -76,15 +97,13 @@ body {
 }
 
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border-top: 1px solid var(--text);
 }
 
 .panel-2 {
   background: var(--panel-2);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 4px;
 }
 
 .num {
@@ -94,7 +113,15 @@ body {
 
 .display {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
 }
 
 .scrollbox {

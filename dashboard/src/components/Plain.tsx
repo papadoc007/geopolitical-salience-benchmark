@@ -11,14 +11,14 @@ export function Plain({ id }: { id: string }) {
 
   return (
     <section
-      className="panel p-4 sm:p-5"
-      style={{ borderColor: 'var(--color-language)', background: 'var(--color-language-soft)' }}
+      className="border-l-2 py-1 pl-4"
+      style={{ borderColor: 'var(--accent)' }}
     >
       <div className="max-w-3xl space-y-2.5 text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
         {paras.map((p, i) => (
           <p key={i}>
             {i === 0 && (
-              <span className="font-semibold" style={{ color: 'var(--color-language)' }}>
+              <span className="font-semibold" style={{ color: 'var(--text)' }}>
                 {block.title}:{' '}
               </span>
             )}

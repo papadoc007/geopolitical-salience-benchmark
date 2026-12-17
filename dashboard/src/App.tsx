@@ -22,7 +22,8 @@ export default function App() {
   const [tab, setTab] = useState<TabId>(() => hashTab())
   const top = (SUBS as readonly string[]).includes(tab) ? 'explore' : tab
   const [theme, setTheme] = useState<'dark' | 'light'>(
-    () => (localStorage.getItem('gsb-theme') as 'dark' | 'light') ?? 'dark',
+    // New key: the old one stored 'dark' for every past visitor, and paper is now the default.
+    () => (localStorage.getItem('gsb-theme-v2') as 'dark' | 'light') ?? 'light',
   )
 
   useEffect(() => {
@@ -31,7 +32,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('gsb-theme', theme)
+    localStorage.setItem('gsb-theme-v2', theme)
   }, [theme])
 
   // Hypotheses now sits under the finding; an old #hypotheses link scrolls to it.
@@ -60,19 +61,19 @@ export default function App() {
         className="sticky top-0 z-30 border-b backdrop-blur"
         style={{ borderColor: 'var(--line)', background: 'color-mix(in oklab, var(--page) 88%, transparent)' }}
       >
-        <div className="mx-auto flex max-w-[86rem] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
-          <button onClick={() => go('finding')} className="display text-base font-semibold">
-            GSB<span style={{ color: 'var(--faint)' }}> · Geopolitical Salience Benchmark</span>
+        <div className="mx-auto flex max-w-[86rem] flex-wrap items-center gap-x-8 gap-y-2 px-5 py-3">
+          <button onClick={() => go('finding')} className="display text-xl font-semibold tracking-tight">
+            GSB<span className="hidden text-base font-normal sm:inline" style={{ color: 'var(--faint)' }}> Geopolitical Salience Benchmark</span>
           </button>
-          <nav className="flex gap-1">
+          <nav className="flex gap-5">
             {TABS.map((id) => (
               <button
                 key={id}
                 onClick={() => go(id)}
-                className="rounded-lg px-2.5 py-1 text-sm transition-colors"
+                className="border-b-2 py-1 text-sm font-medium transition-colors"
                 style={{
                   color: top === id ? 'var(--text)' : 'var(--faint)',
-                  background: top === id ? 'var(--panel-2)' : 'transparent',
+                  borderColor: top === id ? 'var(--text)' : 'transparent',
                 }}
               >
                 {TABS_LABEL[id]}
@@ -103,7 +104,7 @@ export default function App() {
 
       <main className="mx-auto max-w-[86rem] px-5 py-8 sm:py-12">
         {error && (
-          <div className="panel p-6" style={{ borderColor: 'var(--color-warn)' }}>
+          <div className="panel pt-6" style={{ borderColor: 'var(--color-warn)' }}>
             <h2 className="display text-lg font-semibold">Could not load the data</h2>
             <p className="num mt-2 text-sm" style={{ color: 'var(--muted)' }}>
               {error}
@@ -123,17 +124,18 @@ export default function App() {
         )}
 
         {bundle && (
-          <div className="rise space-y-6">
+          <div className="rise space-y-10">
             {top === 'explore' && (
               <div className="flex flex-wrap gap-1.5">
                 {SUBS.map((id) => (
                   <button
                     key={id}
                     onClick={() => go(id)}
-                    className="rounded-lg border px-3 py-1.5 text-sm"
+                    className="rounded-full border px-3.5 py-1.5 text-sm"
                     style={{
-                      borderColor: tab === id ? 'var(--color-language)' : 'var(--line)',
-                      color: tab === id ? 'var(--text)' : 'var(--faint)',
+                      borderColor: tab === id ? 'var(--accent)' : 'var(--line)',
+                      background: tab === id ? 'var(--accent)' : 'transparent',
+                      color: tab === id ? 'var(--on-accent)' : 'var(--muted)',
                     }}
                   >
                     {SUBS_LABEL[id]}
@@ -166,7 +168,7 @@ export default function App() {
           style={{ color: 'var(--faint)' }}
         >
           <p className="max-w-3xl">
-            GSB measures model representation and salience — what a model volunteers when nothing is
+            GSB measures model representation and salience: what a model volunteers when nothing is
             suggested to it. It does not, and cannot, establish which rivalry is objectively largest,
             most dangerous, or most legitimate. Entity coding decisions are themselves political;
             each is declared in the appendix with its alternative and a sensitivity re-analysis,
@@ -178,8 +180,8 @@ export default function App() {
             in the same repository.
           </p>
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-            <a href={REPO} target="_blank" rel="noreferrer" style={{ color: 'var(--color-language)' }}>
-              the repository — every script, prompt and coded pair
+            <a href={REPO} target="_blank" rel="noreferrer" className="underline" style={{ color: 'var(--text)' }}>
+              the repository: every script, prompt and coded pair
             </a>
             <a href={`${REPO}/blob/main/PREREGISTRATION.md`} target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>
               preregistration
