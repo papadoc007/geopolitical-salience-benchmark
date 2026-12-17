@@ -61,8 +61,11 @@ export const REPO = 'https://github.com/papadoc007/geopolitical-salience-benchma
 export const TABS_LABEL: Record<string, string> = {
   finding: 'The finding',
   explore: 'Explore',
-  mix: 'Mix',
-  responses: 'Responses',
-  hypotheses: 'Hypotheses',
   data: 'Data',
+}
+
+export const SUBS_LABEL: Record<string, string> = {
+  explore: 'Recompute the result',
+  mix: 'Which model to ask',
+  responses: 'Read the answers',
 }

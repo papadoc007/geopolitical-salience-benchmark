@@ -3,33 +3,37 @@ import { PLAIN } from '../content/plain'
 
 /** The narrative layer: the conclusion of a tab said without the notation. */
 export function Plain({ id }: { id: string }) {
-  const [open, setOpen] = useState(true)
+  // Closed by default: the first sentence leads, the rest is one click away.
+  const [open, setOpen] = useState(false)
   const block = PLAIN[id]
   if (!block) return null
+  const paras = open ? block.body : block.body.slice(0, 1)
 
   return (
     <section
-      className="panel p-5 sm:p-6"
+      className="panel p-4 sm:p-5"
       style={{ borderColor: 'var(--color-language)', background: 'var(--color-language-soft)' }}
     >
-      <header className="flex items-start justify-between gap-3">
-        <h3 className="display text-base font-semibold" style={{ color: 'var(--color-language)' }}>
-          {block.title}
-        </h3>
+      <div className="max-w-3xl space-y-2.5 text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+        {paras.map((p, i) => (
+          <p key={i}>
+            {i === 0 && (
+              <span className="font-semibold" style={{ color: 'var(--color-language)' }}>
+                {block.title}:{' '}
+              </span>
+            )}
+            {p}
+          </p>
+        ))}
+      </div>
+      {block.body.length > 1 && (
         <button
           onClick={() => setOpen(!open)}
-          className="rounded-lg border px-2 py-0.5 text-xs"
-          style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
+          className="mt-2 text-xs underline"
+          style={{ color: 'var(--faint)' }}
         >
-          {open ? 'hide' : 'show'}
+          {open ? 'show less' : 'read more'}
         </button>
-      </header>
-      {open && (
-        <div className="mt-3 max-w-3xl space-y-2.5 text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
-          {block.body.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
       )}
     </section>
   )
