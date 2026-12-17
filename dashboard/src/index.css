@@ -38,13 +38,14 @@
   --line: #d9d2c4;
   --text: #16181c;
   --muted: #474d57;
-  --faint: #6c7280;
+  --faint: #5f6573;
   --accent: #16181c;
   --on-accent: #f6f3ec;
   /* Same two meanings, inked darker so they hold contrast on paper. */
   --color-language: #0d7d77;
   --color-language-soft: #0d7d771a;
   --on-language: #ffffff;
+  --on-model: #ffffff;
   --color-model: #a8650a;
   --color-model-soft: #a8650a1a;
   --color-warn: #b8432d;
@@ -59,12 +60,13 @@
   --line: var(--color-ink-700);
   --text: var(--color-ink-100);
   --muted: var(--color-ink-300);
-  --faint: var(--color-ink-400);
+  --faint: #7d889b;
   --accent: var(--color-ink-100);
   --on-accent: var(--color-ink-950);
   --color-language: #35c4bd;
   --color-language-soft: #35c4bd26;
   --on-language: #04100f;
+  --on-model: #140c02;
   --color-model: #e0a33c;
   --color-model-soft: #e0a33c26;
   --color-warn: #e8705a;

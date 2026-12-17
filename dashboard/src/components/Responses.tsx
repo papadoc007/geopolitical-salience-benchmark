@@ -268,7 +268,7 @@ function ResponseCard({
                   {got ? (
                     <PairTip pair={pairs[got.pair]} code={got.pair}>
                       <span>
-                        <span className="num" style={{ color: 'var(--color-language)' }}>
+                        <span className="num" style={{ color: 'var(--text)' }}>
                           {got.pair}
                         </span>
                         <span className="ml-2" style={{ color: 'var(--muted)' }}>

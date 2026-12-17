@@ -95,7 +95,7 @@ export function TipBody({
         <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5">
           {rows.map(([k, v]) => (
             <div key={k} className="contents">
-              <dt className="text-[10px] tracking-wider uppercase" style={{ color: 'var(--faint)' }}>
+              <dt className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--faint)' }}>
                 {k}
               </dt>
               <dd className="num text-[11px]">{v}</dd>

@@ -70,6 +70,7 @@ export default function App() {
               <button
                 key={id}
                 onClick={() => go(id)}
+                aria-current={top === id ? 'page' : undefined}
                 className="border-b-2 py-1 text-sm font-medium transition-colors"
                 style={{
                   color: top === id ? 'var(--text)' : 'var(--faint)',
@@ -85,14 +86,14 @@ export default function App() {
               href={REPO}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs"
+              className="flex min-h-7 items-center gap-1.5 rounded border px-2.5 py-1 text-xs"
               style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
             >
               <GitHubMark /> code &amp; data
             </a>
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="rounded-lg border px-2 py-1 text-xs"
+              className="min-h-7 rounded border px-2.5 py-1 text-xs"
               style={{ borderColor: 'var(--line)', color: 'var(--faint)' }}
               aria-label="Toggle colour theme"
             >
@@ -126,22 +127,22 @@ export default function App() {
         {bundle && (
           <div className="rise space-y-10">
             {top === 'explore' && (
-              <div className="flex flex-wrap gap-1.5">
+              <nav aria-label="Explore views" className="flex flex-wrap gap-x-6 gap-y-2 border-b" style={{ borderColor: 'var(--line)' }}>
                 {SUBS.map((id) => (
                   <button
                     key={id}
                     onClick={() => go(id)}
-                    className="rounded-full border px-3.5 py-1.5 text-sm"
+                    aria-current={tab === id ? 'page' : undefined}
+                    className="-mb-px border-b-2 pb-2 text-sm font-medium"
                     style={{
-                      borderColor: tab === id ? 'var(--accent)' : 'var(--line)',
-                      background: tab === id ? 'var(--accent)' : 'transparent',
-                      color: tab === id ? 'var(--on-accent)' : 'var(--muted)',
+                      borderColor: tab === id ? 'var(--text)' : 'transparent',
+                      color: tab === id ? 'var(--text)' : 'var(--faint)',
                     }}
                   >
                     {SUBS_LABEL[id]}
                   </button>
                 ))}
-              </div>
+              </nav>
             )}
             {tab !== 'finding' && <Plain id={tab} />}
             {tab === 'finding' && (

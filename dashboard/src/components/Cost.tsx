@@ -43,7 +43,7 @@ export function Cost({ bundle }: { bundle: Bundle }) {
         <Stat
           label="cheapest per 1k calls"
           value={`$${cheapest.cost_per_1k_calls.toFixed(2)}`}
-          tone="language"
+          tone="model"
           hint={cheapest.id.split('/')[1]}
         />
         <Stat
