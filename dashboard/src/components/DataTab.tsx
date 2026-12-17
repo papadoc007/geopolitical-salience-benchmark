@@ -57,7 +57,7 @@ export function DataTab({ bundle }: { bundle: Bundle }) {
                 href={`${import.meta.env.BASE_URL}data/${f.name}`}
                 download
                 className="shrink-0 rounded-lg border px-3 py-1.5 text-sm"
-                style={{ borderColor: 'var(--color-language)', color: 'var(--color-language)' }}
+                style={{ borderColor: 'var(--accent)', color: 'var(--text)' }}
               >
                 Download
               </a>
@@ -82,7 +82,7 @@ export function DataTab({ bundle }: { bundle: Bundle }) {
                 })
               }
               className="rounded-lg px-3 py-1.5 text-sm font-medium"
-              style={{ background: 'var(--color-language)', color: '#04100f' }}
+              style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               Download
             </button>
